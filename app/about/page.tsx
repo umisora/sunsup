@@ -11,12 +11,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
   openGraph: {
     title: `${ABOUT_TITLE}｜${SITE_NAME}`,
-    description: "オフィスの飲み会を任されたあなたが、定時後に出すノンアルコールを選ぶサイトです。",
+    description: ABOUT_DESCRIPTION,
     url: "/about/",
     siteName: SITE_NAME,
     locale: "ja_JP",
     type: "website",
     images: [{ url: "/og/stylish.jpg", width: 1200, height: 630, alt: `${SITE_NAME} ${ABOUT_TITLE}` }],
+  },
+  twitter: {
+    title: `${ABOUT_TITLE}｜${SITE_NAME}`,
+    description: ABOUT_DESCRIPTION,
   },
 };
 
@@ -29,8 +33,10 @@ export default function AboutPage() {
       <Section space="md" labelledBy="about-title">
         <Grid columns="splitWide" align="center">
           <Stack gap={5}>
-            <Eyebrow intro>{ABOUT_TITLE}</Eyebrow>
-            <LogoTitle id="about-title" />
+            <Eyebrow as="h1" id="about-title" intro>
+              {ABOUT_TITLE}
+            </Eyebrow>
+            <LogoTitle />
             <Text variant="lead" intro>
               オフィスの飲み会を任されたあなたのためのサイトです。定時後に出すノンアルコールを、場面と見た目、サイズ、味から選べます。
             </Text>

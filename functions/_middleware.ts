@@ -53,11 +53,17 @@ export function isRscPayload(pathname: string): boolean {
 }
 
 /**
- * `/llms.txt` is served through this middleware (`_routes.json` includes `/*`),
- * so `public/_headers` does not apply. A 200 is the generated text file.
+ * `/llms.txt` and the IndexNow key file are served through this middleware
+ * (`_routes.json` includes `/*`), so `public/_headers` does not apply.
+ * Keep the key path in sync with lib/indexnow.ts (check-llms.mjs verifies both).
  */
+const INDEXNOW_KEY_PATH = "/915edea2a857c3f5461378b2b94e0001d376490b71d65131a69b89d6650c2984.txt";
+
 export function llmsContentType(pathname: string, status: number): string | null {
-  if (pathname !== "/llms.txt" || status !== 200) {
+  if (status !== 200) {
+    return null;
+  }
+  if (pathname !== "/llms.txt" && pathname !== INDEXNOW_KEY_PATH) {
     return null;
   }
   return "text/plain; charset=utf-8";
@@ -80,10 +86,10 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     });
   }
   const response = await context.next();
-  const llmsType = llmsContentType(url.pathname, response.status);
-  if (llmsType) {
+  const plainType = llmsContentType(url.pathname, response.status);
+  if (plainType) {
     const headers = new Headers(response.headers);
-    headers.set("content-type", llmsType);
+    headers.set("content-type", plainType);
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   }
   if (!isRscPayload(url.pathname)) {

@@ -18,7 +18,7 @@ function runNodeScript(script: string): void {
 }
 
 export default function nextConfig(phase: string): NextConfig {
-  // Client shelf data. Dev and build both compile app/drink/DrinkIndexShelf.tsx, which imports it.
+  // Shelf data for /drink/ and any other importer of data/drink-shelf.json.
   runNodeScript("scripts/build-drink-shelf.mts");
   if (phase === PHASE_PRODUCTION_BUILD) {
     // `output: "export"` cannot serve a sitemap or llms.txt route. Write them

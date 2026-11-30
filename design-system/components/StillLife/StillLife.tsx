@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { stillDimensions } from "@/lib/still-dimensions";
 import { cx } from "../../cx";
 import { PHOTOS, type PhotoName } from "./photos";
 import styles from "./StillLife.module.css";
@@ -62,6 +63,8 @@ type ExternalPhotoProps = {
    * the LCP still on a drink page can omit it and keep the full file only.
    */
   sizes?: string;
+  width?: number;
+  height?: number;
 };
 
 /** /drinks/<slug>.webp → the 320w thumb next to it, when sizes is set. */
@@ -71,14 +74,17 @@ function drinkSrcSet(src: string): string | undefined {
 }
 
 /** A still life that is not in the local photo catalog. Use for a drink's 静物URL. */
-export function ExternalPhoto({ src, alt, priority = false, lazy = true, sizes }: ExternalPhotoProps) {
+export function ExternalPhoto({ src, alt, priority = false, lazy = true, sizes, width, height }: ExternalPhotoProps) {
   const eager = priority || !lazy;
   const srcSet = sizes ? drinkSrcSet(src) : undefined;
+  const dims = width && height ? { width, height } : stillDimensions(src);
   return (
     <img
       src={src}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
+      width={dims?.width}
+      height={dims?.height}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}

@@ -51,7 +51,7 @@ export function DrinkShowcase({ drinks, columns = 3, label, stagger = true }: Dr
                   src={drink.seasonUrl}
                   srcSet={seasonSrcSet(drink.seasonUrl)}
                   sizes={SHOWCASE_SIZES}
-                  alt=""
+                  alt={drink.name}
                   width={1200}
                   height={1200}
                   loading="lazy"
@@ -61,7 +61,7 @@ export function DrinkShowcase({ drinks, columns = 3, label, stagger = true }: Dr
               </StillLife>
             ) : drink.stillUrl ? (
               <StillLife ratio="4:5" radius="md" fit="plinth">
-                <ExternalPhoto src={drink.stillUrl} alt="" sizes={SHOWCASE_SIZES} />
+                <ExternalPhoto src={drink.stillUrl} alt={drink.name} sizes={SHOWCASE_SIZES} />
               </StillLife>
             ) : null}
             <span className={cx(styles.copy, !drink.stillUrl && !drink.seasonUrl && styles.plain)}>

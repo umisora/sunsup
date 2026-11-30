@@ -6,15 +6,27 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 export const HTML_LIMIT_BYTES = 1_500_000;
+// /drink/ used to ship ~990KB of pictured cards. The lite list plus the ItemList should stay under this.
+export const DRINK_INDEX_LIMIT_BYTES = 800_000;
 
 /**
  * @param {{ path: string, bytes: number }[]} files
  * @returns {string[]}
  */
-export function htmlSizeIssues(files, limit = HTML_LIMIT_BYTES) {
-  return files
-    .filter((file) => file.bytes > limit)
-    .map((file) => `${file.path} is ${file.bytes} bytes, over the ${limit} byte HTML limit`);
+export function isDrinkIndexHtml(path) {
+  return path === "drink/index.html" || path.endsWith("/drink/index.html");
+}
+
+export function htmlSizeIssues(files, limit = HTML_LIMIT_BYTES, drinkIndexLimit = DRINK_INDEX_LIMIT_BYTES) {
+  const issues = [];
+  for (const file of files) {
+    if (isDrinkIndexHtml(file.path) && file.bytes > drinkIndexLimit) {
+      issues.push(`${file.path} is ${file.bytes} bytes, over the ${drinkIndexLimit} byte /drink/ HTML limit`);
+    } else if (file.bytes > limit) {
+      issues.push(`${file.path} is ${file.bytes} bytes, over the ${limit} byte HTML limit`);
+    }
+  }
+  return issues;
 }
 
 function walkHtml(dir) {
@@ -44,6 +56,14 @@ export function selfTestHtmlSize() {
   const empty = htmlSizeIssues([]);
   if (empty.length !== 0) {
     throw new Error("self-test: no files should not fail");
+  }
+  const drinkOver = htmlSizeIssues([{ path: "out/drink/index.html", bytes: DRINK_INDEX_LIMIT_BYTES + 1 }]);
+  if (drinkOver.length !== 1 || !drinkOver[0].includes("/drink/")) {
+    throw new Error(`self-test: oversized /drink/ HTML was not flagged: ${drinkOver.join("; ")}`);
+  }
+  const drinkOk = htmlSizeIssues([{ path: "out/drink/index.html", bytes: DRINK_INDEX_LIMIT_BYTES }]);
+  if (drinkOk.length !== 0) {
+    throw new Error(`self-test: a /drink/ file of exactly ${DRINK_INDEX_LIMIT_BYTES} bytes was rejected`);
   }
 }
 

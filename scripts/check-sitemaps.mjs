@@ -75,10 +75,36 @@ const robots = readFileSync(join("out", "robots.txt"), "utf8");
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) {
   fail("robots.txt Sitemap line is not the sitemap index");
 }
-if (!indexXml.includes("<sitemapindex") || indexXml.includes("<urlset") || indexXml.includes("<lastmod>")) {
-  fail("sitemap.xml must be a sitemap index with no urlset and no lastmod");
+if (!indexXml.includes("<sitemapindex") || indexXml.includes("<urlset")) {
+  fail("sitemap.xml must be a sitemap index with no urlset");
 }
-const indexLocs = locs(indexXml);
+function indexEntries(xml) {
+  const blocks = [...xml.matchAll(/<sitemap>([\s\S]*?)<\/sitemap>/g)].map((match) => match[1]);
+  return blocks.map((block) => {
+    const found = [...block.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
+    const lastmods = [...block.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((match) => match[1]);
+    if (found.length !== 1) {
+      fail(`sitemap index entry has ${found.length} locs`);
+    }
+    if (lastmods.length > 1) {
+      fail(`sitemap index entry has ${lastmods.length} lastmods`);
+    }
+    const lastmod = lastmods[0] ?? null;
+    if (lastmod != null && (!DAY.test(lastmod) || lastmod > today)) {
+      fail(`sitemap index lastmod ${lastmod} is not a YYYY-MM-DD on or before ${today} (Asia/Tokyo)`);
+    }
+    return { loc: found[0] ?? "", lastmod };
+  });
+}
+function latestLastmod(entries) {
+  const days = entries.map((entry) => entry.lastmod).filter(Boolean);
+  if (days.length === 0) {
+    return null;
+  }
+  return days.reduce((latest, day) => (day > latest ? day : latest));
+}
+const sitemapIndex = indexEntries(indexXml);
+const indexLocs = sitemapIndex.map((entry) => entry.loc);
 const expectedIndex = [`${ORIGIN}/sitemap-scenes.xml`, `${ORIGIN}/sitemap-categories.xml`, `${ORIGIN}/sitemap-drinks.xml`];
 if (indexLocs.join("\n") !== expectedIndex.join("\n")) {
   fail(`sitemap index locs are ${indexLocs.join(", ") || "empty"}`);
@@ -110,6 +136,17 @@ function entries(xml, file) {
 const sceneEntries = indexXml ? entries(scenesXml, "sitemap-scenes.xml") : [];
 const categoryEntries = indexXml ? entries(categoriesXml, "sitemap-categories.xml") : [];
 const drinkEntries = indexXml ? entries(drinksXml, "sitemap-drinks.xml") : [];
+for (const [loc, child] of [
+  [`${ORIGIN}/sitemap-scenes.xml`, sceneEntries],
+  [`${ORIGIN}/sitemap-categories.xml`, categoryEntries],
+  [`${ORIGIN}/sitemap-drinks.xml`, drinkEntries],
+]) {
+  const entry = sitemapIndex.find((item) => item.loc === loc);
+  const expected = latestLastmod(child);
+  if ((entry?.lastmod ?? null) !== expected) {
+    fail(`sitemap index lastmod for ${loc} is ${entry?.lastmod ?? "missing"}, expected ${expected ?? "none"} (latest lastmod in the child sitemap)`);
+  }
+}
 const sceneLocs = sceneEntries.map((entry) => entry.loc);
 const categoryLocs = categoryEntries.map((entry) => entry.loc);
 const drinkLocs = drinkEntries.map((entry) => entry.loc);

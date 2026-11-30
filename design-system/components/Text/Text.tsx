@@ -53,14 +53,15 @@ type EyebrowProps = {
   tone?: "accent" | "inverse";
   id?: string;
   intro?: boolean;
+  as?: "p" | "h1";
   children: ReactNode;
 };
 
-export function Eyebrow({ tone = "accent", id, intro = false, children }: EyebrowProps) {
+export function Eyebrow({ tone = "accent", id, intro = false, as: Tag = "p", children }: EyebrowProps) {
   return (
-    <p id={id} className={cx(styles.eyebrow, tone === "inverse" && styles.eyebrowInverse)} data-intro={intro || undefined}>
+    <Tag id={id} className={cx(styles.eyebrow, tone === "inverse" && styles.eyebrowInverse)} data-intro={intro || undefined}>
       {children}
-    </p>
+    </Tag>
   );
 }
 

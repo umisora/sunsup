@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { CategoryNav, Motion, PageIntro, Phrase, Photo, Section, ShelfHead, SITE_NAME, Stack, TableShelf, Text, TextLink, VenueLink } from "@/design-system";
-import { categoryHref, DRINK_INDEX_DESCRIPTION, DRINK_INDEX_TITLE, drinkGroups } from "@/lib/drinks";
+import { categoryHref, DRINK_INDEX_DESCRIPTION, DRINK_INDEX_TITLE, drinkGroups, SITE_ORIGIN } from "@/lib/drinks";
 import { SCENES, scenePath } from "@/lib/scenes";
 import { publishedTags } from "@/lib/tags";
-import { jsonLdText, pageJsonLd } from "@/lib/jsonld";
+import { drinkItemList, jsonLdText, pageJsonLd } from "@/lib/jsonld";
 import { DrinkIndexShelf } from "./DrinkIndexShelf";
 
 export const metadata: Metadata = {
@@ -25,12 +25,19 @@ export default function DrinkIndexPage() {
   const groups = drinkGroups();
   const categories = groups.map((group) => ({ id: group.id, category: group.category, count: group.drinks.length, href: categoryHref(group.id) }));
   const total = categories.reduce((sum, item) => sum + item.count, 0);
+  const listed = groups.flatMap((group) => group.drinks);
+
+  const jsonLd = [
+    ...pageJsonLd("/drink/", DRINK_INDEX_TITLE, DRINK_INDEX_DESCRIPTION, `${SITE_ORIGIN}/drink/#drinks`),
+    drinkItemList("/drink/", DRINK_INDEX_TITLE, listed),
+  ];
 
   return (
-    <Motion>
-      {pageJsonLd("/drink/", DRINK_INDEX_TITLE, DRINK_INDEX_DESCRIPTION).map((data, index) => (
+    <>
+      {jsonLd.map((data, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(data) }} />
       ))}
+      <Motion>
       <PageIntro
         id="list-title"
         compact
@@ -71,9 +78,10 @@ export default function DrinkIndexPage() {
           <Text variant="body">
             容器ごとに分けた<TextLink href={categoryHref(group.id)}>{group.category}のページ</TextLink>もあります。
           </Text>
-          <DrinkIndexShelf id={group.id} count={group.drinks.length} opening={index === 0} defer={index > 0} />
+          <DrinkIndexShelf id={group.id} count={group.drinks.length} />
         </Section>
       ))}
     </Motion>
+    </>
   );
 }

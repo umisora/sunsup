@@ -1,5 +1,6 @@
 // Writes public/sitemap.xml (index), sitemap-scenes.xml, sitemap-categories.xml
 // and sitemap-drinks.xml before `next build` copies public/ into the static export.
+// The index lastmod on each child file is the latest lastmod inside that file.
 //
 // lastmod is the Asia/Tokyo calendar date of the latest git commit that touched
 // the source that owns that URL. Drink rows ignore Amazon / 楽天 / 直販 / その他
@@ -244,8 +245,25 @@ function urlset(entries) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
-function index(locs) {
-  const body = locs.map((loc) => `<sitemap>\n<loc>${escapeXml(loc)}</loc>\n</sitemap>`).join("\n");
+function latestLastmod(entries) {
+  const days = entries.map((entry) => entry.lastmod).filter(Boolean);
+  if (days.length === 0) {
+    return null;
+  }
+  return days.reduce((latest, day) => (day > latest ? day : latest));
+}
+
+function index(entries) {
+  const body = entries
+    .map((entry) => {
+      const lines = ["<sitemap>", `<loc>${escapeXml(entry.loc)}</loc>`];
+      if (entry.lastmod) {
+        lines.push(`<lastmod>${entry.lastmod}</lastmod>`);
+      }
+      lines.push("</sitemap>");
+      return lines.join("\n");
+    })
+    .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`;
 }
 
@@ -462,9 +480,9 @@ publish("public/sitemap-drinks.xml", urlset(drinks));
 publish(
   "public/sitemap.xml",
   index([
-    `${SITE_ORIGIN}/sitemap-scenes.xml`,
-    `${SITE_ORIGIN}/sitemap-categories.xml`,
-    `${SITE_ORIGIN}/sitemap-drinks.xml`,
+    { loc: `${SITE_ORIGIN}/sitemap-scenes.xml`, lastmod: latestLastmod(scenes) },
+    { loc: `${SITE_ORIGIN}/sitemap-categories.xml`, lastmod: latestLastmod(categories) },
+    { loc: `${SITE_ORIGIN}/sitemap-drinks.xml`, lastmod: latestLastmod(drinks) },
   ]),
 );
 retireStale();

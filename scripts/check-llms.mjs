@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { llmsContentType } from "../functions/_middleware.ts";
+import { INDEXNOW_KEY, INDEXNOW_KEY_PATH } from "../lib/indexnow.ts";
 
 const ORIGIN = "https://stylish.sunsup.me";
 const SUFFIX = "｜STYLISH!";
@@ -29,6 +30,12 @@ function selfTestContentType() {
   }
   if (llmsContentType("/llms.txt", 404) !== null || llmsContentType("/robots.txt", 200) !== null || llmsContentType("/index.txt", 200) !== null) {
     fail("llms content type leaked onto another response");
+  }
+  if (llmsContentType(INDEXNOW_KEY_PATH, 200) !== "text/plain; charset=utf-8") {
+    fail("IndexNow key file 200 is not text/plain; charset=utf-8");
+  }
+  if (llmsContentType(INDEXNOW_KEY_PATH, 404) !== null) {
+    fail("IndexNow content type leaked onto a 404");
   }
 }
 
@@ -85,6 +92,16 @@ function titleMatches(llmsTitle, htmlTitle) {
 }
 
 selfTestContentType();
+
+{
+  const keyFile = join("out", `${INDEXNOW_KEY}.txt`);
+  if (!existsSync(keyFile)) {
+    fail(`missing ${keyFile}`);
+  } else if (readFileSync(keyFile, "utf8").trim() !== INDEXNOW_KEY) {
+    fail("out IndexNow key file does not match lib/indexnow.ts");
+  }
+}
+
 
 const text = readOut("llms.txt");
 if (text == null) {

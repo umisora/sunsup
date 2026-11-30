@@ -80,6 +80,23 @@ export function metaFindings(pages) {
   if (!home || home.title !== HOME_TITLE) failures.push("home title is not the approved line");
   if (!home || home.description !== HOME_DESCRIPTION) failures.push("home description changed");
   if (!about || about.description !== ABOUT_DESCRIPTION) failures.push("about description is not the approved line");
+  for (const page of [home, about]) {
+    if (!page) continue;
+    if (page.ogTitle && page.ogTitle !== page.title) {
+      failures.push(`${page.route} og:title does not match the document title`);
+    }
+    if (page.ogDescription && page.ogDescription !== page.description) {
+      failures.push(`${page.route} og:description does not match the meta description`);
+    }
+    if (page.twitterTitle && page.twitterTitle !== page.title) {
+      failures.push(`${page.route} twitter:title does not match the document title`);
+    }
+    if (page.twitterDescription && page.twitterDescription !== page.description) {
+      failures.push(`${page.route} twitter:description does not match the meta description`);
+    }
+  }
+  if (home && "ogTitle" in home && !home.ogTitle) failures.push("home og:title is missing");
+  if (about && "ogDescription" in about && !about.ogDescription) failures.push("about og:description is missing");
 
   return { failures, longTitles, shortDrinkDescriptions, longDrinkDescriptions };
 }
@@ -131,11 +148,22 @@ export function selfTestMeta() {
   }
 }
 
+function metaContent(html, attr, name) {
+  const tag = html.match(new RegExp(`<meta\\b[^>]*${attr}="${name}"[^>]*>`));
+  return decode(tag?.[0].match(/\bcontent="([^"]*)"/)?.[1] ?? "");
+}
+
 function readMeta(html) {
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
-  const descriptionTag = html.match(/<meta\b[^>]*name="description"[^>]*>/);
-  const description = decode(descriptionTag?.[0].match(/\bcontent="([^"]*)"/)?.[1] ?? "");
-  return { title, description };
+  const description = metaContent(html, "name", "description");
+  return {
+    title,
+    description,
+    ogTitle: metaContent(html, "property", "og:title"),
+    ogDescription: metaContent(html, "property", "og:description"),
+    twitterTitle: metaContent(html, "name", "twitter:title"),
+    twitterDescription: metaContent(html, "name", "twitter:description"),
+  };
 }
 
 function walkHtml(dir, prefix = "") {

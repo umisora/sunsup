@@ -780,6 +780,18 @@ if (!homeHtml.includes('<meta property="og:url" content="https://stylish.sunsup.
 }
 
 
+// About H1 is the existing page title, not the logo.
+{
+  const about = read("about/index.html");
+  if (!about.includes("<h1 id=\"about-title\"") || !about.includes(">このサイトについて</h1>")) {
+    fail("about H1 is not 「このサイトについて」");
+  }
+  const heading = about.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
+  if (heading && heading[0].includes("stylish-logo")) {
+    fail("about H1 still wraps the logo");
+  }
+}
+
 // Scene, office and category pages ship ItemList + BreadcrumbList; top pages ship WebSite or BreadcrumbList.
 {
   const need = [
@@ -787,7 +799,7 @@ if (!homeHtml.includes('<meta property="og:url" content="https://stylish.sunsup.
     ["category/citrus/index.html", ["ItemList", "BreadcrumbList"]],
     ["index.html", ["WebSite"]],
     ["about/index.html", ["BreadcrumbList"]],
-    ["drink/index.html", ["BreadcrumbList"]],
+    ["drink/index.html", ["ItemList", "BreadcrumbList"]],
     ["ba/office/index.html", ["ItemList", "BreadcrumbList"]],
     ["drink/kimino-yuzu/index.html", ["Product", "BreadcrumbList"]],
   ];
