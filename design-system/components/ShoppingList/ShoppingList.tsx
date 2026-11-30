@@ -157,7 +157,7 @@ export function ShoppingList({ headingId, title, cards, url, emphasizeStores = f
               <div className={styles.top}>
                 <span className={styles.photo}>
                   <StillLife ratio="fill" radius="sm" fit="plinth">
-                    <ExternalPhoto src={line.item.still} alt="" sizes="84px" />
+                    <ExternalPhoto src={line.item.still} alt={line.item.name} sizes="84px" />
                   </StillLife>
                 </span>
                 <div className={styles.body}>
@@ -209,7 +209,7 @@ export function ShoppingList({ headingId, title, cards, url, emphasizeStores = f
                             onClick={() => setPicks((current) => ({ ...current, [line.role]: item.slug }))}
                           >
                             <StillLife ratio="fill" radius="sm" fit="plinth">
-                              <ExternalPhoto src={item.still} alt="" sizes="40px" />
+                              <ExternalPhoto src={item.still} alt={item.name} sizes="40px" />
                             </StillLife>
                           </button>
                         </li>

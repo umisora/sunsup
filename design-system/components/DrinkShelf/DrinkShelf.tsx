@@ -17,6 +17,8 @@ type DrinkShelfProps = {
   opening?: boolean;
   /** Skip layout until this shelf nears the viewport. Keep the opening shelf off. */
   defer?: boolean;
+  /** Name, size and a crawlable link only. Used on /drink/ so the HTML stays small. */
+  lite?: boolean;
 };
 
 const EAGER_STILLS = 6;
@@ -37,7 +39,31 @@ export function ArrowGlyph() {
  * Drinks on the table: a still beside its name, in columns once the shelf is wide.
  * Every still stands on the same plinth. A drink with no still is a line only — no frame, no stand-in photograph.
  */
-export function DrinkShelf({ drinks, opening = false, defer = false }: DrinkShelfProps) {
+export function DrinkShelf({ drinks, opening = false, defer = false, lite = false }: DrinkShelfProps) {
+  if (lite) {
+    return (
+      <div className={styles.block}>
+        <ul className={cx(styles.ledger, styles.ledgerOnly)}>
+          {drinks.map((drink, index) => (
+            <li key={drink.slug}>
+              <Link href={`/drink/${drink.slug}/`} className={styles.plain}>
+                <span className={styles.no} aria-hidden="true">
+                  {folio(index)}
+                </span>
+                <span className={styles.plainCopy}>
+                  <span className={styles.name}>
+                    <SoftBreak text={drink.name} />
+                  </span>
+                  <span className={styles.size}>{drink.size}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   const pictured = drinks.filter((drink) => drink.stillUrl !== "");
   const plain = drinks.filter((drink) => drink.stillUrl === "");
 
@@ -53,7 +79,7 @@ export function DrinkShelf({ drinks, opening = false, defer = false }: DrinkShel
                     <StillLife ratio="fill" radius="sm" fit="plinth">
                       <ExternalPhoto
                         src={drink.stillUrl}
-                        alt=""
+                        alt={drink.name}
                         priority={opening && index === 0}
                         lazy={!(opening && index < EAGER_STILLS)}
                         sizes="(max-width: 519px) 28vw, 120px"

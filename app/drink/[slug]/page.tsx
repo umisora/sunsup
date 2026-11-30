@@ -113,7 +113,7 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
   const still = (priority: boolean) =>
     drink.stillUrl ? (
       <StillLife ratio="1:1" radius="lg" fit="plinth" intro={priority}>
-        <ExternalPhoto src={drink.stillUrl} alt={priority ? drink.name : ""} priority={priority} sizes={priority ? undefined : "(max-width: 959px) 80vw, 420px"} />
+        <ExternalPhoto src={drink.stillUrl} alt={drink.name} priority={priority} sizes={priority ? undefined : "(max-width: 959px) 80vw, 420px"} />
       </StillLife>
     ) : undefined;
   // Drinks with seasonal studio stills open on today's season; the white cutout stays for the close-up card.

@@ -27,20 +27,24 @@ import { TABLE_CAST } from "@/design-system/components/TableArrival/cast";
 import { categorySummaries, getDrink, loadDrinks, officeEntries, seasonalPicks, seasonOf } from "@/lib/drinks";
 import { SCENES, scenePath } from "@/lib/scenes";
 import { DEFAULT_STORY_ID, STORIES, storyById, type Daypart, type Season } from "@/lib/visit";
-import { HOME_TITLE } from "@/design-system/brand";
+import { HOME_TITLE, SITE_DESCRIPTION } from "@/design-system/brand";
 import { jsonLdText, siteJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${SITE_NAME}｜飲み会向けのノンアルコール`,
-    description: "オフィスの飲み会を任された人が、定時後に出すノンアルコールを選ぶサイトです。",
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
     locale: "ja_JP",
     type: "website",
     images: [{ url: "/og/stylish.jpg", width: 1200, height: 630, alt: `${SITE_NAME} 飲み会向けのノンアルコール` }],
+  },
+  twitter: {
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

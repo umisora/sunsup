@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION = "オフィスの飲み会を任された人が�
 /** Document title for `/`. Absolute: the layout template must not append another `｜STYLISH!`. */
 export const HOME_TITLE = "飲み会のノンアル、おしゃれに選ぶ｜STYLISH!";
 
-/** Document title for `/about/`. The visible heading is the logo. */
+/** Document title for `/about/`, and the visible heading on that page. */
 export const ABOUT_TITLE = "このサイトについて";
 
 /** Meta description for `/about/`. The top page keeps SITE_DESCRIPTION. */
