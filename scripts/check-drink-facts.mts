@@ -1,6 +1,6 @@
 // Pilot facts table: data/drink-facts.json is the only source.
-// Each slug must be a published drink, every calorie line must become valid
-// NutritionInformation, and the built page must show that table and no other drink may.
+// Each slug must be a published drink, the built page must show that table,
+// and Product JSON-LD must not carry nutrition (schema.org defines it on MenuItem and Recipe).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { drinkFacts, drinkFactSlugs, FACT_LABELS } from "../lib/drink-facts.ts";
@@ -63,21 +63,10 @@ for (const slug of slugs) {
       fail(`${slug} row ${row.label} is empty or 「不明」`);
     }
   }
-  if (!facts.nutrition) {
-    fail(`${slug} calories are not a citable energy value`);
-  }
   const nodes = drinkJsonLd(drink) as Array<Record<string, unknown>>;
   const product = nodes.find((item) => item["@type"] === "Product");
-  const nutrition = product?.nutrition as Record<string, unknown> | undefined;
-  if (!facts.nutrition) {
-    continue;
-  }
-  if (
-    nutrition?.["@type"] !== "NutritionInformation" ||
-    nutrition.calories !== facts.nutrition.calories ||
-    nutrition.servingSize !== facts.nutrition.servingSize
-  ) {
-    fail(`${slug} Product nutrition does not match the facts table`);
+  if (product && "nutrition" in product) {
+    fail(`${slug} Product JSON-LD has nutrition`);
   }
 
   const htmlPath = join("out", "drink", slug, "index.html");
@@ -97,9 +86,8 @@ for (const slug of slugs) {
   if (!sourceLink(html, facts.source)) {
     fail(`${slug} page is missing the maker source link`);
   }
-  const amount = facts.nutrition.calories.replace(/ kcal$/, "kcal");
-  if (!html.includes(amount) || !html.includes(facts.nutrition.servingSize)) {
-    fail(`${slug} page does not show the nutrition values used in JSON-LD`);
+  if (html.includes('"nutrition"')) {
+    fail(`${slug} page JSON-LD includes nutrition`);
   }
 }
 

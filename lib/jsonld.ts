@@ -1,11 +1,11 @@
 /**
  * schema.org JSON-LD. Only facts already on the page: the title, the meta description,
- * the catalog row, the STYLISH! mark, and — when the page shows 原材料とカロリー —
- * NutritionInformation taken from that table. No price, offer, rating, review, contact or address.
+ * the catalog row, and the STYLISH! mark. No price, offer, rating, review, contact or address.
  * The brand is left off Product because the catalog has no brand column.
+ * nutrition is not added: schema.org defines it on MenuItem and Recipe, not Product.
+ * The 原材料とカロリー table stays in the page HTML.
  */
 import { HOME_TITLE, SITE_DESCRIPTION, SITE_NAME } from "../design-system/brand";
-import { drinkFacts } from "./drink-facts";
 import { categoryHref, categoryId, drinkDescription, drinkTitle, SITE_ORIGIN, type Drink } from "./drinks";
 import { volumeMl } from "./servings";
 
@@ -109,14 +109,6 @@ export function drinkJsonLd(drink: Drink): object[] {
   }
   if (size) {
     product.size = size;
-  }
-  const nutrition = drinkFacts(drink.slug)?.nutrition;
-  if (nutrition) {
-    product.nutrition = {
-      "@type": "NutritionInformation",
-      calories: nutrition.calories,
-      servingSize: nutrition.servingSize,
-    };
   }
   const shelf = categoryId(drink);
   const breadcrumbs = {
