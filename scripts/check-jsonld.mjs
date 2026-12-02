@@ -4,7 +4,8 @@
 // is that Organization. Name and description must match the page's title and meta description.
 // Category, tag and /ba/ pages, including /ba/office/, keep an ItemList of drink URLs.
 // A Product must have a name, and a drink page's Product still comes only from catalog facts
-// (no price, offer, rating, review or brand).
+// (no price, offer, rating, review, brand, or nutrition). schema.org nutrition belongs to
+// MenuItem and Recipe, not Product. The visible 原材料とカロリー table is not copied into JSON-LD.
 // Next also writes 404.html, the status-code copy of /404/. That file is not a second route.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +15,7 @@ const fail = (message) => failures.push(message);
 
 const ALLOWED_TYPES = new Set(["Organization", "WebPage", "CollectionPage", "WebSite", "BreadcrumbList", "ItemList", "Product"]);
 const PRODUCT_KEYS = new Set(["@context", "@type", "@id", "name", "description", "url", "category", "image", "size"]);
-const INVENTED = ["offers", "price", "priceCurrency", "aggregateRating", "review", "brand"];
+const INVENTED = ["offers", "price", "priceCurrency", "aggregateRating", "review", "brand", "nutrition"];
 
 function decode(value) {
   return value

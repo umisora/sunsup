@@ -4,7 +4,8 @@
 //
 // lastmod is the Asia/Tokyo calendar date of the latest git commit that touched
 // the source that owns that URL. Drink rows ignore Amazon / 楽天 / 直販 / その他
-// URL-only edits, so filling store links does not bump lastmod. It is omitted
+// URL-only edits, so filling store links does not bump lastmod. A drink-facts
+// record is content for that drink URL, so it does move lastmod. It is omitted
 // when that date would be wrong: a shallow clone (blame stamps the boundary
 // commit), an uncommitted content change, a page whose HTML follows the build
 // clock, or a drink whose hero still does.
@@ -277,6 +278,7 @@ const OUTPUTS = ["public/sitemap.xml", "public/sitemap-scenes.xml", "public/site
 const RETIRED = ["public/sitemap-pages.xml"];
 const SOURCES = [
   "data/drinks.csv",
+  "data/drink-facts.json",
   "data/still-seasons.json",
   "lib/drinks.ts",
   "lib/scenes.ts",

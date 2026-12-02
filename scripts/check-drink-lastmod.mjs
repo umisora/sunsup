@@ -5,6 +5,8 @@ import {
   dayFromUnix,
   drinkContentLastmods,
   drinkContentTimes,
+  factContentTimes,
+  mergeContentTime,
   rowsBySlug,
 } from "./drink-lastmod.mjs";
 
@@ -88,6 +90,37 @@ const dirtyStore = drinkContentTimes({
 });
 expect(dirtyStore.get("peach") === t3, `uncommitted store URL must keep lastmod ${t3}, got ${dirtyStore.get("peach")}`);
 
+const factsOlder = `{
+  "peach": {"calories": "1kcal（100mlあたり）", "source": "https://official.example/peach"}
+}
+`;
+const factsAdded = `{
+  "peach": {"calories": "1kcal（100mlあたり）", "source": "https://official.example/peach"},
+  "ginger": {"ingredients": "生姜", "source": "https://official.example/ginger"}
+}
+`;
+const factHistory = [
+  { time: t3, text: factsAdded },
+  { time: t1, text: factsOlder },
+];
+const factsCommitted = factContentTimes({
+  currentText: factsAdded,
+  headText: factsAdded,
+  history: factHistory,
+});
+expect(factsCommitted.get("ginger") === t3, `new facts lastmod was ${factsCommitted.get("ginger")}`);
+expect(factsCommitted.get("peach") === t1, `unchanged facts lastmod was ${factsCommitted.get("peach")}`);
+const factsDirty = factContentTimes({
+  currentText: factsAdded.replace("生姜", "しょうが"),
+  headText: factsAdded,
+  history: factHistory,
+});
+expect(factsDirty.get("ginger") == null, "uncommitted facts edit must omit lastmod");
+expect(factsDirty.get("peach") === t1, `sibling facts should keep lastmod ${t1}, got ${factsDirty.get("peach")}`);
+expect(mergeContentTime(t1, t3) === t3, "facts commit must move lastmod past the csv date");
+expect(mergeContentTime(t3, undefined) === t3, "a drink with no facts keeps its csv lastmod");
+expect(mergeContentTime(t3, null) == null, "uncommitted facts must omit lastmod");
+
 // Live catalog: a later Rakuten-only commit must not stamp lastmod.
 const live = drinkContentLastmods();
 if (!live) {
@@ -95,6 +128,7 @@ if (!live) {
 } else {
   expect(live.get("fujiya-nectar-peach") === "2026-11-10", `fujiya-nectar-peach lastmod is ${live.get("fujiya-nectar-peach")} (later commits only added a Rakuten URL)`);
   expect(live.get("georgia-black-can") === "2026-11-27", `georgia-black-can lastmod is ${live.get("georgia-black-can")} (the official name change should move it)`);
+  expect(live.get("dole-strawberry-200") === "2026-12-02", `dole-strawberry-200 lastmod is ${live.get("dole-strawberry-200")} (the facts table is a content change)`);
 }
 
 if (failures.length > 0) {

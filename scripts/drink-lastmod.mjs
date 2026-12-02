@@ -1,6 +1,8 @@
 // Last content change of a drink row, ignoring store-URL-only edits.
 // Amazon / 楽天 / 直販 / その他 can change without moving sitemap lastmod.
 // Name, copy, official URL, image, vessel, and publish flags still move it.
+// A drink-facts.json record is page content too: its commit moves that drink's
+// lastmod, and an uncommitted edit omits the date. It is not a store URL.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
@@ -177,6 +179,112 @@ export function loadDrinkCsvHistory() {
   return { headText, history };
 }
 
+function canonicalFact(record) {
+  if (!record || typeof record !== "object") {
+    return null;
+  }
+  const ordered = {};
+  for (const key of Object.keys(record).sort()) {
+    ordered[key] = record[key];
+  }
+  return JSON.stringify(ordered);
+}
+
+function parseFacts(text) {
+  const map = new Map();
+  if (!text || !text.trim()) {
+    return map;
+  }
+  const data = JSON.parse(text);
+  for (const [slug, record] of Object.entries(data)) {
+    map.set(slug, canonicalFact(record));
+  }
+  return map;
+}
+
+/**
+ * history is newest-first: [{ time, text }] of data/drink-facts.json.
+ * A slug missing from the file has no entry. null means the working tree
+ * differs from HEAD for that record.
+ */
+export function factContentTimes({ currentText, headText, history }) {
+  const current = parseFacts(currentText);
+  const head = headText != null ? parseFacts(headText) : new Map();
+  const parsed = history.map((entry) => ({ time: entry.time, facts: parseFacts(entry.text) }));
+  const times = new Map();
+  const slugs = new Set([...current.keys(), ...head.keys()]);
+  for (const slug of slugs) {
+    const currentSig = current.get(slug) ?? null;
+    const headSig = head.get(slug) ?? null;
+    if (currentSig !== headSig) {
+      times.set(slug, null);
+      continue;
+    }
+    if (currentSig == null) {
+      continue;
+    }
+    let found = null;
+    for (let i = 0; i < parsed.length; i += 1) {
+      const sig = parsed[i].facts.get(slug) ?? null;
+      const older = parsed[i + 1];
+      const olderSig = older ? (older.facts.get(slug) ?? null) : null;
+      if (sig != null && sig !== olderSig) {
+        found = parsed[i].time;
+        break;
+      }
+    }
+    times.set(slug, found);
+  }
+  return times;
+}
+
+/** Later content commit wins. null (uncommitted) omits the date. */
+export function mergeContentTime(csvTime, factTime) {
+  if (factTime === undefined) {
+    return csvTime;
+  }
+  if (csvTime == null || factTime == null) {
+    return null;
+  }
+  return Math.max(csvTime, factTime);
+}
+
+function loadFactHistory() {
+  try {
+    execFileSync("git", ["rev-parse", "--is-inside-work-tree"], { stdio: "ignore" });
+  } catch {
+    return null;
+  }
+  let log = "";
+  try {
+    log = gitText(["log", "--format=%H %ct", "--", "data/drink-facts.json"]).trim();
+  } catch {
+    return null;
+  }
+  const history = [];
+  if (log) {
+    for (const line of log.split("\n")) {
+      const space = line.indexOf(" ");
+      const hash = line.slice(0, space);
+      const time = Number(line.slice(space + 1));
+      let text = "";
+      try {
+        text = gitText(["show", `${hash}:data/drink-facts.json`]);
+      } catch {
+        text = "";
+      }
+      history.push({ hash, time, text });
+    }
+  }
+  let headText = "";
+  try {
+    headText = gitText(["show", "HEAD:data/drink-facts.json"]);
+  } catch {
+    headText = "";
+  }
+  return { headText, history };
+}
+
 export function drinkContentLastmods(currentText = readFileSync("data/drinks.csv", "utf8"), loaded = loadDrinkCsvHistory()) {
   if (!loaded) {
     return null;
@@ -186,9 +294,27 @@ export function drinkContentLastmods(currentText = readFileSync("data/drinks.csv
     headText: loaded.headText,
     history: loaded.history,
   });
+  const factLoaded = loadFactHistory();
+  const factTimes = factLoaded
+    ? factContentTimes({
+        currentText: existsFactText(),
+        headText: factLoaded.headText,
+        history: factLoaded.history,
+      })
+    : null;
   const days = new Map();
   for (const [slug, time] of times) {
-    days.set(slug, time == null ? null : dayFromUnix(time));
+    const factTime = factTimes && factTimes.has(slug) ? factTimes.get(slug) : undefined;
+    const merged = mergeContentTime(time, factTime);
+    days.set(slug, merged == null ? null : dayFromUnix(merged));
   }
   return days;
+}
+
+function existsFactText() {
+  try {
+    return readFileSync("data/drink-facts.json", "utf8");
+  } catch {
+    return "";
+  }
 }

@@ -2,6 +2,8 @@
  * schema.org JSON-LD. Only facts already on the page: the title, the meta description,
  * the catalog row, and the STYLISH! mark. No price, offer, rating, review, contact or address.
  * The brand is left off Product because the catalog has no brand column.
+ * nutrition is not added: schema.org defines it on MenuItem and Recipe, not Product.
+ * The 原材料とカロリー table stays in the page HTML.
  */
 import { HOME_TITLE, SITE_DESCRIPTION, SITE_NAME } from "../design-system/brand";
 import { categoryHref, categoryId, drinkDescription, drinkTitle, SITE_ORIGIN, type Drink } from "./drinks";

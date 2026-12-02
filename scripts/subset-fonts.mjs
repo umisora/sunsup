@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 
 const SOURCE_DIRS = ["app", "design-system", "lib"];
-const EXTRA_FILES = ["data/drinks.csv"];
+const EXTRA_FILES = ["data/drinks.csv", "data/drink-facts.json"];
 const LATIN =
   " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 const USER_AGENT =
