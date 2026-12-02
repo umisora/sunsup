@@ -75,6 +75,7 @@ design-system/
 | `DrinkShowcase` | Short curated run (seasonal, venue six, related): still on plinth above name. | `drinks` (+ `label`), `columns` 3 · 4 |
 | `CategoryNav` / `ShelfHead` / `CategoryIndex` | Sticky category jump bar with counts · numbered shelf head · category index on the green band. | `categories`, `total` |
 | `ProductHero` / `FactList` | Drink page top: plinth still beside crumbs, collection number, name, size, store · the four axes as an editorial list. | `crumbs`, `folio`, `media`, `extra` |
+| `DrinkFacts` | Ingredients and calories for a drink that has a cited maker table. Omitted when the drink has no facts. | `rows`, `sourceHref` |
 | `TableCard` | Screenshot-ready close of a drink page: still, number, name, the fixed close line, store, share. Covers the dock. | `folio`, `media`, `actions`, `share` |
 | `DrinkTrail` / `VenueLink` | Previous / next drink on the shelf · compact card back to the venue. | |
 | `StoreDock` | Store link that appears once the page's own store button has scrolled away. Floating pill wide, bottom bar narrow. | `href`, `action`, `anchorId` |
@@ -110,5 +111,5 @@ If setup throws, or a node is still hidden while it sits in the viewport after t
 - `/ba/office`: `PageIntro` (media) → `Section` + `Grid aside` + `FillText prose` → `Grid thirds` of text `Tile`s → the six in `DrinkShowcase` → seasonal `DrinkShowcase` → `Section full` + `MediaPanel` with `JourneyCta to="drink"` and `ShareRow`
 - `/drink/shell`: `PageIntro` (`compact`) → `PeakStage` → `Grid split` (`StillLife` + `Grid halves` of `Tile`s) → `ClosingPanel` with back `JourneyCta` + `StoreSlot` (no rows)
 - `/drink/`: `PageIntro` (`compact`) → sticky `CategoryNav` → `TableShelf` → one `Section id` per category with `ShelfHead`. `DrinkShelf` puts each still beside its name and size, two columns once the shelf is wide, one when it is narrow. A drink without a still is a line only. Real stills are listed first
-- `/drink/[slug]`: `ProductHero` (plinth still only when the drink has one, `StoreSlot` with the one primary store button, `TableToggle`) → `FactList` for 場／見た目／サイズ／味 → `TableCard` (fixed close, store, `ShareRow`) → `DrinkTrail` → eight same-category drinks in `DrinkShowcase` + link to the shelf → `VenueLink` → `TableShelf` → `StoreDock`
+- `/drink/[slug]`: `ProductHero` (plinth still only when the drink has one, `StoreSlot` with the one primary store button, `TableToggle`) → `FactList` for 場／見た目／サイズ／味 → `DrinkFacts` when the drink has cited maker facts → `TableCard` (fixed close, store, `ShareRow`) → `DrinkTrail` → eight same-category drinks in `DrinkShowcase` + link to the shelf → `VenueLink` → `TableShelf` → `StoreDock`
 - `/about`: `Section` + `Grid splitWide` (mark title + `Photo`) → `Stack` of `InfoRow`s

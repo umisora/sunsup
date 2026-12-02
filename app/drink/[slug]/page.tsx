@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   Button,
+  DrinkFacts,
   DrinkShowcase,
   DrinkTrail,
   ExternalPhoto,
@@ -43,6 +44,7 @@ import {
   storeRows,
 } from "@/lib/drinks";
 import { isShopRow, OUT_LINKS_ID, outLinkMap } from "@/lib/out-links";
+import { drinkFacts } from "@/lib/drink-facts";
 import { drinkJsonLd, jsonLdText } from "@/lib/jsonld";
 import { scenePath, scenesFor } from "@/lib/scenes";
 import { heroSpecs } from "@/lib/servings";
@@ -109,6 +111,7 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
   const neighbours = shelfNeighbours(drink);
   const shelf = categoryHref(categoryId(drink));
   const tags = tagsForDrink(drink.slug).map((tag) => ({ href: tag.path, label: tag.title }));
+  const facts = drinkFacts(drink.slug);
   const folio = `No. ${String(catalogNumber(drink)).padStart(3, "0")} / ${loadDrinks().length}`;
   const still = (priority: boolean) =>
     drink.stillUrl ? (
@@ -157,6 +160,12 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
           facts={AXES.map((axis) => ({ key: axis.key, no: axis.no, title: axis.title, body: drink[axis.key] }))}
         />
       </Section>
+
+      {facts ? (
+        <Section space="md" labelledBy="facts-title">
+          <DrinkFacts id="facts-title" rows={facts.rows} sourceHref={facts.source} />
+        </Section>
+      ) : null}
 
       <Section space="md" label="このドリンクの紹介">
         <TableCard

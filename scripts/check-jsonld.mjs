@@ -4,7 +4,8 @@
 // is that Organization. Name and description must match the page's title and meta description.
 // Category, tag and /ba/ pages, including /ba/office/, keep an ItemList of drink URLs.
 // A Product must have a name, and a drink page's Product still comes only from catalog facts
-// (no price, offer, rating, review or brand).
+// (no price, offer, rating, review or brand). nutrition is allowed only as NutritionInformation
+// whose energy and serving are already written in the 原材料とカロリー table.
 // Next also writes 404.html, the status-code copy of /404/. That file is not a second route.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +14,8 @@ const failures = [];
 const fail = (message) => failures.push(message);
 
 const ALLOWED_TYPES = new Set(["Organization", "WebPage", "CollectionPage", "WebSite", "BreadcrumbList", "ItemList", "Product"]);
-const PRODUCT_KEYS = new Set(["@context", "@type", "@id", "name", "description", "url", "category", "image", "size"]);
+const PRODUCT_KEYS = new Set(["@context", "@type", "@id", "name", "description", "url", "category", "image", "size", "nutrition"]);
+const NUTRITION_KEYS = ["@type", "calories", "servingSize"];
 const INVENTED = ["offers", "price", "priceCurrency", "aggregateRating", "review", "brand"];
 
 function decode(value) {
@@ -474,6 +476,8 @@ for (const rel of htmlFiles) {
   routes.push(route);
 }
 
+const factSlugs = new Set(Object.keys(JSON.parse(readFileSync(join("data", "drink-facts.json"), "utf8"))));
+
 const [header, ...csvRows] = parseCsv(readFileSync(join("data", "drinks.csv"), "utf8"));
 const drinks = csvRows.map((row) => Object.fromEntries(header.map((key, index) => [key, row[index] ?? ""])));
 const publicDrinks = new Map(drinks.filter((drink) => drink["公開"] === "1").map((drink) => [drink.slug, drink]));
@@ -519,6 +523,24 @@ for (const route of routes) {
     if (!PRODUCT_KEYS.has(key)) {
       fail(`/drink/${drink.slug}/ Product has unexpected ${key}`);
     }
+  }
+  const nutrition = product.nutrition;
+  if (factSlugs.has(drink.slug)) {
+    const keys = nutrition && typeof nutrition === "object" ? Object.keys(nutrition).sort() : [];
+    const calories = nutrition?.calories;
+    const servingSize = nutrition?.servingSize;
+    const amount = typeof calories === "string" ? calories.match(/^(\d+(?:\.\d+)?) kcal$/) : null;
+    if (nutrition?.["@type"] !== "NutritionInformation" || keys.join() !== [...NUTRITION_KEYS].sort().join()) {
+      fail(`/drink/${drink.slug}/ nutrition is not NutritionInformation with calories and servingSize`);
+    } else if (!amount) {
+      fail(`/drink/${drink.slug}/ nutrition.calories is not an energy value`);
+    } else if (typeof servingSize !== "string" || servingSize.trim() === "") {
+      fail(`/drink/${drink.slug}/ nutrition.servingSize is empty`);
+    } else if (!html.includes(`${amount[1]}kcal`) || !html.includes(servingSize)) {
+      fail(`/drink/${drink.slug}/ nutrition is not written on the page`);
+    }
+  } else if (nutrition !== undefined) {
+    fail(`/drink/${drink.slug}/ has nutrition without a facts table`);
   }
   const text = JSON.stringify(items);
   for (const key of INVENTED) {
