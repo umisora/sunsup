@@ -19,7 +19,8 @@ function sourceLink(html: string, href: string): boolean {
   const anchors = html.match(/<a\b[^>]*>出典：メーカー公式ページ<\/a>/g) ?? [];
   return anchors.some((tag) => {
     const rel = /rel="([^"]*)"/.exec(tag)?.[1];
-    const hrefAttr = /href="([^"]*)"/.exec(tag)?.[1];
+    // React escapes & in the href. The cited URL is the one with &.
+    const hrefAttr = /href="([^"]*)"/.exec(tag)?.[1]?.replaceAll("&amp;", "&");
     return rel === "nofollow noopener" && hrefAttr === href;
   });
 }

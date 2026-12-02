@@ -31,5 +31,716 @@
     "volume": "245g",
     "calories": "41kcal（100gあたり）",
     "source": "https://www.asahiinryo.co.jp/products/fruit/bireleys_orange/2B0L2.html"
+  },
+  "kagome-acai-banana": {
+    "ingredients": "果実（りんご（輸入）、バナナ、マンゴー、レモン）、野菜（にんじん、ビート、ケール、ほうれん草、アスパラガス、クレソン、パセリ、かぼちゃ、レタス、キャベツ、だいこん、はくさい、たまねぎ、セロリ）、食物繊維、アサイーエキス／香料、クエン酸、ピロリン酸第二鉄",
+    "volume": "330ml",
+    "calories": "131kcal（1本330mlあたり）",
+    "source": "https://www.kagome.co.jp/products/drink/A0905/"
+  },
+  "kagome-gogo-fruit": {
+    "ingredients": "果実（りんご（輸入）、マンゴー、バナナ、ぶどう、いちご、もも、メロン、クランベリー、ブルーベリー、ラズベリー）／香料、ビタミンＣ、クエン酸",
+    "volume": "200ml",
+    "calories": "94kcal（200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.kagome.co.jp/products/drink/A5215/"
+  },
+  "kagome-acai-berry": {
+    "ingredients": "野菜（にんじん（輸入）、ケール、ほうれん草、アスパラガス、クレソン、パセリ、かぼちゃ、レタス、キャベツ、ビート、だいこん、はくさい、たまねぎ、セロリ）、果実（りんご、ブルーベリー、ざくろ、レモン）、食物繊維、アサイーエキス／香料、クエン酸、ピロリン酸第二鉄",
+    "volume": "330ml",
+    "calories": "129kcal（330mlあたり）",
+    "source": "https://www.kagome.co.jp/products/drink/A0901/"
+  },
+  "nippon-ale-hyuganatsu-500": {
+    "ingredients": "糖類（果糖ぶどう糖液糖、砂糖）、日向夏果汁/酸味料、香料、酸化防止剤（ビタミンC）",
+    "volume": "500g",
+    "calories": "170kcal（1本500gあたり）",
+    "juice": "1％",
+    "source": "https://www.itoen.jp/products/45011/"
+  },
+  "aoren-nebula-pack-1000": {
+    "ingredients": "りんご（青森県産）/酸味料、酸化防止剤（ビタミンC）、香料",
+    "volume": "1,000ml",
+    "calories": "100kcal（1本あたり）",
+    "juice": "100％",
+    "source": "https://www.aoren.or.jp/products/p020.html"
+  },
+  "tropicana-apple-250": {
+    "ingredients": "りんご（中国）／香料、酸化防止剤（ビタミンＣ）",
+    "volume": "250ml",
+    "calories": "140kcal（1本250mlあたり※推定値）",
+    "juice": "100％",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2169"
+  },
+  "meiji-fruit-ole": {
+    "ingredients": "ぶどう糖果糖液糖、乳製品、濃縮果汁（オレンジ、りんご、もも、西洋なし、パインアップル、レモン）、バナナピューレ／安定剤（CMC）、酸味料、ビタミンC、香料、着色料（β-カロテン）",
+    "volume": "200ml",
+    "calories": "99kcal（1本200mlあたり）",
+    "juice": "10％未満",
+    "source": "https://www.meiji.co.jp/products/drink/4902705027343.html"
+  },
+  "pom-pon-juice-800": {
+    "ingredients": "果実（うんしゅうみかん(国産)、オレンジ）／香料",
+    "volume": "800ml",
+    "calories": "45kcal（100mlあたり※当社推定値）",
+    "source": "https://www.ehime-inryo.co.jp/products/pom-juice/132460.html"
+  },
+  "delmonte-tomato-muten-800": {
+    "ingredients": "トマト（輸入）",
+    "volume": "800ml",
+    "calories": "40kcal（200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.kikkoman.co.jp/products/K55/detail/K550505.html"
+  },
+  "pom-apple-800": {
+    "ingredients": "りんご（スペイン又はトルコ又はチリ）／香料",
+    "volume": "800ml",
+    "calories": "46kcal（100mlあたり※当社推定値）",
+    "source": "https://www.ehime-inryo.co.jp/products/pom-juice/132410.html"
+  },
+  "pokka-clear-lemon": {
+    "ingredients": "レモンピールエキス（国内製造）／炭酸、酸味料、香料",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/water/sparkling/WV71.html"
+  },
+  "aoren-apple-shower-250": {
+    "ingredients": "りんご（青森県産）、糖類（異性化液糖・砂糖）/炭酸、酸味料、香料",
+    "volume": "250ml",
+    "calories": "130kcal（1缶250mlあたり）",
+    "juice": "25％",
+    "carbonated": "あり",
+    "source": "https://www.aoren.or.jp/products/p025.html"
+  },
+  "pokka-kireto-sugarfree": {
+    "ingredients": "レモン果汁（レモン（南アフリカ、アルゼンチン、イスラエル））、レモンピールエキス、レモン果皮エキス／炭酸、酸味料、ビタミンC、香料",
+    "volume": "490ml",
+    "calories": "0kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WY97.html"
+  },
+  "mets-lemon-squash-480": {
+    "ingredients": "難消化性デキストリン（食物繊維）（韓国製造又はアメリカ製造）／炭酸、酸味料、香料、甘味料（アセスルファムＫ、スクラロース）",
+    "volume": "480ml",
+    "calories": "0kcal（製品1本480mlあたり）",
+    "juice": "無果汁",
+    "carbonated": "あり",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=5897"
+  },
+  "boss-au-lait-185": {
+    "ingredients": "牛乳（国内製造）、砂糖、コーヒー、脱脂粉乳、クリーム、全粉乳、デキストリン／カゼインＮａ、乳化剤、香料、安定剤（カラギナン）",
+    "volume": "185g",
+    "calories": "44kcal（100gあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/boss-cafeauleit-185"
+  },
+  "koiwai-milk-cocoa-280": {
+    "ingredients": "砂糖（国内製造）、牛乳、脱脂粉乳、ココアパウダー、クリーム、食塩／セルロース、香料、乳化剤、安定剤（増粘多糖類）、シリコーン",
+    "volume": "280g",
+    "calories": "46kcal（製品100gあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2212"
+  },
+  "mtr-hojicha-latte": {
+    "ingredients": "乳製品(国内製造又は外国製造)、砂糖混合果糖ぶどう糖液糖、ほうじ茶、ココナッツオイル、食塩／セルロース、乳化剤、安定剤（増粘多糖類）、ｐＨ調整剤、香料",
+    "volume": "240ml",
+    "calories": "133kcal（1本240mlあたり）",
+    "source": "https://www.morinagamilk.co.jp/products/drink/mtr_caffelatte/9657.html"
+  },
+  "pokka-guava-500": {
+    "ingredients": "焙煎グァバ葉（国内製造）／ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/guava-tea/WR39.html"
+  },
+  "kikkoman-soy-tea-200": {
+    "ingredients": "大豆（カナダ又はアメリカ）（分別生産流通管理済み）、糖類（砂糖、ぶどう糖果糖液糖）、米油、紅茶エキス、天日塩／糊料（セルロース、増粘多糖類）、チャ抽出物、香料、乳化剤",
+    "volume": "200ml",
+    "calories": "120kcal（200mlあたり）",
+    "source": "https://www.k-tounyu.jp/lineup/94/"
+  },
+  "dydo-houji-410": {
+    "ingredients": "緑茶（国産）／ビタミンC",
+    "volume": "410ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1251/"
+  },
+  "gogo-yuzu-tea-400": {
+    "ingredients": "砂糖（国内製造）、紅茶（ウバ15％、ヌワラエリア15％）、シトラスピールエキス（ゆず（高知県産）、うんしゅうみかん（愛媛県産））、はちみつ／香料、ビタミンＣ、酸味料",
+    "volume": "400ml",
+    "calories": "25kcal（製品100mlあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=9002"
+  },
+  "dydo-rilakkuma-cha": {
+    "ingredients": "緑茶（国産）／ビタミンＣ",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1145/"
+  },
+  "kagome-ichinichi-190": {
+    "ingredients": "野菜（トマト（輸入又は国産（5％未満））、にんじん、ケール、メキャベツ（プチヴェール）、ピーマン、ほうれん草、ブロッコリー、あしたば、ビート、チンゲンサイ、小松菜、かぼちゃ、パセリ、クレソン、アスパラガス、セロリ、しょうが、とうもろこし、ごぼう、グリーンピース、紫いも、キャベツ、レタス、たまねぎ、だいこん、紫キャベツ、赤じそ、カリフラワー、なす、はくさい）、レモン果汁",
+    "volume": "190g",
+    "calories": "61kcal（1本190gあたり）",
+    "juice": "100％",
+    "source": "https://www.kagome.co.jp/products/drink/A3348/"
+  },
+  "itoen-sobacha-500": {
+    "ingredients": "そばの実（中国）（ダッタンそばの実4割）/ ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（1本500mlあたり）",
+    "source": "https://www.itoen.jp/products/41796/"
+  },
+  "meiji-aqua-yoglu": {
+    "ingredients": "ぶどう糖果糖液糖（国内製造）、砂糖、脱脂粉乳、発酵乳（殺菌）／酸味料、安定剤（CMC）、香料、酸化防止剤（生コーヒー豆抽出物）",
+    "volume": "200ml",
+    "calories": "89kcal（1本200mlあたり）",
+    "source": "https://www.meiji.co.jp/products/drink/4902705042490.html"
+  },
+  "wilkinson-tansan-lemon": {
+    "ingredients": "水／炭酸、香料",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.asahiinryo.co.jp/products/carbonated/wilkinson_tansan_lemon/2T571.html"
+  },
+  "chichiyasu-milk-coffee-250": {
+    "ingredients": "牛乳（生乳（国産））、砂糖、コーヒー/香料、乳化剤、カゼインNa（乳由来）",
+    "volume": "250g",
+    "calories": "34kcal（100gあたり）",
+    "source": "https://www.itoen.jp/products/41323/"
+  },
+  "dole-orange-200": {
+    "ingredients": "オレンジ／香料",
+    "volume": "200ml",
+    "calories": "90kcal（1本200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.meg-snow.com/products/detail.php?p=dole_orange200"
+  },
+  "itoen-grape-squash-450": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、ぶどう果汁、ぶどう種子エキス/炭酸ガス、酸味料、香料、酸化防止剤（ビタミンC、ビタミンE）",
+    "volume": "450ml",
+    "calories": "35kcal（100mlあたり）",
+    "juice": "10％未満",
+    "carbonated": "あり",
+    "source": "https://www.itoen.jp/products/46193/"
+  },
+  "dole-pineapple-200": {
+    "ingredients": "パインアップル／香料",
+    "volume": "200ml",
+    "calories": "92kcal（1本200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.meg-snow.com/products/detail.php?p=dole_pa200"
+  },
+  "dydo-mistio-lychee": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、食塩／炭酸、酸味料、甘味料（アセスルファムK、スクラロース）、香料",
+    "volume": "410ml",
+    "calories": "23kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1187/"
+  },
+  "meiji-ichigo-220": {
+    "ingredients": "乳等を主要原料とする食品（ドイツ製造）、砂糖、脱脂粉乳、食用油脂、デキストリン、濃縮いちご果汁、バター、食塩／香料、酸味料、乳化剤、酸化防止剤（生コーヒー豆抽出物）、クチナシ色素、甘味料（ステビア）",
+    "volume": "220ml",
+    "calories": "118kcal（1本220mlあたり）",
+    "source": "https://www.meiji.co.jp/products/drink/4902705117549.html"
+  },
+  "delmonte-grape-jelly-160": {
+    "ingredients": "ぶどう果汁（ぶどう（アメリカ））、りんご果汁、果糖ぶどう糖液糖、砂糖、亜鉛含有酵母／着色料（紫人参濃縮汁）、酸味料、クエン酸ナトリウム、ゲル化剤（増粘多糖類、こんにゃく粉）、ビタミンＣ、乳酸カルシウム、甘味料（アセスルファムＫ、スクラロース）、ピロリン酸鉄、香料、ビタミンＢ12",
+    "volume": "160g",
+    "calories": "69kcal（160gあたり）",
+    "juice": "50％",
+    "source": "https://www.kikkoman.co.jp/products/K55/detail/K554103.html"
+  },
+  "delmonte-yasai-800": {
+    "ingredients": "トマトジュース（濃縮トマト還元）(トマト（輸入）)、野菜ジュース（にんじん（濃縮還元）、セルリー、かぼちゃ（濃縮還元）、アスパラガス（濃縮還元）、キャベツ（濃縮還元）、ピーマン（濃縮還元）、ブロッコリー（濃縮還元）、カリフラワー（濃縮還元）、レタス（濃縮還元）、大根（濃縮還元）、よもぎ（濃縮還元）、ビーツ、ケール、小松菜、ほうれん草、チンゲンサイ（濃縮還元）、たまねぎ（濃縮還元）、パセリ（濃縮還元）、クレソン、ラディッシュ）、食塩、香辛料／香辛料抽出物",
+    "volume": "800ml",
+    "calories": "37kcal（200mlあたり）",
+    "source": "https://www.kikkoman.co.jp/products/K55/detail/K551010.html"
+  },
+  "nippon-ale-ringo-sankyodai-400": {
+    "ingredients": "糖類（果糖ぶどう糖液糖、砂糖）、りんご果汁/酸味料、香料、酸化防止剤（ビタミンＣ）",
+    "volume": "400g",
+    "calories": "152kcal（1本400gあたり）",
+    "juice": "10％未満",
+    "source": "https://www.itoen.jp/products/48573/"
+  },
+  "meiji-hojicha-latte-210": {
+    "ingredients": "乳製品（国内製造）、砂糖、ほうじ茶／安定剤（セルロース）、酸化防止剤（ビタミンC）、香料",
+    "volume": "210ml",
+    "calories": "104kcal（1本210mlあたり）",
+    "source": "https://www.meiji.co.jp/products/drink/4902705133198.html"
+  },
+  "meiji-fruit-220": {
+    "ingredients": "乳等を主要原料とする食品（ドイツ製造）、砂糖、脱脂粉乳、食用油脂、デキストリン、濃縮果汁（オレンジ、りんご、西洋なし、パインアップル、レモン）、バター、食塩、バナナピューレ／酸味料、乳化剤、香料、酸化防止剤（生コーヒー豆抽出物）、甘味料（ステビア）、着色料（β-カロテン）",
+    "volume": "220ml",
+    "calories": "117kcal（1本220mlあたり）",
+    "source": "https://www.meiji.co.jp/products/drink/4902705013810.html"
+  },
+  "tullys-baristas-black-kilimanjaro-390": {
+    "ingredients": "コーヒー（コーヒー豆(タンザニア、コロンビア、その他)）",
+    "volume": "390ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.itoen.jp/products/50925/"
+  },
+  "kenko-mineral-mugicha-650": {
+    "ingredients": "大麦(カナダ、オーストラリア、その他)、飲用海洋深層水、麦芽 / ビタミンC",
+    "volume": "650ml",
+    "calories": "0kcal（1本650mlあたり）",
+    "source": "https://www.itoen.jp/products/41616/"
+  },
+  "kagome-taiyo-tomato": {
+    "ingredients": "トマト（国産）、りんご果汁、レモン果汁／香料、（一部にりんごを含む）",
+    "volume": "200ml",
+    "calories": "90kcal（1本200mlあたり）",
+    "source": "https://www.kagome.co.jp/products/drink/A0854/"
+  },
+  "kagome-muscat-lemon": {
+    "ingredients": "果実（りんご（輸入）、レモン（シチリア産91％以上）、ぶどう（シャインマスカット100％））、野菜（にんじん、ケール、ほうれん草、アスパラガス、クレソン、パセリ、かぼちゃ、レタス、キャベツ、ビート、だいこん、はくさい、たまねぎ、セロリ）、食物繊維／クエン酸、香料、ビタミンＣ、香辛料抽出物",
+    "volume": "330ml",
+    "calories": "137kcal（1本330mlあたり）",
+    "source": "https://www.kagome.co.jp/products/drink/A0907/"
+  },
+  "wilkinson-tonic-500": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）／炭酸、酸味料、香料",
+    "volume": "500ml",
+    "calories": "38kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.asahiinryo.co.jp/products/carbonated/wilkinson_tonic/"
+  },
+  "delmonte-mango-750": {
+    "ingredients": "マンゴー（フィリピン）、果糖ぶどう糖液糖／酸味料、香料",
+    "volume": "750ml",
+    "calories": "58kcal（100mlあたり）",
+    "juice": "20％",
+    "source": "https://www.kikkoman.co.jp/products/K55/detail/K554010.html"
+  },
+  "delmonte-guava-750": {
+    "ingredients": "グァバ（ブラジル）、果糖ぶどう糖液糖／酸味料、香料、トマト色素",
+    "volume": "750ml",
+    "calories": "46kcal（100mlあたり）",
+    "juice": "20％",
+    "source": "https://www.kikkoman.co.jp/products/K55/detail/K554030.html"
+  },
+  "dydo-fukkoku-lemon": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）／炭酸、酸味料、香料",
+    "volume": "500ml",
+    "calories": "35kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1137/"
+  },
+  "dydo-peach-nectar": {
+    "ingredients": "もも(中国)、糖類(果糖ぶどう糖液糖、砂糖)／酸味料、ビタミンC、香料",
+    "volume": "270g",
+    "calories": "46kcal（100gあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1189/"
+  },
+  "dole-gf-200": {
+    "ingredients": "果実（グレープフルーツ、ぶどう、レモン）／香料",
+    "volume": "200ml",
+    "calories": "79kcal（1本200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.meg-snow.com/products/detail.php?p=dole_gf200"
+  },
+  "kagome-fruit-iron": {
+    "ingredients": "果実（りんご（輸入）、ぶどう、プルーン、ブルーベリー、ざくろ、バナナ）、果糖ぶどう糖液糖、アサイーエキス／クエン酸、香料、ピロリン酸第二鉄",
+    "volume": "330ml",
+    "calories": "163kcal（1本330mlあたり）",
+    "source": "https://www.kagome.co.jp/products/drink/A6360/"
+  },
+  "dydo-mugicha-600": {
+    "ingredients": "大麦（六条大麦（国産、カナダ）、二条大麦）／ビタミンC",
+    "volume": "600ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1236/"
+  },
+  "snow-ichigo-ole": {
+    "ingredients": "糖類（異性化液糖、水あめ）、乳製品、いちご果汁、食塩/香料、着色料（野菜色素、紅麹）、pH調整剤、ビタミンC、乳化剤、（一部に乳成分を含む）",
+    "volume": "200ml",
+    "calories": "107kcal（1本200mlあたり）",
+    "source": "https://www.meg-snow.com/products/detail.php?p=1295"
+  },
+  "dydo-wano-lemon": {
+    "ingredients": "有機レモン果汁（イタリア製造）、オリゴ糖酸カルシウム、レモンエキス／炭酸、塩化マグネシウム、酸味料、香料、ビタミンB6",
+    "volume": "500ml",
+    "calories": "0kcal（1本500mlあたり）",
+    "juice": "0.3％",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1175/"
+  },
+  "dole-peach-200": {
+    "ingredients": "果実（ぶどう、もも、バナナ、レモン）／香料、（一部にもも、バナナを含む）",
+    "volume": "200ml",
+    "calories": "92kcal（1本200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.meg-snow.com/products/detail.php?p=894"
+  },
+  "dydo-yuzuremon-280": {
+    "ingredients": "砂糖(国内製造)、果汁(レモン、ゆず)、はちみつ／酸味料、ビタミンC、甘味料(ステビア、アセスルファムK、スクラロース)、香料、マリーゴールド色素",
+    "volume": "280ml",
+    "calories": "23kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1253/"
+  },
+  "dydo-houji-280": {
+    "ingredients": "緑茶（国産）／ビタミンC",
+    "volume": "280ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1250/"
+  },
+  "meiji-aqua-aloe": {
+    "ingredients": "ぶどう糖果糖液糖（国内製造）、脱脂粉乳、砂糖、濃縮ぶどう果汁、濃縮アロエ葉肉汁、発酵乳（殺菌）／酸味料、安定剤（CMC）、香料",
+    "volume": "200ml",
+    "calories": "86kcal（1本200mlあたり）",
+    "source": "https://www.meiji.co.jp/products/drink/4902705042599.html"
+  },
+  "koiwai-junsui-ringo-430": {
+    "ingredients": "りんご（南アフリカ又はチリ）、果糖ぶどう糖液糖／酸味料、香料、安定剤（キサンタンガム）",
+    "volume": "430ml",
+    "calories": "44kcal（製品100mlあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6564"
+  },
+  "tropicana-pineapple-250": {
+    "ingredients": "パインアップル（フィリピン）／香料",
+    "volume": "250ml",
+    "calories": "120kcal（1本250mlあたり※推定値）",
+    "juice": "100％",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2174"
+  },
+  "koiwai-junsui-grape-430": {
+    "ingredients": "ぶどう（チリ、アルゼンチン、その他）、砂糖類（果糖ぶどう糖液糖、砂糖）／酸味料、香料",
+    "volume": "430ml",
+    "calories": "40kcal（製品100mlあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6571"
+  },
+  "mtr-espresso-latte": {
+    "ingredients": "乳製品(国内製造又は外国製造)、砂糖混合果糖ぶどう糖液糖、コーヒー、乳",
+    "volume": "240ml",
+    "calories": "94kcal（1本240mlあたり）",
+    "source": "https://www.morinagamilk.co.jp/products/drink/mtr_caffelatte/419.html"
+  },
+  "sunkist-grape-200": {
+    "ingredients": "ぶどう／香料",
+    "volume": "200ml",
+    "calories": "95kcal（1本200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.morinagamilk.co.jp/products/drink/sunkist100/77.html"
+  },
+  "sunkist-muscat-200": {
+    "ingredients": "果実（りんご、ぶどう）／香料",
+    "volume": "200ml",
+    "calories": "87kcal（1本200mlあたり）",
+    "juice": "100％",
+    "source": "https://www.morinagamilk.co.jp/products/drink/sunkist100/7124.html"
+  },
+  "marukome-koji-yuzu": {
+    "ingredients": "甘酒（国内製造）（米、米こうじ、食塩）、ゆず果汁",
+    "volume": "125ml",
+    "calories": "94kcal（1本125mlあたり）",
+    "source": "https://www.marukome.co.jp/product/detail/koji_101/"
+  },
+  "marukome-koji-rich-165": {
+    "ingredients": "甘酒（国内製造）（米、米こうじ）",
+    "volume": "165ml",
+    "calories": "168kcal（1本165mlあたり）",
+    "source": "https://www.marukome.co.jp/product/detail/koji_105/"
+  },
+  "marukome-koji-bocha": {
+    "ingredients": "甘酒（国内製造）（米、米こうじ、食塩）、米粉、ほうじ茶粉末",
+    "volume": "125ml",
+    "calories": "84kcal（1本125mlあたり）",
+    "source": "https://www.marukome.co.jp/product/detail/koji_109/"
+  },
+  "suntory-oolong-340": {
+    "ingredients": "烏龍茶（中国福建省）／ビタミンＣ",
+    "volume": "340g",
+    "calories": "0kcal（100gあたり）",
+    "source": "https://products.suntory.co.jp/d/4901777004825/"
+  },
+  "ucc-br-latte-375": {
+    "ingredients": "牛乳（国内製造）、砂糖、コーヒー、濃縮乳、全粉乳、デキストリン、食塩／乳化剤、香料",
+    "volume": "375g",
+    "calories": "43kcal（100gあたり）",
+    "source": "https://www.ucc.co.jp/product/drink/coffee/beans&roasters/beans&roasters_cafelatte_can.html"
+  },
+  "ucc-black-185": {
+    "ingredients": "コーヒー（国内製造）",
+    "volume": "185g",
+    "calories": "0kcal（100gあたり）",
+    "source": "https://www.ucc.co.jp/product/drink/coffee/black/black-can.html"
+  },
+  "fujiya-lemon-squash-350": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、レモン果汁、レモンパルプ/炭酸、香料、ビタミンＣ、ヘスペリジン",
+    "volume": "350ml",
+    "calories": "140kcal（1缶あたり）",
+    "carbonated": "あり",
+    "source": "https://www.fujiya-peko.co.jp/sweets/item/25099.html"
+  },
+  "fujiya-kodawari-peach": {
+    "ingredients": "もも（国産）、糖類（砂糖、果糖ぶどう糖液糖）/酸味料、香料、ビタミンC",
+    "volume": "195g",
+    "calories": "94kcal（1本あたり（推定値））",
+    "source": "https://www.fujiya-peko.co.jp/sweets/item/20792.html"
+  },
+  "glico-apple-270": {
+    "ingredients": "りんご（輸入）／香料、（一部にりんごを含む）",
+    "volume": "270ml",
+    "calories": "130kcal（1本270mlあたり）",
+    "juice": "100％",
+    "source": "https://www.glico.com/jp/product/drink/100fruitjuice/44853/"
+  },
+  "key-doors-muto-1000": {
+    "ingredients": "コーヒー(国内製造)",
+    "volume": "1,000ml",
+    "calories": "4kcal（100gあたり（推定値））",
+    "source": "https://www.keycoffee.co.jp/shop/liquid/g/gKL140000/"
+  },
+  "c1000-vitamin-lemon-140": {
+    "ingredients": "糖類(砂糖(国内製造)、果糖ぶどう糖液糖、水あめ)、レモン果汁、レモンピールエキス/ビタミンC、炭酸、酸味料、香料、ビタミンB1、マリーゴールド色素",
+    "volume": "140ml",
+    "calories": "68kcal（1瓶140mlあたり）",
+    "juice": "10％未満",
+    "carbonated": "あり",
+    "source": "https://www.house-wf.co.jp/products/detail.php?cd=092806"
+  },
+  "ohayo-blueberry-180": {
+    "ingredients": "生乳（国産）、乳製品、ブルーベリー果肉・果汁、粉乳調製品（砂糖、乳製品、デキストリン）、果糖ぶどう糖液糖、砂糖、乳たんぱく／安定剤（増粘多糖類：りんご由来）、香料、酸味料",
+    "volume": "180g",
+    "calories": "130kcal（1本180gあたり（推定値））",
+    "source": "https://www.ohayo-milk.co.jp/drink/10040.html"
+  },
+  "kobe-shikuwasa-soda-185": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、シークヮーサー果汁、はちみつ/炭酸、酸味料、ビタミンC、香料",
+    "volume": "185ml",
+    "calories": "38kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.tominaga.co.jp/products/detail.php?id=1112"
+  },
+  "kobe-chabo-jasmine-500": {
+    "ingredients": "ジャスミン茶（中国）/ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.tominaga.co.jp/products/detail.php?id=769"
+  },
+  "kobe-goma-mugicha-500": {
+    "ingredients": "大麦（日本）、GABA、胡麻抽出ミネラル/ビタミンC、乳化剤",
+    "volume": "500ml",
+    "calories": "0kcal（1本500mlあたり）",
+    "source": "https://www.tominaga.co.jp/products/detail.php?id=1077"
+  },
+  "nittoh-lemonade-base-490": {
+    "ingredients": "レモン果汁（アルゼンチン製造）、果糖ぶどう糖液糖、はちみつ、レモンエキス／酸味料、香料、ビタミンＣ、甘味料（アセスルファムＫ、ステビア）、カラメル色素、ベニバナ黄色素",
+    "volume": "490ml",
+    "calories": "64kcal（100mlあたり）",
+    "source": "https://www.nittoh-tea.com/products/liquid/lemonade02.html"
+  },
+  "nittoh-chai-base-480": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、紅茶エキスパウダー／香辛料抽出物、酸化防止剤（ビタミンC）、甘味料（アセスルファムK、スクラロース）、乳化剤",
+    "volume": "480ml",
+    "calories": "41kcal（100mlあたり）",
+    "source": "https://www.nittoh-tea.com/products/liquid/chaibase.html"
+  },
+  "nope-600": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、ガラナエキス／炭酸、香料、カラメル色素、酸味料、保存料（安息香酸Ｎａ）、グルタミン酸Ｎａ、カフェイン、チロシン、トリプトファン、ナイアシン、ビタミンＢ６",
+    "volume": "600ml",
+    "calories": "56kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/nope-600"
+  },
+  "tokucha-jasmine-500": {
+    "ingredients": "ジャスミン茶(中国産、ベトナム産)、緑茶(国産)/酵素処理イソクエルシトリン、ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（500mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/kenkoucha-tokucha-jasmine-500ml-24"
+  },
+  "craftboss-latte-500": {
+    "ingredients": "牛乳（国内製造）、砂糖、コーヒー、乳製品、食用油脂／香料、乳化剤、カゼインＮａ、塩化Ｋ 、塩化Ｍｇ",
+    "volume": "500ml",
+    "calories": "31kcal（100mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/craftboss-rate-500"
+  },
+  "iyemon-tokucha-500": {
+    "ingredients": "緑茶(国産)/酵素処理イソクエルシトリン、ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（500mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/kenkoucha-tokucha-ryokucha-500ml-24"
+  },
+  "suntory-oolong-600": {
+    "ingredients": "烏龍茶（中国福建省）／ビタミンＣ",
+    "volume": "600ml",
+    "calories": "0kcal（1000mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/oolongtea-600"
+  },
+  "zone-morning-400": {
+    "ingredients": "果実（りんご、もも、オレンジ、バナナ、マンゴー）、糖類（果糖ぶどう糖液糖、ぶどう糖、砂糖）／酸味料、香料、ビタミンC、アルギニン、増粘多糖類、甘味料（スクラロース）、カフェイン、ナイアシンアミド、ビタミンB6、ビタミンB2、ビタミンB1、カロチノイド色素",
+    "volume": "400ml",
+    "calories": "190kcal（1本400mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/zone-power-morning-charge-400ml-12"
+  },
+  "tokucha-zero-500": {
+    "ingredients": "大麦（カナダ、オーストラリア）、はと麦、炒り米、大豆（黒豆を含む）、ハブ茶、柿の葉、昆布エキス、椎茸／酵素処理イソクエルシトリン、ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（500mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/kenkoucha-tokucha-caffeinezero-500ml-24"
+  },
+  "iyemon-koiaji-600": {
+    "ingredients": "緑茶（国産）／ビタミンＣ",
+    "volume": "600ml",
+    "calories": "0kcal（1200mlあたり）",
+    "source": "https://beverageandfood.direct.suntory.co.jp/products/iyemon-koiaji600"
+  },
+  "pom-toki-190": {
+    "ingredients": "りんご（青森県）／酸化防止剤（ビタミンC）",
+    "volume": "190g",
+    "calories": "53kcal（100gあたり※当社推定値）",
+    "source": "https://www.ehime-inryo.co.jp/products/pure-juice/112840.html"
+  },
+  "pom-kuro-oolong": {
+    "ingredients": "烏龍茶（中国）／ビタミンC",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.ehime-inryo.co.jp/products/etc/136820.html"
+  },
+  "pom-grape-800": {
+    "ingredients": "ぶどう（チリ又はアメリカ又はブラジル又はアルゼンチン）／香料",
+    "volume": "800ml",
+    "calories": "51kcal（100mlあたり※当社推定値）",
+    "source": "https://www.ehime-inryo.co.jp/products/pom-juice/132510.html"
+  },
+  "pom-juice-1000": {
+    "ingredients": "果実（うんしゅうみかん(国産)、オレンジ）／香料",
+    "volume": "1,000ml",
+    "calories": "45kcal（100mlあたり※当社推定値）",
+    "source": "https://www.ehime-inryo.co.jp/products/pom-juice/120150.html"
+  },
+  "pom-ashita-mikan": {
+    "ingredients": "うんしゅうみかん（国産）",
+    "volume": "125ml",
+    "calories": "55kcal（125mlあたり）",
+    "source": "https://www.ehime-inryo.co.jp/products/functionality/120920.html"
+  },
+  "pom-sparkling": {
+    "ingredients": "果実（オレンジ（ブラジル）、うんしゅうみかん（国産））、果糖ぶどう糖液糖／炭酸、香料、酸味料、ビタミンC",
+    "volume": "410ml",
+    "calories": "50kcal（100mlあたり※当社推定値）",
+    "juice": "30％",
+    "carbonated": "あり",
+    "source": "https://www.ehime-inryo.co.jp/products/kodawari/137960.html"
+  },
+  "swan-ramune": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+    "volume": "200ml",
+    "calories": "38kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/swan-kramune-200-30"
+  },
+  "neo-tonic-200": {
+    "ingredients": "果糖ぶどう糖液糖 (国内製造)、シークヮーサー果汁/炭酸、酸味料、香料、苦味料",
+    "volume": "200ml",
+    "calories": "38kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/neo-tonic-24"
+  },
+  "swan-cider": {
+    "ingredients": "砂糖(国内製造)/炭酸、香料、酸味料",
+    "volume": "330ml",
+    "calories": "38kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/swan-330-24"
+  },
+  "tomomasu-mango": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+    "volume": "300ml",
+    "calories": "41kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/kajitsu-mango-24"
+  },
+  "yuagari-cider": {
+    "ingredients": "砂糖(国内製造)、ダイダイ果汁/炭酸、香料、酸味料",
+    "volume": "95ml",
+    "calories": "36kcal（1本95mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/yuagari-cider-48"
+  },
+  "tomomasu-melon": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、香料、酸味料",
+    "volume": "300ml",
+    "calories": "52kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/kajitsu-msk-24"
+  },
+  "aoren-momo-280": {
+    "ingredients": "もも（青森県産）、果糖ぶどう糖液糖／酸味料、香料",
+    "volume": "280ml",
+    "calories": "146kcal（1本280mlあたり）",
+    "juice": "15％",
+    "source": "https://www.aoren.or.jp/products/p032.html"
+  },
+  "aoren-neputa-sealed-195": {
+    "ingredients": "りんご",
+    "volume": "195g",
+    "calories": "99kcal（1缶195gあたり）",
+    "source": "https://www.aoren.or.jp/products/p003.html"
+  },
+  "aoren-tachineputa-sealed-195": {
+    "ingredients": "りんご",
+    "volume": "195g",
+    "calories": "109kcal（1缶195gあたり）",
+    "source": "https://www.aoren.or.jp/products/p004.html"
+  },
+  "aoren-shine-280": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、ぶどう（シャインマスカット（青森県産））／酸味料、香料、酸化防止剤（ビタミンC）",
+    "volume": "280ml",
+    "calories": "160kcal（1本280mlあたり）",
+    "source": "https://www.aoren.or.jp/products/p033.html"
+  },
+  "aoren-tsugaru-kanjuku-1000": {
+    "ingredients": "りんご（青森県産）",
+    "volume": "1,000ml",
+    "calories": "108kcal（200mlあたり）",
+    "source": "https://www.aoren.or.jp/products/p006.html"
+  },
+  "daisen-cafe-au-lait-900": {
+    "ingredients": "生乳(50％以上)（鳥取県産）、果糖ぶどう糖液糖、コーヒー抽出液、砂糖",
+    "volume": "900ml",
+    "calories": "64kcal（100mlあたり）",
+    "source": "https://shirobarastore.jp/2022/08/24/%e5%a4%a7%e5%b1%b1%e3%81%8a%e3%81%84%e3%81%97%e3%81%84%e3%82%ab%e3%83%95%e3%82%a7%e3%83%bb%e3%82%aa%e3%83%bb%e3%83%ac-900ml/"
+  },
+  "shirobara-coffee-500": {
+    "ingredients": "生乳(50％以上)（鳥取県産）、果糖ぶどう糖液糖、砂糖、コーヒー抽出液",
+    "volume": "500ml",
+    "calories": "71kcal（100mlあたり）",
+    "source": "https://shirobarastore.jp/2022/08/24/%e7%99%bd%e3%83%90%e3%83%a9%e3%82%b3%e3%83%bc%e3%83%92%e3%83%bc-500ml/"
+  },
+  "marusan-mamepiyo-ichigo-125": {
+    "ingredients": "大豆(カナダ）、糖類（ぶどう糖果糖液糖、砂糖）、いちご果汁、イソマルトオリゴ糖含有シロップ、植物油脂、ドロマイト、食塩、乾燥パン酵母／トレハロース、安定剤（増粘多糖類）、リン酸三カルシウム、pH調整剤、乳化剤、香料、ピロリン酸第二鉄",
+    "volume": "125ml",
+    "calories": "81kcal（1パック125mlあたり）",
+    "source": "https://www.marusanai.co.jp/lineup/detail-64282/"
+  },
+  "chichibu-melon-cider-340": {
+    "ingredients": "果糖ブドウ糖液糖（国内製造）/ 炭酸、香料、酸味料、着色料",
+    "volume": "340ml",
+    "calories": "41kcal（100gあたり）",
+    "carbonated": "あり",
+    "source": "https://market.todamilk.com/products/chichibumelon"
+  },
+  "tottori-nashi-cider-250": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)／鳥取県産二十世紀梨果汁／蜂蜜／酸味料、ビタミンC、香料、炭酸",
+    "volume": "250ml",
+    "calories": "39kcal（100mlあたり）",
+    "juice": "10％未満",
+    "carbonated": "あり",
+    "source": "https://www.tottori-ichi.jp/view/item/000000000528"
+  },
+  "nomu-mikan-180": {
+    "ingredients": "温州みかん（和歌山県有田産）",
+    "volume": "180ml",
+    "calories": "77kcal（180mlあたり）",
+    "juice": "100％",
+    "source": "https://sowakajuen.com/c/mikan-juice/juice-nomumikan/items_011-001"
+  },
+  "shirobara-coffee-200": {
+    "ingredients": "生乳(50％以上)（鳥取県産）、果糖ぶどう糖液糖、砂糖、コーヒー抽出液",
+    "volume": "200ml",
+    "calories": "71kcal（100mlあたり）",
+    "source": "https://shirobarastore.jp/2022/08/24/%e7%99%bd%e3%83%90%e3%83%a9%e3%82%b3%e3%83%bc%e3%83%92%e3%83%bc-200ml/"
   }
 }
