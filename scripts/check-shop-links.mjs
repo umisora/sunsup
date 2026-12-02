@@ -98,10 +98,15 @@ export function shopLinkReport(files) {
 
   for (const file of files) {
     const hidden = new RegExp("<script\\b[^>]*>[\\s\\S]*?<\\/script>|<style\\b[^>]*>[\\s\\S]*?<\\/style>", "gi");
-    const anchor = new RegExp("<a\\b[^>]*>", "gi");
+    const anchor = new RegExp("<a\\b[^>]*>[\\s\\S]*?</a>", "gi");
     const visible = file.html.replace(hidden, "");
     for (const match of visible.matchAll(anchor)) {
       const tag = match[0];
+      // The maker citation uses the same URL as a direct shop on some drinks.
+      // It is not a buy link; its rel stays nofollow noopener.
+      if (tag.includes("出典：メーカー公式ページ")) {
+        continue;
+      }
       const href = attr(tag, "href");
       if (!href) {
         continue;
@@ -236,6 +241,17 @@ export function selfTestShopLinks() {
 
   const none = shopLinkReport([{ path: "none.html", html: `<a href="/">トップ</a>` }]);
   assert(none.issues.length === 0 && none.shopAnchors === 0, none.issues.join("; ") || "an in-site page was flagged");
+
+  const cited = shopLinkReport([
+    {
+      path: "cite.html",
+      html: `${map}
+        <a href="${direct.replaceAll("&", "&amp;")}" target="_blank" rel="${goodRel}">公式ショップで見る</a>
+        <a href="${direct.replaceAll("&", "&amp;")}" rel="nofollow noopener">出典：メーカー公式ページ</a>`,
+    },
+  ]);
+  assert(cited.issues.length === 0, cited.issues.join("; ") || "maker citation was treated as a shop link");
+  assert(cited.shopAnchors === 1 && cited.sponsoredAnchors === 1, `citation counts ${cited.shopAnchors}/${cited.sponsoredAnchors}`);
 }
 
 function walkHtml(dir) {
