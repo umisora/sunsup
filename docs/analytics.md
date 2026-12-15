@@ -1,6 +1,6 @@
 # Anonymous pageviews (PostHog)
 
-STYLISH! can send anonymous pageviews to PostHog from the production hostname only: `stylish.sunsup.me`. The site is a static export. Next.js inlines `NEXT_PUBLIC_*` while it builds the browser chunks. A Pages runtime variable does not reach that bundle.
+STYLISH! can send anonymous pageviews to PostHog from the production hostname only. That host is `SITE_HOSTNAME` in `lib/site-origin.ts`, which defaults to `stylish.sunsup.me`. The site is a static export. Next.js inlines `NEXT_PUBLIC_*` while it builds the browser chunks. A Pages runtime variable does not reach that bundle. See `docs/domain-move.md` to point the host somewhere else.
 
 Analytics stays off when either variable is missing or invalid. Localhost, `*.pages.dev`, and any other hostname do not load the SDK and do not send events.
 

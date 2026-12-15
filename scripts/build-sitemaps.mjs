@@ -289,6 +289,7 @@ const SOURCES = [
   "app/about/page.tsx",
   "scripts/build-sitemaps.mjs",
   "scripts/drink-lastmod.mjs",
+  "lib/site-origin.ts",
 ];
 const lockPath = join(tmpdir(), `sunsup-sitemaps-${createHash("sha1").update(process.cwd()).digest("hex")}.lock`);
 
@@ -296,8 +297,21 @@ function mtime(path) {
   return statSync(path).mtimeMs;
 }
 
+function outputsMatchOrigin() {
+  try {
+    return readFileSync("public/sitemap.xml", "utf8").includes(`<loc>${SITE_ORIGIN}/sitemap-scenes.xml</loc>`);
+  } catch {
+    return false;
+  }
+}
+
 function outputsFresh() {
   if (!OUTPUTS.every((path) => existsSync(path)) || !SOURCES.every((path) => existsSync(path))) {
+    return false;
+  }
+  // An env-only origin change does not touch a source file. Rebuild when the
+  // index still names the previous host.
+  if (!outputsMatchOrigin()) {
     return false;
   }
   const oldestOutput = Math.min(...OUTPUTS.map(mtime));

@@ -9,6 +9,7 @@
 // and known retailer hosts (kept in step with RETAILER_DOMAINS in lib/out-links.ts).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 
 const GOAL_KINDS = new Set(["amazon", "rakuten", "direct", "other"]);
 const SHOP_TARGET = "_blank";
@@ -23,8 +24,6 @@ const RETAILER_DOMAINS = [
   "tanomail.com",
   "yamada-denkiweb.com",
 ];
-const ORIGIN = "https://stylish.sunsup.me";
-
 function decode(value) {
   return value
     .replace(/&amp;/g, "&")
@@ -184,7 +183,7 @@ export function selfTestShopLinks() {
         <a href="${official}" target="_blank" rel="noopener nofollow">公式サイトで見る</a>
         <a href="${line}" target="_blank" rel="noreferrer">LINE</a>
         <a href="/drink/">ドリンク一覧</a>
-        <a href="https://stylish.sunsup.me/about/">運営</a>
+        <a href="${ORIGIN}/about/">運営</a>
       </body>`,
     },
   ]);
@@ -210,7 +209,7 @@ export function selfTestShopLinks() {
   const internal = shopLinkReport([
     {
       path: "in.html",
-      html: `<a href="/drink/kimino-yuzu/" rel="sponsored">ドリンク</a><a href="https://stylish.sunsup.me/ba/office/" rel="noopener sponsored">オフィス</a>`,
+      html: `<a href="/drink/kimino-yuzu/" rel="sponsored">ドリンク</a><a href="${ORIGIN}/ba/office/" rel="noopener sponsored">オフィス</a>`,
     },
   ]);
   assert(internal.shopAnchors === 0 && internal.issues.length === 2, internal.issues.join("; ") || "internal sponsored was accepted");

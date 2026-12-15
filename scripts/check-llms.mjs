@@ -6,8 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { llmsContentType } from "../functions/_middleware.ts";
 import { INDEXNOW_KEY, INDEXNOW_KEY_PATH } from "../lib/indexnow.ts";
-
-const ORIGIN = "https://stylish.sunsup.me";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 const SUFFIX = "｜STYLISH!";
 const ITEM = /^- \[([^\]]*)\]\(([^)]*)\): (.+)$/;
 

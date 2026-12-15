@@ -1,14 +1,34 @@
+import { resolveSiteOrigin, SITE_ORIGIN } from "../lib/site-origin";
+
 /**
- * The old production host sunsup-dv4.pages.dev moves to stylish.sunsup.me with a 301, same path and query.
+ * The old production host sunsup-dv4.pages.dev moves to SITE_ORIGIN with a 301, same path and query.
+ * SITE_ORIGIN defaults to https://stylish.sunsup.me. A Pages runtime binding of the same name overrides it.
  * Branch previews (<branch>.sunsup-dv4.pages.dev, <hash>.sunsup-dv4.pages.dev) are a different host and stay as they are.
  * Renamed pages move with a 301 on the same host. Repeated slashes and /index.html fold onto the trailing-slash URL first.
  * Next's static export also writes an RSC payload at index.txt beside each page. Those files stay fetchable for the
  * client router and answer with noindex. This lives here and not in public/_redirects, because Pages does not apply
  * _redirects to requests that run Functions, and this middleware runs on every path.
+ *
+ * A 301 from stylish.sunsup.me to a new domain is not enabled. See docs/domain-move.md.
  */
 
 const OLD_HOST = "sunsup-dv4.pages.dev";
-const NEW_ORIGIN = "https://stylish.sunsup.me";
+
+type PagesEnv = {
+  SITE_ORIGIN?: string;
+};
+
+function productionOrigin(env: PagesEnv | undefined): string {
+  const raw = env?.SITE_ORIGIN?.trim();
+  if (!raw) {
+    return SITE_ORIGIN;
+  }
+  try {
+    return resolveSiteOrigin(raw);
+  } catch {
+    return SITE_ORIGIN;
+  }
+}
 
 /** Old path, with and without the trailing slash, to its new path. */
 export const MOVED: Record<string, string> = {
@@ -23,6 +43,7 @@ export const MOVED: Record<string, string> = {
 type PagesContext = {
   request: Request;
   next: () => Promise<Response>;
+  env?: PagesEnv;
 };
 
 /** Collapse repeated slashes and fold /index.html onto the directory URL. */
@@ -76,7 +97,7 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     const path = redirected ?? `${url.pathname}${url.search}`;
     return new Response(null, {
       status: 301,
-      headers: { location: `${NEW_ORIGIN}${path}`, "cache-control": "public, max-age=86400" },
+      headers: { location: `${productionOrigin(context.env)}${path}`, "cache-control": "public, max-age=86400" },
     });
   }
   if (redirected) {

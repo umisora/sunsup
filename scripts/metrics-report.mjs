@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Reads the first-party counters in D1 (stylish-metrics) and prints clicks and views.
 //
-//   CLOUDFLARE_API_TOKEN=... node scripts/metrics-report.mjs [--from 2026-10-01] [--to 2026-10-31] [--host stylish.sunsup.me] [--json]
+//   CLOUDFLARE_API_TOKEN=... node scripts/metrics-report.mjs [--from 2026-10-01] [--to 2026-10-31] [--host <SITE_HOSTNAME>] [--json]
 //
 // The token needs "D1: Read" on account 710c24e2f98959d716cd2fc1491bcd3c.
 // Goal clicks = Amazon, 楽天, 公式ショップ (direct) and その他の通販 (other). 公式 (brand site) is counted apart.
 // Days are calendar days in Japan (JST).
+
+import { SITE_HOSTNAME } from "../lib/site-origin.ts";
 
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID ?? "710c24e2f98959d716cd2fc1491bcd3c";
 const DATABASE = process.env.METRICS_DB_ID ?? "b70ae683-87b7-414c-ba57-d4cda9ce8c46";
@@ -20,7 +22,7 @@ const flag = (name, fallback) => {
 const jstToday = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 const from = flag("from", `${jstToday.slice(0, 7)}-01`);
 const to = flag("to", jstToday);
-const host = flag("host", "stylish.sunsup.me");
+const host = flag("host", SITE_HOSTNAME);
 const asJson = args.includes("--json");
 
 if (!TOKEN) {

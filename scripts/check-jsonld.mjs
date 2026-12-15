@@ -9,6 +9,7 @@
 // Next also writes 404.html, the status-code copy of /404/. That file is not a second route.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { SITE_ORIGIN } from "../lib/site-origin.ts";
 
 const failures = [];
 const fail = (message) => failures.push(message);
@@ -180,7 +181,7 @@ export function pageProblems(html, route, origin) {
 }
 
 function selfTest() {
-  const origin = "https://stylish.sunsup.me";
+  const origin = SITE_ORIGIN;
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",

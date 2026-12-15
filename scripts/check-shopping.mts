@@ -2,6 +2,7 @@
 import { onRequest as middleware } from "../functions/_middleware.ts";
 import { onRequestPost } from "../functions/api/click.ts";
 import { getDrink } from "../lib/drinks.ts";
+import { SITE_ORIGIN } from "../lib/site-origin.ts";
 import { listHeadingText } from "../lib/list-heading.ts";
 import { groupDrinks, SCENE_SETS, SCENES, sceneSet } from "../lib/scenes.ts";
 import { heroSpecs, servingUnit } from "../lib/servings.ts";
@@ -126,9 +127,9 @@ const lines = setLines(cards, {}, 4);
 expect(lines.map((line) => `${line.item.slug}${line.units}`).join() === "a4,b1,c1" && setTotal(lines) === 6, "4 people take 6 bottles of the first picks");
 const swapped = setLines(cards, { meal: "c2", kanpai: "nope" }, 4);
 expect(swapped.map((line) => line.item.slug).join() === "a,b,c2", "a swap replaces only its role; an unknown pick falls back to the first");
-const text = setText("忘年会・新年会のソフトドリンク", 4, lines, "https://stylish.sunsup.me/ba/bonenkai/");
+const text = setText("忘年会・新年会のソフトドリンク", 4, lines, `${SITE_ORIGIN}/ba/bonenkai/`);
 expect(
-  text === "忘年会・新年会のソフトドリンク（4人分）\n・a　4本（乾杯用）\n・b　1本（テーブル用）\n・c　1本（食事用）\n全部で6本\nhttps://stylish.sunsup.me/ba/bonenkai/",
+  text === `忘年会・新年会のソフトドリンク（4人分）\n・a　4本（乾杯用）\n・b　1本（テーブル用）\n・c　1本（食事用）\n全部で6本\n${SITE_ORIGIN}/ba/bonenkai/`,
   `list text: ${JSON.stringify(text)}`,
 );
 const share = lineShareUrl(text);
@@ -229,9 +230,9 @@ function fakeDb(failWithSource: boolean) {
 async function post(body: object, failWithSource = false) {
   const db = fakeDb(failWithSource);
   const pending: Promise<unknown>[] = [];
-  const request = new Request("https://stylish.sunsup.me/api/click", {
+  const request = new Request(`${SITE_ORIGIN}/api/click`, {
     method: "POST",
-    headers: { origin: "https://stylish.sunsup.me", "user-agent": "Mozilla/5.0 (iPhone)", "content-type": "text/plain;charset=UTF-8" },
+    headers: { origin: SITE_ORIGIN, "user-agent": "Mozilla/5.0 (iPhone)", "content-type": "text/plain;charset=UTF-8" },
     body: JSON.stringify(body),
   });
   const response = await onRequestPost({ request, env: { METRICS: db }, waitUntil: (promise) => pending.push(promise) });
@@ -251,21 +252,22 @@ expect(before.calls.length === 2 && !before.calls[1]?.sql.includes("source"), "b
 // The gift page moved from /ba/nomanai-hito/ to /ba/okurimono/: a 301 on the same host, query kept; other paths pass.
 const passed = new Response("next");
 for (const [from, to] of [
-  ["https://stylish.sunsup.me/ba/nomanai-hito/", "https://stylish.sunsup.me/ba/okurimono/"],
-  ["https://stylish.sunsup.me/ba/nomanai-hito?a=1", "https://stylish.sunsup.me/ba/okurimono/?a=1"],
+  [`${SITE_ORIGIN}/ba/nomanai-hito/`, `${SITE_ORIGIN}/ba/okurimono/`],
+  [`${SITE_ORIGIN}/ba/nomanai-hito?a=1`, `${SITE_ORIGIN}/ba/okurimono/?a=1`],
   ["https://still-batch-next.sunsup-dv4.pages.dev/ba/nomanai-hito/", "https://still-batch-next.sunsup-dv4.pages.dev/ba/okurimono/"],
-  ["https://stylish.sunsup.me/drink/sanpellegrino-limonata-pet/", "https://stylish.sunsup.me/drink/sanpellegrino-limonata/"],
-  ["https://stylish.sunsup.me/drink/sanpellegrino-limonata-pet?a=1", "https://stylish.sunsup.me/drink/sanpellegrino-limonata/?a=1"],
+  [`${SITE_ORIGIN}/drink/sanpellegrino-limonata-pet/`, `${SITE_ORIGIN}/drink/sanpellegrino-limonata/`],
+  [`${SITE_ORIGIN}/drink/sanpellegrino-limonata-pet?a=1`, `${SITE_ORIGIN}/drink/sanpellegrino-limonata/?a=1`],
   ["https://still-batch-next.sunsup-dv4.pages.dev/drink/sanpellegrino-limonata-pet/", "https://still-batch-next.sunsup-dv4.pages.dev/drink/sanpellegrino-limonata/"],
-  ["https://stylish.sunsup.me/drink/kirin-namacha-400/", "https://stylish.sunsup.me/drink/namacha-525/"],
-  ["https://stylish.sunsup.me/drink/kirin-namacha-400?a=1", "https://stylish.sunsup.me/drink/namacha-525/?a=1"],
+  [`${SITE_ORIGIN}/drink/kirin-namacha-400/`, `${SITE_ORIGIN}/drink/namacha-525/`],
+  [`${SITE_ORIGIN}/drink/kirin-namacha-400?a=1`, `${SITE_ORIGIN}/drink/namacha-525/?a=1`],
+  ["https://sunsup-dv4.pages.dev/about/?q=1", `${SITE_ORIGIN}/about/?q=1`],
 ]) {
   const response = await middleware({ request: new Request(from), next: async () => passed });
   expect(response.status === 301 && response.headers.get("location") === to, `${from} moves to ${to}, got ${response.status} ${response.headers.get("location")}`);
 }
-expect((await middleware({ request: new Request("https://stylish.sunsup.me/ba/okurimono/"), next: async () => passed })) === passed, "/ba/okurimono/ is served as is");
-expect((await middleware({ request: new Request("https://stylish.sunsup.me/drink/sanpellegrino-limonata/"), next: async () => passed })) === passed, "/drink/sanpellegrino-limonata/ is served as is");
-expect((await middleware({ request: new Request("https://stylish.sunsup.me/drink/namacha-525/"), next: async () => passed })) === passed, "/drink/namacha-525/ is served as is");
+expect((await middleware({ request: new Request(`${SITE_ORIGIN}/ba/okurimono/`), next: async () => passed })) === passed, "/ba/okurimono/ is served as is");
+expect((await middleware({ request: new Request(`${SITE_ORIGIN}/drink/sanpellegrino-limonata/`), next: async () => passed })) === passed, "/drink/sanpellegrino-limonata/ is served as is");
+expect((await middleware({ request: new Request(`${SITE_ORIGIN}/drink/namacha-525/`), next: async () => passed })) === passed, "/drink/namacha-525/ is served as is");
 
 if (failures.length > 0) {
   console.error(failures.map((message) => `shopping: ${message}`).join("\n"));

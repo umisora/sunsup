@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { DISCLOSURE_ABOUT, DISCLOSURE_FOOTER } from "../lib/disclosure.ts";
 import { rakutenAffiliateUrl } from "../lib/rakuten-affiliate.ts";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 import { fillExportIssues, selfTestFillHtml } from "./check-fill-html.mjs";
 import { isGenericProduct } from "./generic-rule.mjs";
 // JSON-LD on drink pages has its own checker; importing runs it first.
@@ -480,7 +481,7 @@ for (const drink of publicDrinks) {
     fail(`${drink.slug} still points at a fallback image`);
   }
   if (still.startsWith("/drinks/") || still.startsWith("http://") || still.startsWith("https://")) {
-    const image = still.startsWith("/") ? `https://stylish.sunsup.me${still}` : still;
+    const image = still.startsWith("/") ? `${ORIGIN}${still}` : still;
     if (!html.includes(`<meta property="og:image" content="${image}"/>`)) {
       fail(`${drink.slug} is missing its Open Graph image`);
     }
@@ -597,14 +598,14 @@ if (shell.includes('data-store-primary="true"')) {
 
 const sitemap = `${read("sitemap-scenes.xml")}\n${read("sitemap-categories.xml")}\n${read("sitemap-drinks.xml")}`;
 const robots = read("robots.txt");
-if (!robots.includes("Sitemap: https://stylish.sunsup.me/sitemap.xml")) {
+if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) {
   fail("robots.txt is missing the sitemap");
 }
-if (!sitemap.includes("<loc>https://stylish.sunsup.me/drink/</loc>")) {
+if (!sitemap.includes(`<loc>${ORIGIN}/drink/</loc>`)) {
   fail("sitemap is missing the drink list");
 }
 for (const slug of slugs) {
-  if (!sitemap.includes(`<loc>https://stylish.sunsup.me/drink/${slug}/</loc>`)) {
+  if (!sitemap.includes(`<loc>${ORIGIN}/drink/${slug}/</loc>`)) {
     fail(`sitemap is missing /drink/${slug}/`);
   }
 }
@@ -661,7 +662,7 @@ if (!seasonSlugFile) {
   fail("missing lib/season-slugs.ts");
 }
 if (!existsSync(join("functions", "_middleware.ts"))) {
-  fail("missing functions/_middleware.ts (sunsup-dv4.pages.dev → stylish.sunsup.me)");
+  fail(`missing functions/_middleware.ts (sunsup-dv4.pages.dev → ${ORIGIN})`);
 }
 if ((seasonRoutes.include?.length ?? 0) + (seasonRoutes.exclude?.length ?? 0) > 100) {
   fail("_routes.json has more than 100 rules");
@@ -726,7 +727,7 @@ if (!existsSync(join("functions", "drink", "[[path]].ts"))) {
   fail("missing the season function functions/drink/[[path]].ts");
 }
 
-// Every built page, payload, sitemap and robots must point at stylish.sunsup.me, never the old pages.dev host.
+// Every built page, payload, sitemap and robots must point at SITE_ORIGIN, never the old pages.dev host.
 const OLD_HOST = "sunsup-dv4.pages.dev";
 function walkOut(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -745,17 +746,17 @@ function walkOut(dir) {
 walkOut("out");
 const homeHtml = read("index.html");
 for (const [file, path] of [["index.html", "/"], ["about/index.html", "/about/"], ["ba/office/index.html", "/ba/office/"], ["drink/index.html", "/drink/"]]) {
-  if (!read(file).includes(`<link rel="canonical" href="https://stylish.sunsup.me${path}"/>`)) {
-    fail(`${file} is missing its canonical https://stylish.sunsup.me${path}`);
+  if (!read(file).includes(`<link rel="canonical" href="${ORIGIN}${path}"/>`)) {
+    fail(`${file} is missing its canonical ${ORIGIN}${path}`);
   }
 }
 for (const slug of slugs) {
-  if (!read(`drink/${slug}/index.html`).includes(`<link rel="canonical" href="https://stylish.sunsup.me/drink/${slug}/"/>`)) {
+  if (!read(`drink/${slug}/index.html`).includes(`<link rel="canonical" href="${ORIGIN}/drink/${slug}/"/>`)) {
     fail(`/drink/${slug}/ is missing its canonical`);
   }
 }
-if (!homeHtml.includes('<meta property="og:url" content="https://stylish.sunsup.me/"/>')) {
-  fail("home og:url is not https://stylish.sunsup.me/");
+if (!homeHtml.includes(`<meta property="og:url" content="${ORIGIN}/"/>`)) {
+  fail(`home og:url is not ${ORIGIN}/`);
 }
 
 // The 「本文へ」 skip link must stay clipped out of view until it has keyboard focus, at any scroll
@@ -866,10 +867,10 @@ if (!homeHtml.includes('<meta property="og:url" content="https://stylish.sunsup.
     }
   }
   const gift = read("ba/okurimono/index.html");
-  if (!gift.includes('<link rel="canonical" href="https://stylish.sunsup.me/ba/okurimono/"') || !gift.includes("ソフトドリンク好きに贈る一本")) {
+  if (!gift.includes(`<link rel="canonical" href="${ORIGIN}/ba/okurimono/"`) || !gift.includes("ソフトドリンク好きに贈る一本")) {
     fail("/ba/okurimono/ has no canonical to itself or no 「ソフトドリンク好きに贈る一本」 title");
   }
-  if (!sitemap.includes("<loc>https://stylish.sunsup.me/ba/okurimono/</loc>")) {
+  if (!sitemap.includes(`<loc>${ORIGIN}/ba/okurimono/</loc>`)) {
     fail("sitemap does not list /ba/okurimono/");
   }
 }

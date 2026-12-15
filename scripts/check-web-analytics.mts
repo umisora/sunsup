@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { DEFAULT_SITE_HOSTNAME, SITE_HOSTNAME, SITE_ORIGIN } from "../lib/site-origin.ts";
 import {
   COUNT_TABLE_VIEW_EVENT,
   COUNT_TABLE_VIEW_PROPERTIES,
@@ -19,6 +20,7 @@ import {
   sanitizeCapturedOutboundClick,
   sanitizeCapturedPageview,
   shouldCaptureHostname,
+  PRODUCTION_HOSTNAME,
   type AnalyticsClient,
   type QaStorage,
 } from "../lib/web-analytics.ts";
@@ -89,10 +91,19 @@ expect(
   "the US ingestion host is accepted only when configured",
 );
 
-for (const hostname of ["localhost", "127.0.0.1", "sunsup.pages.dev", "stylish.sunsup.me.evil.test", "www.stylish.sunsup.me", "preview.stylish.sunsup.me", "STYLISH.SUNSUP.ME"]) {
+for (const hostname of [
+  "localhost",
+  "127.0.0.1",
+  "sunsup.pages.dev",
+  `${SITE_HOSTNAME}.evil.test`,
+  `www.${SITE_HOSTNAME}`,
+  `preview.${SITE_HOSTNAME}`,
+  SITE_HOSTNAME.toUpperCase(),
+]) {
   expect(!shouldCaptureHostname(hostname), `${hostname} does not capture`);
 }
-expect(shouldCaptureHostname("stylish.sunsup.me"), "the production hostname captures");
+expect(shouldCaptureHostname(SITE_HOSTNAME), "the production hostname captures");
+expect(PRODUCTION_HOSTNAME === SITE_HOSTNAME, "the analytics host is SITE_HOSTNAME");
 
 const fresh = memoryStorage();
 expect(rememberAnalyticsQa("", fresh) === false && fresh.snapshot().analytics_qa === undefined, "an unmarked session stays unmarked");
@@ -111,9 +122,9 @@ const dirty = {
   properties: {
     token: FAKE_TOKEN,
     distinct_id: "0190aabb-ccdd-7eef-8000-000000000001",
-    $current_url: "https://stylish.sunsup.me/drink/kimino-yuzu/?email=person@example.com&utm_source=newsletter#secret",
+    $current_url: `${SITE_ORIGIN}/drink/kimino-yuzu/?email=person@example.com&utm_source=newsletter#secret`,
     $pathname: "/drink/kimino-yuzu/",
-    $host: "stylish.sunsup.me",
+    $host: SITE_HOSTNAME,
     $referrer: "https://user:pass@news.example/story?utm_source=newsletter&email=person@example.com#frag",
     $referring_domain: "news.example",
     $session_id: "0190session",
@@ -128,22 +139,22 @@ const dirty = {
     $raw_user_agent: "Mozilla/5.0 secret",
     $browser: "Chrome",
     $device_id: "device-id",
-    $initial_current_url: "https://stylish.sunsup.me/?email=person@example.com#secret",
-    $session_entry_url: "https://stylish.sunsup.me/?analytics_qa=1&email=person@example.com",
+    $initial_current_url: `${SITE_ORIGIN}/?email=person@example.com#secret`,
+    $session_entry_url: `${SITE_ORIGIN}/?analytics_qa=1&email=person@example.com`,
     $session_entry_referrer: "https://news.example/story?email=person@example.com#frag",
     title: "STYLISH!",
     utm_source: "newsletter",
     email: "person@example.com",
   },
   $set: { email: "person@example.com" },
-  $set_once: { $initial_current_url: "https://stylish.sunsup.me/?email=person@example.com" },
+  $set_once: { $initial_current_url: `${SITE_ORIGIN}/?email=person@example.com` },
 };
 const qaStorage = memoryStorage();
 const cleaned = sanitizeCapturedPageview(dirty, { search: "?analytics_qa=1", storage: qaStorage });
 expect(cleaned?.event === PAGEVIEW_EVENT, "a pageview is kept");
-expect(cleaned?.properties.$current_url === "https://stylish.sunsup.me/drink/kimino-yuzu/", "the current URL drops query and hash");
+expect(cleaned?.properties.$current_url === `${SITE_ORIGIN}/drink/kimino-yuzu/`, "the current URL drops query and hash");
 expect(cleaned?.properties.$pathname === "/drink/kimino-yuzu/", "the pathname has no query");
-expect(cleaned?.properties.$host === "stylish.sunsup.me", "the host is the hostname only");
+expect(cleaned?.properties.$host === SITE_HOSTNAME, "the host is the hostname only");
 expect(cleaned?.properties.$referrer === "https://news.example/story", "the referrer drops userinfo, query, and hash");
 expect(cleaned?.properties.$referring_domain === "news.example", "the referring domain is the hostname");
 expect(cleaned?.properties.analytics_qa === true, "the QA mark is on the sanitized pageview");
@@ -494,11 +505,11 @@ expect(
   "pages.dev does not start analytics",
 );
 expect(
-  beginWebAnalytics({ location: { hostname: "stylish.sunsup.me", search: "" }, sessionStorage: memoryStorage() }, {}) === null,
+  beginWebAnalytics({ location: { hostname: SITE_HOSTNAME, search: "" }, sessionStorage: memoryStorage() }, {}) === null,
   "the production host without config does not start analytics",
 );
 expect(inits === 0, "refused targets do not call init");
-const scope = { location: { hostname: "stylish.sunsup.me", search: "?analytics_qa=true" }, sessionStorage: memoryStorage() };
+const scope = { location: { hostname: SITE_HOSTNAME, search: "?analytics_qa=true" }, sessionStorage: memoryStorage() };
 const first = beginWebAnalytics(scope, { token: FAKE_TOKEN, host: EU_HOST });
 const second = beginWebAnalytics(scope, { token: FAKE_TOKEN, host: EU_HOST });
 expect(first !== null && second === null, "a second start in the same document is ignored");
@@ -684,6 +695,10 @@ for (const file of ["lib/web-analytics.ts", "lib/usage-session.ts", "instrumenta
   expect(!/NEXT_PUBLIC_POSTHOG_HOST\s*(\|\||\?\?)/.test(source), `${file} does not fall back to a host`);
   expect(!/api_host:\s*["']https?:/.test(source), `${file} does not hardcode an api host`);
 }
+expect(
+  readFileSync("lib/web-analytics.ts", "utf8").includes(`?? "${DEFAULT_SITE_HOSTNAME}"`),
+  "the browser fallback host is the default site host",
+);
 const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
 expect(workflow.includes("vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN"), "the build reads the public token from a repository variable");
 expect(workflow.includes("vars.NEXT_PUBLIC_POSTHOG_HOST"), "the build reads the ingestion host from a repository variable");

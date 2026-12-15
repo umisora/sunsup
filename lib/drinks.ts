@@ -2,6 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { demoteReasons, isDemoted } from "./demote";
 import { rakutenAffiliateUrl } from "./rakuten-affiliate";
+import { SITE_ORIGIN } from "./site-origin";
+
+export { SITE_ORIGIN };
 
 const COLUMNS = [
   "slug",
@@ -132,8 +135,6 @@ const SITE_STILL = /^\/drinks\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
 const FALLBACK_STILL = /^\/drinks\/fallback-[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
 
 const AMAZON_PRODUCT = /^\/(?:dp|gp\/product|gp\/aw\/d)\/[A-Za-z0-9]{10}(?:\/|$)/;
-
-export const SITE_ORIGIN = "https://stylish.sunsup.me";
 
 /** Document title and meta description for `/drink/`. The index page renders both. */
 export const DRINK_INDEX_TITLE = "ドリンク一覧";
