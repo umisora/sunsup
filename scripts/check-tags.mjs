@@ -2,9 +2,9 @@
 // A missing or unpublished slug is not substituted. The page count must still equal the file.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 
 const PATH = "/tag/mutou/";
-const ORIGIN = "https://stylish.sunsup.me";
 const URL = `${ORIGIN}${PATH}`;
 const TITLE = "無糖のドリンク｜STYLISH!";
 const H1 = "無糖のドリンク";

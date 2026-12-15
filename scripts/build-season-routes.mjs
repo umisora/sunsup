@@ -1,7 +1,7 @@
 // Writes public/_routes.json and lib/season-slugs.ts.
 //
 // Functions run on every page so functions/_middleware.ts can send the old production host
-// (sunsup-dv4.pages.dev) to stylish.sunsup.me. Static folders stay excluded, so images, fonts and
+// (sunsup-dv4.pages.dev) to SITE_ORIGIN (https://stylish.sunsup.me unless overridden). Static folders stay excluded, so images, fonts and
 // scripts never invoke a function. The season function only rewrites the drink pages listed in
 // lib/season-slugs.ts (from data/still-seasons.json); every other page passes through untouched.
 import { readFileSync, writeFileSync } from "node:fs";

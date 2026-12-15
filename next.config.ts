@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
+import { SITE_HOSTNAME, SITE_ORIGIN } from "./lib/site-origin";
 
 // NEXT_PHASE is not set yet when this file loads; the phase argument is.
 function runNodeScript(script: string): void {
@@ -27,6 +28,12 @@ export default function nextConfig(phase: string): NextConfig {
     runNodeScript("scripts/build-llms.mjs");
   }
   return {
+    env: {
+      // Inlined into the browser bundle. When SITE_ORIGIN is unset these are
+      // the default strings, so the minifier keeps the same hostname literal.
+      NEXT_PUBLIC_SITE_ORIGIN: SITE_ORIGIN,
+      NEXT_PUBLIC_SITE_HOSTNAME: SITE_HOSTNAME,
+    },
     output: "export",
     trailingSlash: true,
     images: {

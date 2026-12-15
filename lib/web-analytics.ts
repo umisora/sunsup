@@ -2,12 +2,15 @@ import type { CaptureResult, PostHogConfig } from "posthog-js";
 import { MAX_HEADCOUNT, MIN_HEADCOUNT, SET_ROLES } from "./shopping-list";
 
 /**
- * Anonymous pageviews and shop-link clicks for https://stylish.sunsup.me only.
- * The SDK is initialized from instrumentation-client.ts after this module
- * accepts the hostname and the build-time ingestion settings.
+ * Anonymous pageviews and shop-link clicks for the production hostname only.
+ * That host is NEXT_PUBLIC_SITE_HOSTNAME, inlined from SITE_HOSTNAME in
+ * lib/site-origin.ts. Unset, the fallback is stylish.sunsup.me, and the
+ * built bundle keeps that string. The SDK is initialized from
+ * instrumentation-client.ts after this module accepts the hostname and the
+ * build-time ingestion settings.
  */
 
-export const PRODUCTION_HOSTNAME = "stylish.sunsup.me";
+export const PRODUCTION_HOSTNAME = process.env.NEXT_PUBLIC_SITE_HOSTNAME ?? "stylish.sunsup.me";
 export const QA_QUERY_PARAM = "analytics_qa";
 export const QA_STORAGE_KEY = "analytics_qa";
 export const PAGEVIEW_EVENT = "$pageview";

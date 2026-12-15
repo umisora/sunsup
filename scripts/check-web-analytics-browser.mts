@@ -1,7 +1,13 @@
+import { SITE_HOSTNAME, SITE_ORIGIN } from "../lib/site-origin.ts";
+
 /**
  * Loads posthog-js only after a fake window exists. The SDK reads window,
  * document, and location once, when its module is first evaluated.
  */
+
+if (!process.env.NEXT_PUBLIC_SITE_HOSTNAME?.trim()) {
+  process.env.NEXT_PUBLIC_SITE_HOSTNAME = SITE_HOSTNAME;
+}
 const FAKE_TOKEN = "phc_aaaaaaaaaaaaaaaa";
 const EU_HOST = "https://eu.i.posthog.com";
 const failures: string[] = [];
@@ -74,7 +80,7 @@ if (!client) {
   expect(events.every((event) => event.$set === undefined && event.$set_once === undefined), "sent events have no person properties");
   const wire = JSON.stringify(events);
   expect(!wire.includes("?") && !wire.includes("#") && !wire.includes("person@") && !wire.includes("utm_"), "the sent payload has no query, hash, or campaign values");
-  expect(events[0]?.properties?.$current_url === "https://stylish.sunsup.me/", "the landing pageview URL is the bare origin path");
+  expect(events[0]?.properties?.$current_url === `${SITE_ORIGIN}/`, "the landing pageview URL is the bare origin path");
   expect(events[0]?.properties?.$referrer === "https://news.example/story", "the landing referrer is sanitized");
   expect(events[0]?.properties?.$referring_domain === "news.example", "the landing referring domain is the hostname");
   expect(
@@ -150,9 +156,9 @@ function installFakeBrowser(): {
 
   const location = {
     protocol: "https:",
-    hostname: "stylish.sunsup.me",
-    host: "stylish.sunsup.me",
-    origin: "https://stylish.sunsup.me",
+    hostname: SITE_HOSTNAME,
+    host: SITE_HOSTNAME,
+    origin: SITE_ORIGIN,
     pathname: "/",
     search: "?analytics_qa=1&email=person@example.com",
     hash: "#secret",

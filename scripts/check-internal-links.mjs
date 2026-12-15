@@ -4,8 +4,7 @@
 // Links inside <script> do not count. /drink/shell/ and /404/ are not published.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-
-const ORIGIN = "https://stylish.sunsup.me";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 const KINDS = ["tag", "category", "scene", "drink", "top"];
 
 /**
@@ -282,7 +281,7 @@ export function selfTestInternalLinks() {
   if (pageKind("/ba/office/") !== "scene" || pageKind("/drink/") !== "top" || pageKind("/category/citrus/") !== "category") {
     throw new Error("self-test: page kinds were wrong");
   }
-  if (normalizeHref("https://stylish.sunsup.me/tag/mutou/") !== "/tag/mutou/" || normalizeHref("/drink/a") !== "/drink/a/") {
+  if (normalizeHref(`${ORIGIN}/tag/mutou/`) !== "/tag/mutou/" || normalizeHref("/drink/a") !== "/drink/a/") {
     throw new Error("self-test: href normalization drifted");
   }
 }

@@ -4,8 +4,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-
-const ORIGIN = "https://stylish.sunsup.me";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 
 const failures = [];
 const fail = (message) => failures.push(message);

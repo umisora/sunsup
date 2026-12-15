@@ -4,15 +4,19 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 import { drinkContentLastmods } from "./drink-lastmod.mjs";
 
-const ORIGIN = "https://stylish.sunsup.me";
 // The shell is an empty template. trailingSlash also writes out/404/index.html.
 // Neither was in the previous sitemap.
 const EXCLUDED_ROUTES = new Set(["/drink/shell/", "/404/"]);
-const DRINK_LOC = /^https:\/\/stylish\.sunsup\.me\/drink\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
-const SCENE_LOC = /^https:\/\/stylish\.sunsup\.me\/ba\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
-const CATEGORY_LOC = /^https:\/\/stylish\.sunsup\.me\/(?:category|tag)\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+const originPattern = escapeRegExp(ORIGIN);
+const DRINK_LOC = new RegExp(`^${originPattern}/drink/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
+const SCENE_LOC = new RegExp(`^${originPattern}/ba/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
+const CATEGORY_LOC = new RegExp(`^${originPattern}/(?:category|tag)/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
 const TOP_LOCS = new Set([`${ORIGIN}/`, `${ORIGIN}/about/`, `${ORIGIN}/drink/`]);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const today = new Intl.DateTimeFormat("en-CA", {
