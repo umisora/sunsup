@@ -742,5 +742,264 @@
     "volume": "200ml",
     "calories": "71kcal（100mlあたり）",
     "source": "https://shirobarastore.jp/2022/08/24/%e7%99%bd%e3%83%90%e3%83%a9%e3%82%b3%e3%83%bc%e3%83%92%e3%83%bc-200ml/"
+  },
+  "pokka-kireto-lemon": {
+    "ingredients": "レモン（アルゼンチン、イスラエル）、砂糖、レモン果皮エキス、レモンペースト（果皮、果肉）／ビタミンC、炭酸、香料",
+    "volume": "155ml",
+    "calories": "68kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WX64.html"
+  },
+  "pokka-lemon-shizuku": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、レモン果汁／酸味料、香料、甘味料（アセスルファムK、スクラロース）、乳化剤",
+    "volume": "540ml",
+    "calories": "18kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/drink/WX63.html"
+  },
+  "pokka-prune-300": {
+    "ingredients": "プルーン濃縮汁（プラム（アメリカ））",
+    "volume": "300g",
+    "calories": "270kcal（100gあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/health/prune/WF97.html"
+  },
+  "pokka-gyokuro-ocha": {
+    "ingredients": "煎茶（国産）、玉露（国産）、抹茶（国産）／ビタミンC",
+    "volume": "600ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/greentea/WV55.html"
+  },
+  "pokka-kaga-bouhouji": {
+    "ingredients": "緑茶（国産）／ビタミンC",
+    "volume": "275ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/houjicha/WW45.html"
+  },
+  "pokka-kireto-up": {
+    "ingredients": "レモン（アルゼンチン、イスラエル）、砂糖、調製ローヤルゼリー、レモン果皮エキス／ビタミンC、炭酸、酸味料、甘味料（アセスルファムK、スクラロース）、香料、紅花色素",
+    "volume": "185ml",
+    "calories": "40kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WQ31.html"
+  },
+  "pokka-napolin-190": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、酸化防止剤（ビタミンC）、酸味料、香料、パプリカ色素",
+    "volume": "190ml",
+    "calories": "45kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/WP38.html"
+  },
+  "pokka-napolin-340": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、酸化防止剤（ビタミンC）、酸味料、香料、パプリカ色素、乳化剤",
+    "volume": "340ml",
+    "calories": "45kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/WP39.html"
+  },
+  "pokka-kireto-2700": {
+    "ingredients": "レモン（アルゼンチン、イスラエル）、砂糖、レモン果皮エキス／ビタミンC、酸味料、炭酸、甘味料（スクラロース、アセスルファムK）、香料、マリーゴールド色素",
+    "volume": "155ml",
+    "calories": "35kcal（1本155mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WW32.html"
+  },
+  "pokka-kireto-mukumi": {
+    "ingredients": "レモン（アルゼンチン、イスラエル）、果糖ぶどう糖液糖、レモン果皮エキス／ビタミンC、炭酸、ヘスペリジン、甘味料（アセスルファムK、スクラロース）、香料、マリーゴールド色素",
+    "volume": "155ml",
+    "calories": "24kcal（1本155mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WW40.html"
+  },
+  "pokka-kireto-wlemon-500": {
+    "ingredients": "レモン（アルゼンチン）、果糖ぶどう糖液糖、レモン果皮エキス／炭酸、ビタミンC、甘味料（アセスルファムK、スクラロース）、香料、紅花色素",
+    "volume": "500ml",
+    "calories": "13kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WY96.html"
+  },
+  "pokka-melon-soda": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、加糖脱脂れん乳、脱脂粉乳／炭酸、酸味料、安定剤（ダイズ多糖類）、香料、甘味料（アセスルファムK）、着色料（黄4、青1）、（一部に乳成分・大豆を含む）",
+    "volume": "500ml",
+    "calories": "29kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/gabunomi/WP21.html"
+  },
+  "pokka-mikan-400": {
+    "ingredients": "果実（みかん（中国、韓国、日本）、ゆず）、果粒（みかん）、糖類（異性化液糖、砂糖）／酸味料、乳酸Ca、乳化剤、ビタミンC、甘味料（アセスルファムK）",
+    "volume": "400g",
+    "calories": "38kcal（100gあたり）",
+    "juice": "40％",
+    "source": "https://www.pokkasapporo-fb.jp/products/otherdrink/tsubu/WW00.html"
+  },
+  "pokka-setouchi-lemonade": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、レモン果汁、レモンピールエキス／酸味料、ビタミンC、甘味料（スクラロース、アセスルファムK）、香料、紅花色素、乳化剤",
+    "volume": "500ml",
+    "calories": "13kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/drink/WK92.html"
+  },
+  "pokka-gyokuro-275": {
+    "ingredients": "煎茶（国産）、玉露（国産）、抹茶（国産）／ビタミンC",
+    "volume": "275ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/greentea/JN95.html"
+  },
+  "pokka-lavender-tea": {
+    "ingredients": "緑茶（国産）、ラベンダー／ビタミンC、香料",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/cha/JM18.html"
+  },
+  "pokka-date-mugicha": {
+    "ingredients": "焙煎六条大麦（六条大麦（日本））／ビタミンC",
+    "volume": "600ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/cha/WT11.html"
+  },
+  "pokka-chiran-tea": {
+    "ingredients": "紅茶（紅茶葉（日本））／ビタミンC、香料",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/tea/WU53.html"
+  },
+  "pokka-hibiscus-tea": {
+    "ingredients": "緑茶（国産）、ハイビスカスエキスパウダー／ビタミンC、コチニール色素、香料",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/cha/WN56.html"
+  },
+  "pokka-hop-furano": {
+    "ingredients": "ホップエキス（国内製造）／炭酸、香料",
+    "volume": "500ml",
+    "calories": "0kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/water/flavor/WS89.html"
+  },
+  "pokka-galana-350": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、ガラナエキス／炭酸、酸味料、カラメル色素、ビタミンC、保存料（安息香酸Na）、香料、乳化剤",
+    "volume": "350ml",
+    "calories": "45kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/WF82.html"
+  },
+  "pokka-vitaene-350": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）／炭酸、酸味料、ビタミンC、ナイアシンアミド、カフェイン、グルタミン酸Na、アスパラギン酸Na、香料、ビタミンB6、ビタミンB2",
+    "volume": "350ml",
+    "calories": "53kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/soda/WM75.html"
+  },
+  "pokka-napolin-470": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、酸化防止剤（ビタミンC）、酸味料、香料、パプリカ色素、乳化剤",
+    "volume": "470ml",
+    "calories": "45kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/WA96.html"
+  },
+  "pokka-clear-600": {
+    "ingredients": "水／炭酸",
+    "volume": "600ml",
+    "calories": "0kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/water/sparkling/WV70.html"
+  },
+  "pokka-clear-1000": {
+    "ingredients": "水／炭酸",
+    "volume": "1000ml",
+    "calories": "0kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/water/sparkling/WV72.html"
+  },
+  "pokka-tsugaru-apple": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、りんご果汁／酸味料、酸化防止剤（ビタミンC）、香料、（一部にりんごを含む）",
+    "volume": "280ml",
+    "calories": "45kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/otherdrink/other/WK08.html"
+  },
+  "pokka-sanpin-600": {
+    "ingredients": "さんぴん茶（中国製造）／ビタミンC",
+    "volume": "600ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/jasmin-tea/WR69.html"
+  },
+  "pokka-corn-525": {
+    "ingredients": "焙煎とうもろこし（とうもろこし（日本））、難消化性デキストリン／ビタミンC、香料",
+    "volume": "525ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/cha/WS87.html"
+  },
+  "pokka-houjicha-525": {
+    "ingredients": "緑茶（国産）／ビタミンC",
+    "volume": "525ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/houjicha/WW46.html"
+  },
+  "pokka-maroyaka-195": {
+    "ingredients": "煎茶（国産）、玉露（国産）／ビタミンC",
+    "volume": "195g",
+    "calories": "0kcal（100gあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/greentea/WW49.html"
+  },
+  "pokka-mabroc-ice": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、紅茶／ビタミンC、甘味料（アセスルファムK、スクラロース）、香料",
+    "volume": "525ml",
+    "calories": "10kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/tea/WX60.html"
+  },
+  "pokka-mabroc-lemon": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、紅茶、レモン果汁／ビタミンC、酸味料、甘味料（アセスルファムK、スクラロース）、香料",
+    "volume": "525ml",
+    "calories": "9kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/tea/WX61.html"
+  },
+  "pokka-kireto-525": {
+    "ingredients": "レモン果汁（レモン（アルゼンチン））、果糖ぶどう糖液糖、レモン果皮エキス／酸味料、ビタミンC、クエン酸K、香料、甘味料（スクラロース、アセスルファムK）、紅花色素",
+    "volume": "525ml",
+    "calories": "86kcal（1本525mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WW55.html"
+  },
+  "pokka-corn-275": {
+    "ingredients": "焙煎とうもろこし（とうもろこし（日本））、難消化性デキストリン／ビタミンC、香料",
+    "volume": "275ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/cha/cha/WU52.html"
+  },
+  "pokka-prune-900": {
+    "ingredients": "プルーン濃縮汁（プラム（アメリカ））",
+    "volume": "900ml",
+    "calories": "74kcal（100mlあたり）",
+    "juice": "100％",
+    "source": "https://www.pokkasapporo-fb.jp/products/health/prune/JJ42.html"
+  },
+  "pokka-powergear": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、酸味料、ビタミンC、保存料（安息香酸Na）、ナイアシンアミド、カフェイン、グルタミン酸Na、アスパラギン酸Na、香料、ビタミンB6、乳化剤、ビタミンB2",
+    "volume": "500ml",
+    "calories": "38kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/soda/WM72.html"
+  },
+  "pokka-kireto-900": {
+    "ingredients": "レモン（アルゼンチン）、果糖ぶどう糖液糖、レモン果皮エキス／ビタミンC、酸味料、甘味料（アセスルファムK、スクラロース）、香料、紅花色素",
+    "volume": "900ml",
+    "calories": "60kcal（2杯360mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/kire-to/WW56.html"
+  },
+  "pokka-pokkapoka-lemon-275": {
+    "ingredients": "砂糖（国内製造）、レモン果汁、はちみつ、レモンペースト（果皮、果肉）／酸味料、ビタミンC、甘味料（スクラロース、アセスルファムK）、香料、マリーゴールド色素",
+    "volume": "275ml",
+    "calories": "22kcal（100mlあたり）",
+    "source": "https://www.pokkasapporo-fb.jp/products/lemon/drink/WM60.html"
+  },
+  "ribbon-citron-1500": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、酸味料、香料、乳化剤",
+    "volume": "1500ml",
+    "calories": "39kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/JG45.html"
+  },
+  "ribbon-napolin-1500": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、酸化防止剤（ビタミンC）、酸味料、香料、パプリカ色素、乳化剤",
+    "volume": "1500ml",
+    "calories": "45kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/HT09.html"
   }
 }
