@@ -1001,5 +1001,222 @@
     "calories": "45kcal（100mlあたり）",
     "carbonated": "あり",
     "source": "https://www.pokkasapporo-fb.jp/products/soda/ribbon/HT09.html"
+  },
+  "dydo-wano-yuzu": {
+    "ingredients": "ゆず果汁（国内製造）/炭酸、ビタミンC、酸化防止剤（酵素処理ルチン）、酸味料、香料、ビタミンD",
+    "volume": "500ml",
+    "calories": "0kcal（1本500mlあたり）",
+    "juice": "0.1％",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1176/"
+  },
+  "dydo-mistio-pine": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、食塩／炭酸、酸味料、香料、ベニバナ黄色素、甘味料（アセスルファムK）",
+    "volume": "350ml",
+    "calories": "42kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1170/"
+  },
+  "dydo-saratto-orange": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、オレンジ、オレンジピールエキス／酸味料、香料、ビタミンC",
+    "volume": "275g",
+    "calories": "42kcal（100gあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1182/"
+  },
+  "dydo-fruit-ole": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、脱脂粉乳/安定剤（大豆多糖類）、酸味料、香料、甘味料（ｱｾｽﾙﾌｧﾑK、ｽｸﾗﾛｰｽ）、酸化防止剤（ﾔﾏﾓﾓ抽出物、ﾋﾞﾀﾐﾝC）、ｶﾛﾁﾝ色素",
+    "volume": "280ml",
+    "calories": "36kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1067/"
+  },
+  "dydo-hanocha-525": {
+    "ingredients": "緑茶（煎茶（静岡県）、抹茶（国産））／ビタミンC",
+    "volume": "525ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1234/"
+  },
+  "dydo-hanocha-280": {
+    "ingredients": "緑茶（国産）／ビタミンC",
+    "volume": "280ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1235/"
+  },
+  "dydo-jasmine-525": {
+    "ingredients": "ジャスミン茶(中国)／ビタミンC",
+    "volume": "525ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1237/"
+  },
+  "dydo-hatomugi-500": {
+    "ingredients": "はとむぎ（タイ）、烏龍茶、緑茶、大麦、大麦乳酸発酵液ＧＡＢＡ、乾燥レモン果皮／ビタミンＣ、乳化剤、香料",
+    "volume": "500ml",
+    "calories": "0kcal（1本500mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1226/"
+  },
+  "dydo-mistio-grape": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、ぶどう果汁、グレープエキス/炭酸、酸味料、香料、着色料（カラメル色素、ムラサキイモ色素）、甘味料（アセスルファムK、ステビア、スクラロース）",
+    "volume": "500ml",
+    "calories": "44kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/912/"
+  },
+  "dydo-gyugyutto-grape": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、ぶどう、ぶどうエキス／酸味料、香料、ビタミンC、カラメル色素",
+    "volume": "280ml",
+    "calories": "48kcal（100mlあたり）",
+    "juice": "10％",
+    "source": "https://www.dydo.co.jp/products/detail/1181/"
+  },
+  "dydo-berry-water": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)、ブルーベリー果汁／酸味料、酵素処理ルチン、酸化防止剤（V.C）、甘味料（スクラロース）、香料、着色料（カラメル、野菜色素）",
+    "volume": "350ml",
+    "calories": "47kcal（1本350mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1177/"
+  },
+  "dydo-energy-gym": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、食塩／炭酸、ビタミンC、酸味料、香料、甘味料（アセスルファムK、スクラロース）、アラニン、ナイアシン、カフェイン（抽出物）、アスパラギン酸Na、ビタミンB₂、ロイシン、ビタミンB₁、ビタミンB₆、バリン、イソロイシン",
+    "volume": "250ml",
+    "calories": "41kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1128/"
+  },
+  "dydo-chocola-light": {
+    "ingredients": "砂糖（国内製造）／酸味料、炭酸、ビタミンC、ナイアシン、甘味料（アセスルファムK、スクラロース）、香料、ビタミンB6、苦味料、ピロリン酸第二鉄、野菜色素、ビタミンB1",
+    "volume": "260ml",
+    "calories": "52kcal（260mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1227/"
+  },
+  "kirin-lemon-500": {
+    "ingredients": "砂糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、レモンエキス（レモン（瀬戸内産））／炭酸、酸味料、香料、炭酸水素ナトリウム",
+    "volume": "500ml",
+    "calories": "33kcal（製品100mlあたり）",
+    "juice": "無果汁",
+    "carbonated": "あり",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6890"
+  },
+  "kirin-lemon-soda-500": {
+    "ingredients": "レモンエキス（レモン（瀬戸内産））／炭酸、香料、酸味料",
+    "volume": "500ml",
+    "calories": "0kcal（製品100mlあたり）",
+    "juice": "無果汁",
+    "carbonated": "あり",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6891"
+  },
+  "mets-clear-grapefruit-480": {
+    "ingredients": "砂糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、マイクロクラッシュゼリー／炭酸、酸味料、香料、ゲル化剤（増粘多糖類）、乳酸カルシウム",
+    "volume": "480ml",
+    "calories": "36kcal（製品100mlあたり）",
+    "juice": "無果汁",
+    "carbonated": "あり",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=7805"
+  },
+  "tropicana-mango-blend-250": {
+    "ingredients": "果実（りんご（中国）、マンゴー）／香料",
+    "volume": "250ml",
+    "calories": "152kcal（1本250mlあたり※推定値）",
+    "juice": "100％",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2173"
+  },
+  "koiwai-junsui-mikan-430": {
+    "ingredients": "果実（うんしゅうみかん（韓国又はアルゼンチン）、オレンジ）、砂糖類（果糖ぶどう糖液糖、砂糖）／酸味料、環状オリゴ糖、香料、ビタミンＣ",
+    "volume": "430ml",
+    "calories": "44kcal（製品100mlあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6569"
+  },
+  "gogo-lemon-tea-500": {
+    "ingredients": "砂糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、紅茶（ヌワラエリア（スリランカ）１５％）、レモン果汁／酸味料、香料、ビタミンＣ",
+    "volume": "500ml",
+    "calories": "27kcal（製品100mlあたり）",
+    "juice": "0.1％",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=8813"
+  },
+  "gogo-straight-tea-500": {
+    "ingredients": "砂糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、紅茶（ディンブラ（スリランカ）２０％）／香料、ビタミンＣ",
+    "volume": "500ml",
+    "calories": "15kcal（製品100mlあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=8810"
+  },
+  "namacha-525": {
+    "ingredients": "緑茶（国産）、生茶葉抽出物（生茶葉（国産））／ビタミンＣ",
+    "volume": "525ml",
+    "calories": "0kcal（製品100mlあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=8685"
+  },
+  "tropicana-grape-250": {
+    "ingredients": "ぶどう（チリ、アルゼンチン）／香料、酸味料",
+    "volume": "250ml",
+    "calories": "132kcal（1本250mlあたり※推定値）",
+    "juice": "100％",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2171"
+  },
+  "kirin-lemon-350-can": {
+    "ingredients": "砂糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、レモンエキス（レモン（瀬戸内産））／炭酸、酸味料、香料、炭酸水素ナトリウム",
+    "volume": "350ml",
+    "calories": "33kcal（製品100mlあたり）",
+    "juice": "無果汁",
+    "carbonated": "あり",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6893"
+  },
+  "fire-black-185": {
+    "ingredients": "コーヒー（コーヒー豆（ブラジル、エチオピア、ラオス））／香料",
+    "volume": "185g",
+    "calories": "0kcal（製品100gあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2076"
+  },
+  "fire-hikitate-bito-185": {
+    "ingredients": "牛乳（生乳（国産））、コーヒー、砂糖、全粉乳、脱脂粉乳、デキストリン／香料、乳化剤、カゼインＮａ、甘味料（アセスルファムＫ、スクラロース）",
+    "volume": "185g",
+    "calories": "15kcal（製品100gあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2072"
+  },
+  "fire-zeitaku-cafe-au-lait-185": {
+    "ingredients": "牛乳（生乳（国産））、砂糖、コーヒー、全粉乳、デキストリン、クリーム／乳化剤、香料",
+    "volume": "185g",
+    "calories": "39kcal（製品100gあたり）",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2083"
+  },
+  "mets-black-350": {
+    "ingredients": "砂糖類（果糖ぶどう糖液糖（国内製造）、砂糖）／炭酸、カラメル色素、酸味料、香料、カフェイン",
+    "volume": "350ml",
+    "calories": "44kcal（製品100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2109"
+  },
+  "dydo-miu-lemon-orange-550": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)、果汁（レモン、オレンジ）、食塩／酸味料、粗製海水塩化マグネシウム、香料、甘味料（ステビア）、ナイアシン、ビタミンB₆",
+    "volume": "550ml",
+    "calories": "16kcal（100mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1219/"
+  },
+  "dydo-waka-yuzuremon-500": {
+    "volume": "500ml",
+    "calories": "176kcal（1本500mlあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1135/"
+  },
+  "dydo-purushu-grape-280": {
+    "ingredients": "糖類（果糖ぶどう糖液糖（国内製造）、砂糖）、ナタデココ、グレープエキス加工品／酸味料、炭酸、乳酸K、ゲル化剤（増粘多糖類）、乳酸Ca、香料、塩化K、甘味料（ステビア）、着色料(野菜色素、クチナシ色素）",
+    "volume": "280g",
+    "calories": "36kcal（100gあたり）",
+    "carbonated": "あり",
+    "source": "https://www.dydo.co.jp/products/detail/1127/"
+  },
+  "dydo-zeppin-bitou-185": {
+    "ingredients": "牛乳（国内製造）、コーヒー、砂糖、脱脂粉乳、クリーム、デキストリン／乳化剤、甘味料（アセスルファムＫ、スクラロース）",
+    "volume": "185g",
+    "calories": "19kcal（100gあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1239/"
+  },
+  "dydo-demitasti-150": {
+    "ingredients": "牛乳（国内製造）、砂糖、紅茶、紅茶エキス／乳化剤、香料、甘味料（アセスルファムK）",
+    "volume": "150g",
+    "calories": "29kcal（100gあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1218/"
+  },
+  "dydo-blend-original-185": {
+    "ingredients": "牛乳（国内製造）、砂糖、コーヒー、脱脂粉乳、デキストリン／乳化剤",
+    "volume": "185g",
+    "calories": "38kcal（100gあたり）",
+    "source": "https://www.dydo.co.jp/products/detail/1238/"
   }
 }
