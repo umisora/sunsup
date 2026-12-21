@@ -127,7 +127,7 @@ export default function HomePage() {
         }
       />
 
-      <TableShelf known={loadDrinks().map((drink) => drink.slug)} />
+      <TableShelf />
 
       <Section space="lg" labelledBy="season-title">
         <SectionHead id="season-title" eyebrow="季節のおすすめ" glyph={season.label.charAt(0)} title={<Phrase>{season.label}</Phrase>}>

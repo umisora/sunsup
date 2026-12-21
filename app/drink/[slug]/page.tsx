@@ -232,7 +232,7 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
         />
       </Section>
 
-      <TableShelf exclude={drink.slug} known={loadDrinks().map((item) => item.slug)} />
+      <TableShelf exclude={drink.slug} />
 
       {primary ? (
         <StoreDock name={drink.name} href={primary.href} action={storeAction(primary)} anchorId="store-row" sponsored={isShopRow(primary, rows)} />

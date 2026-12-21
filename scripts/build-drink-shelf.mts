@@ -33,4 +33,5 @@ for (const group of drinkGroups()) {
 }
 
 writeFileSync("data/drink-shelf.json", JSON.stringify(shelf));
+writeFileSync("data/drink-slugs.json", JSON.stringify([...seen]));
 console.log(`[drink-shelf] ${seen.size} drinks in ${Object.keys(shelf).length} shelves`);
