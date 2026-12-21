@@ -59,9 +59,13 @@ export function normalizePathname(pathname: string): string {
  * Pathname plus search to 301 to, or null when the request is already on a canonical path.
  * Moved slugs win over the folded form, so an old slug with a double slash goes straight to the kept URL.
  */
+/** Canonical page routes that must end in a trailing slash (avoids Pages 308 relative redirects and 2-hop chains). */
+const PAGE_ROUTE_NO_SLASH = /^\/(?:about|drink|drink\/[a-z0-9-]+|category\/[a-z0-9-]+|ba\/[a-z0-9-]+|tag\/[a-z0-9-]+)$/;
+
 export function redirectPath(pathname: string, search = ""): string | null {
   const normalized = normalizePathname(pathname);
-  const target = MOVED[normalized] ?? (normalized !== pathname ? normalized : null);
+  const canonical = PAGE_ROUTE_NO_SLASH.test(normalized) ? `${normalized}/` : normalized;
+  const target = MOVED[normalized] ?? MOVED[canonical] ?? (canonical !== pathname ? canonical : null);
   if (!target) {
     return null;
   }

@@ -71,7 +71,7 @@ export default function DrinkIndexPage() {
           ))}
         </Stack>
       </Section>
-      <TableShelf known={groups.flatMap((group) => group.drinks.map((drink) => drink.slug))} />
+      <TableShelf />
       {groups.map((group, index) => (
         <Section key={group.id} id={group.id} space={index === 0 ? "sm" : "md"} labelledBy={`cat-${group.id}`}>
           <ShelfHead id={`cat-${group.id}`} index={index} title={<Phrase>{group.category}</Phrase>} count={group.drinks.length} />

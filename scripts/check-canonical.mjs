@@ -58,6 +58,16 @@ const cases = [
   ["/ba//nomanai-hito/", "", "/ba/okurimono/"],
   ["/index.txt", "", null],
   ["/robots.txt", "", null],
+  ["/about", "", "/about/"],
+  ["/drink", "", "/drink/"],
+  ["/drink/dole-orange-200", "", "/drink/dole-orange-200/"],
+  ["/drink/dole-orange-200", "?utm_source=gsc", "/drink/dole-orange-200/?utm_source=gsc"],
+  ["/drink//dole-orange-200", "", "/drink/dole-orange-200/"],
+  ["/category/citrus", "", "/category/citrus/"],
+  ["/ba/bonenkai", "", "/ba/bonenkai/"],
+  ["/tag/mutou", "", "/tag/mutou/"],
+  ["/api/visit", "", null],
+  ["/nonexistent-path", "", null],
 ];
 for (const [pathname, search, expected] of cases) {
   const got = redirectPath(pathname, search);

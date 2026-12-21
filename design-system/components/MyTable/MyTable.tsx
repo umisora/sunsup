@@ -5,7 +5,10 @@ import { useCallback, useEffect, useState } from "react";
 import { cx } from "../../cx";
 import { ExternalPhoto, StillLife } from "../StillLife/StillLife";
 import { SoftBreak } from "../Text/Text";
+import defaultSlugs from "@/data/drink-slugs.json";
 import styles from "./MyTable.module.css";
+
+const DEFAULT_KNOWN = new Set<string>(defaultSlugs);
 
 export type TableDrink = {
   slug: string;
@@ -119,7 +122,7 @@ function Strip({ title, drinks, note }: { title: string; drinks: readonly TableD
 
 /** お気に入り and 最近見たドリンク, from this browser. Renders nothing for a first visit. */
 export function TableShelf({ exclude, known }: { exclude?: string; known?: readonly string[] }) {
-  const allowed = known ? new Set(known) : null;
+  const allowed = known ? new Set(known) : DEFAULT_KNOWN;
   const visible = (item: TableDrink) => !allowed || allowed.has(item.slug);
   const saved = useStored(SAVED).filter(visible);
   const recent = useStored(RECENT).filter((item) => item.slug !== exclude && visible(item));
