@@ -301,11 +301,11 @@ if (drinks.length !== 931) {
 }
 const publicDrinks = drinks.filter((drink) => drink["公開"] === "1");
 const hiddenDrinks = drinks.filter((drink) => drink["公開"] === "0");
-if (publicDrinks.length !== 896) {
-  fail(`expected 896 public drink rows, found ${publicDrinks.length}`);
+if (publicDrinks.length !== 894) {
+  fail(`expected 894 public drink rows, found ${publicDrinks.length}`);
 }
-if (hiddenDrinks.length !== 35) {
-  fail(`expected 35 hidden drink rows, found ${hiddenDrinks.length}`);
+if (hiddenDrinks.length !== 37) {
+  fail(`expected 37 hidden drink rows, found ${hiddenDrinks.length}`);
 }
 
 function sizeSentences(value) {
@@ -511,8 +511,8 @@ for (const drink of publicDrinks) {
   if (!html.includes("次の飲み会に") || !html.includes("持っていく一本です。")) {
     fail(`${drink.slug} is missing the close line`);
   }
-  if (!html.includes("/ 896") || html.includes("/ 931")) {
-    fail(`${drink.slug} catalog count is not the public 896`);
+  if (!html.includes("/ 894") || html.includes("/ 931")) {
+    fail(`${drink.slug} catalog count is not the public 894`);
   }
   const stores = [
     [official, "公式サイト"],
@@ -583,14 +583,14 @@ if (!home.includes('href="/drink/"') || !office.includes('href="/drink/"')) {
   fail("home or office does not link to the drink list");
 }
 if (
-  !(home.includes("896本") || home.includes("896<!-- -->本")) ||
+  !(home.includes("894本") || home.includes("894<!-- -->本")) ||
   home.includes("931本") ||
   home.includes("931<!-- -->本")
 ) {
-  fail("home count is not the public 896");
+  fail("home count is not the public 894");
 }
-if (!list.includes("896本") || list.includes("931本")) {
-  fail("drink list count is not the public 896");
+if (!list.includes("894本") || list.includes("931本")) {
+  fail("drink list count is not the public 894");
 }
 if (shell.includes('data-store-primary="true"')) {
   fail("shell has a store CTA");
@@ -847,6 +847,12 @@ if (!homeHtml.includes(`<meta property="og:url" content="${ORIGIN}/"/>`)) {
     if (text.includes("/drink/kirin-namacha-400")) {
       fail(`${file} still points to /drink/kirin-namacha-400/; the page is /drink/namacha-525/`);
     }
+    if (text.includes("/drink/pokka-kireto-155")) {
+      fail(`${file} still points to /drink/pokka-kireto-155/; the page is /drink/pokka-kireto-lemon/`);
+    }
+    if (/\/drink\/pokka-kireto-wlemon(?!-500)/.test(text)) {
+      fail(`${file} still points to /drink/pokka-kireto-wlemon/; the page is /drink/pokka-kireto-wlemon-500/`);
+    }
   }
   if (found > 20) {
     fail(`…and ${found - 20} more page(s) with exclusive wording`);
@@ -857,6 +863,8 @@ if (!homeHtml.includes(`<meta property="og:url" content="${ORIGIN}/"/>`)) {
   const retiredDrinks = [
     ["/drink/sanpellegrino-limonata-pet", "drink/sanpellegrino-limonata-pet"],
     ["/drink/kirin-namacha-400", "drink/kirin-namacha-400"],
+    ["/drink/pokka-kireto-155", "drink/pokka-kireto-155"],
+    ["/drink/pokka-kireto-wlemon/", "drink/pokka-kireto-wlemon"],
   ];
   for (const [path, dir] of retiredDrinks) {
     if (existsSync(join("out", dir))) {

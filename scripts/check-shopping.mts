@@ -260,6 +260,10 @@ for (const [from, to] of [
   ["https://still-batch-next.sunsup-dv4.pages.dev/drink/sanpellegrino-limonata-pet/", "https://still-batch-next.sunsup-dv4.pages.dev/drink/sanpellegrino-limonata/"],
   [`${SITE_ORIGIN}/drink/kirin-namacha-400/`, `${SITE_ORIGIN}/drink/namacha-525/`],
   [`${SITE_ORIGIN}/drink/kirin-namacha-400?a=1`, `${SITE_ORIGIN}/drink/namacha-525/?a=1`],
+  [`${SITE_ORIGIN}/drink/pokka-kireto-155/`, `${SITE_ORIGIN}/drink/pokka-kireto-lemon/`],
+  [`${SITE_ORIGIN}/drink/pokka-kireto-155?a=1`, `${SITE_ORIGIN}/drink/pokka-kireto-lemon/?a=1`],
+  [`${SITE_ORIGIN}/drink/pokka-kireto-wlemon/`, `${SITE_ORIGIN}/drink/pokka-kireto-wlemon-500/`],
+  [`${SITE_ORIGIN}/drink/pokka-kireto-wlemon?a=1`, `${SITE_ORIGIN}/drink/pokka-kireto-wlemon-500/?a=1`],
   ["https://sunsup-dv4.pages.dev/about/?q=1", `${SITE_ORIGIN}/about/?q=1`],
 ]) {
   const response = await middleware({ request: new Request(from), next: async () => passed });
