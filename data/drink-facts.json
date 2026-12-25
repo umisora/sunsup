@@ -1629,5 +1629,189 @@
     "volume": "200ml",
     "calories": "107kcal（1本200mlあたり）",
     "source": "https://www.morinagamilk.co.jp/products/drink/piknik/25.html"
+  },
+  "kimino-ringo": {
+    "ingredients": "りんご（国産）、炭酸",
+    "calories": "26kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://jp.kimino.com/products/ringo-sparkling-juice"
+  },
+  "maison-perrier-raspberry-330": {
+    "ingredients": "水(鉱水)/炭酸、香料",
+    "volume": "330ml",
+    "carbonated": "あり",
+    "source": "https://shop.nbkk.co.jp/products/%E3%83%A1%E3%82%BE%E3%83%B3%E3%83%9A%E3%83%AA%E3%82%A8%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-%E3%83%A9%E3%82%BA%E3%83%99%E3%83%AA%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%BA-330ml"
+  },
+  "kimura-shine-muscat": {
+    "volume": "240ml",
+    "calories": "49kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+  },
+  "perrier-glass-330": {
+    "ingredients": "水（鉱水）、炭酸",
+    "volume": "330ml",
+    "carbonated": "あり",
+    "source": "https://shop.nbkk.co.jp/products/p5-02"
+  },
+  "awa-bancha-500": {
+    "ingredients": "後発酵茶(阿波晩茶)/ビタミンC",
+    "volume": "500ml",
+    "source": "https://awabancha-hanazen.co.jp/products/伝統発酵茶-阿波晩茶100-ペットボトル-500ml-24本入り"
+  },
+  "dogo-cider-330": {
+    "ingredients": "果糖ぶどう糖液糖（国産）・酸味料（国産）・香料（国産）",
+    "volume": "330ml",
+    "source": "https://minakuchi-shuzo.jp/products/dogo-cider"
+  },
+  "kimino-mikan": {
+    "ingredients": "みかん（国産）、きび砂糖（有機）、炭酸",
+    "calories": "22kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://jp.kimino.com/products/mikan-sparking-juice"
+  },
+  "kimino-momo": {
+    "ingredients": "もも（国産）、きび砂糖（有機）、炭酸、酸味料",
+    "calories": "20kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://jp.kimino.com/products/%E3%82%82%E3%82%82-%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A5%E3%83%BC%E3%82%B9"
+  },
+  "kimura-fuji-yuzu": {
+    "volume": "240ml",
+    "calories": "44kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+  },
+  "kimura-ichigo-cider": {
+    "volume": "240ml",
+    "calories": "44kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+  },
+  "kimura-izu-lemon": {
+    "volume": "240ml",
+    "calories": "39kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+  },
+  "kimura-mikan-cider": {
+    "volume": "240ml",
+    "calories": "47kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+  },
+  "kimura-momo-cider": {
+    "volume": "240ml",
+    "calories": "49kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+  },
+  "kimura-wasabi-ginger": {
+    "volume": "240ml",
+    "calories": "37kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+  },
+  "oiocha-pure-green-600": {
+    "ingredients": "緑茶（日本）、酵母/ビタミンC",
+    "volume": "600ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.itoen.jp/products/51072/"
+  },
+  "sangaria-houjicha-500": {
+    "ingredients": "緑茶(国産、輸入)／ビタミンC",
+    "volume": "500ml",
+    "source": "https://sangaria.co.jp/products/subarashii-ocha/"
+  },
+  "umaji-yuzu-cider-280": {
+    "ingredients": "ゆず(高知県産)、はちみつ、果糖ぶどう糖液糖、食塩/炭酸、酸味料、甘味料(スクラロース、アセスルファムK)",
+    "volume": "280ml",
+    "calories": "23kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://www.yuzu.or.jp/category/7/203730.html"
+  },
+  "kataura-lemon-cider-330": {
+    "ingredients": "砂糖、レモン果汁、香料、酸味料",
+    "volume": "330ml",
+    "source": "https://shop.hashimoto-odawara.com/products/katlemc330"
+  },
+  "odawara-mikan-cider-330": {
+    "ingredients": "果糖ぶどう糖液糖、みかん果汁、酸味料、ビタミンＣ、香料",
+    "volume": "330ml",
+    "source": "https://shop.hashimoto-odawara.com/products/odwmikc330"
+  },
+  "acqua-panna-750": {
+    "ingredients": "水（鉱水）",
+    "volume": "750ml",
+    "source": "https://shop.nbkk.co.jp/products/w7-04"
+  },
+  "delmonte-pineapple-750": {
+    "ingredients": "パインアップル（輸入）",
+    "volume": "750ml",
+    "calories": "46kcal（100mlあたり※推定値）",
+    "juice": "100％",
+    "source": "https://www.kikkoman.co.jp/products/K55/detail/K554025.html"
+  },
+  "kimino-ume": {
+    "ingredients": "うめ果汁（国内製造）、きび砂糖（有機）、うめピューレ（国内製造）、炭酸",
+    "calories": "23kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://jp.kimino.com/products/ume-drink-product-title"
+  },
+  "sanpellegrino-sparkling-250": {
+    "ingredients": "水（鉱水）、炭酸",
+    "volume": "250ml",
+    "carbonated": "あり",
+    "source": "https://shop.nbkk.co.jp/products/w2-02"
+  },
+  "frula-lafrance": {
+    "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+    "volume": "200ml",
+    "calories": "41kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://store.tomomasu.co.jp/products/frula-laf-30"
+  },
+  "kimura-fukuneko": {
+    "volume": "340ml",
+    "calories": "40kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/fukumanekineko_cider/"
+  },
+  "kimura-kiwi-cider": {
+    "volume": "240ml",
+    "calories": "46kcal（100mlあたり）",
+    "source": "https://www.kimura-drink.net/products/cider/fujisan_kiwi_cider/"
+  },
+  "knk-kanjuku-apple-720": {
+    "ingredients": "りんご（青森県産）／酸化防止剤（ビタミンＣ）",
+    "volume": "720ml",
+    "source": "https://knk.easy-myshop.jp/c-item-detail?ic=JU-001"
+  },
+  "shiny-nebuta-190": {
+    "ingredients": "りんご（青森県産）／香料、酸化防止剤（ビタミンC）、酸味料",
+    "volume": "190g",
+    "juice": "100％",
+    "source": "https://shinyapple.co.jp/product_page/pd_nebuta_page/%e3%81%ad%e3%81%b6%e3%81%9f/"
+  },
+  "shodoshima-olive-cider-200": {
+    "ingredients": "糖類(果糖ぶどう糖液糖、砂糖)、オリーブ果汁、香料、酸味料、紅花色素、クチナシ色素",
+    "volume": "200ml",
+    "source": "https://tanimoto-shokai.com/?pid=138376895"
+  },
+  "ucc-teatime-straight-900": {
+    "ingredients": "紅茶（インド、インドネシア、スリランカ）（アッサム80%）／香料、ビタミンC",
+    "volume": "900ml",
+    "calories": "0kcal（100mlあたり）",
+    "source": "https://www.ucc.co.jp/product/drink/tea/teatime/teatime-drink-straight-tea-no-sugar.html"
+  },
+  "martinelli-apple-296": {
+    "ingredients": "Pasteurized 100% apple juice from U.S. grown fresh apples, Vitamin C.",
+    "volume": "296ml",
+    "juice": "100％",
+    "source": "https://www.martinellis.com/products/apple-juice-10oz-glass-with-label/"
+  },
+  "kitayama-jabarush": {
+    "ingredients": "果糖ぶどう糖液糖（国内製造）、じゃばら果汁、じゃばらエキス/炭酸",
+    "volume": "250ml",
+    "carbonated": "あり",
+    "source": "https://kitayama-jabara.jp/c/products/p-beverage/3354"
+  },
+  "cheerio-goody-apple-280": {
+    "volume": "280ml",
+    "calories": "47kcal（製品100mlあたり※推定値）",
+    "juice": "20％",
+    "source": "https://www.cheerio.co.jp/lineup/goody%E3%82%8A%E3%82%93%E3%81%94/"
   }
 }
