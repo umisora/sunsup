@@ -1,5 +1,6 @@
 import { CATEGORY_PAGES, categoryPagePath } from "./categories";
 import { loadDrinks, SITE_ORIGIN } from "./drinks";
+import { drinkNoindex } from "./index-scope";
 import { OFFICE_PATH } from "./office-page";
 import { SCENES, scenePath } from "./scenes";
 import { publishedTags } from "./tags";
@@ -24,7 +25,9 @@ export function sitemapPagePaths(): string[] {
   return [...sitemapScenePaths(), ...sitemapCategoryPaths()];
 }
 
-/** Public drink pages, catalog order. */
+/** Public drink pages that stay indexable, catalog order. */
 export function sitemapDrinkPaths(): string[] {
-  return loadDrinks().map((drink) => `/drink/${drink.slug}/`);
+  return loadDrinks()
+    .filter((drink) => !drinkNoindex(drink.slug))
+    .map((drink) => `/drink/${drink.slug}/`);
 }

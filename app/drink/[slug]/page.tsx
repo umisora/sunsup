@@ -45,6 +45,7 @@ import {
 } from "@/lib/drinks";
 import { isShopRow, OUT_LINKS_ID, outLinkMap } from "@/lib/out-links";
 import { drinkFacts } from "@/lib/drink-facts";
+import { drinkNoindex } from "@/lib/index-scope";
 import { drinkJsonLd, jsonLdText } from "@/lib/jsonld";
 import { scenePath, scenesFor } from "@/lib/scenes";
 import { heroSpecs } from "@/lib/servings";
@@ -93,6 +94,7 @@ export async function generateMetadata({ params }: DrinkPageProps): Promise<Meta
       type: "article",
       ...(image ? { images: [image] } : {}),
     },
+    ...(drinkNoindex(drink.slug) ? { robots: "noindex,follow" } : {}),
   };
 }
 

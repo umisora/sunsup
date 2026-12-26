@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { DISCLOSURE_ABOUT, DISCLOSURE_FOOTER } from "../lib/disclosure.ts";
 import { rakutenAffiliateUrl } from "../lib/rakuten-affiliate.ts";
+import { drinkNoindex, loadIndexScope } from "../lib/index-scope.ts";
 import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 import { fillExportIssues, selfTestFillHtml } from "./check-fill-html.mjs";
 import { isGenericProduct } from "./generic-rule.mjs";
@@ -452,6 +453,14 @@ for (const drink of publicDrinks) {
   if (!html.includes(`<meta name="description" content="${description}"/>`)) {
     fail(`${drink.slug} is missing its description`);
   }
+  const robotsTag = html.match(/<meta name="robots" content="([^"]*)"\/>/)?.[1] ?? "";
+  if (drinkNoindex(drink.slug)) {
+    if (robotsTag !== "noindex,follow") {
+      fail(`${drink.slug} robots is ${robotsTag || "missing"}, expected noindex,follow`);
+    }
+  } else if (/noindex/i.test(robotsTag) || /noindex/i.test(html.match(/<meta\b[^>]*name="robots"[^>]*>/)?.[0] ?? "")) {
+    fail(`${drink.slug} has robots noindex`);
+  }
   if (!html.includes(`<meta property="og:title" content="${title}"/>`)) {
     fail(`${drink.slug} is missing its Open Graph title`);
   }
@@ -601,11 +610,30 @@ const robots = read("robots.txt");
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) {
   fail("robots.txt is missing the sitemap");
 }
+const disallowed = [...robots.matchAll(/^disallow:\s*(.+)$/gim)].map((match) => match[1].trim());
+if (disallowed.some((rule) => rule === "/" || rule.startsWith("/drink"))) {
+  fail("robots.txt must not disallow drink pages; Google has to crawl a noindex page to see the tag");
+}
+let indexScope;
+try {
+  indexScope = loadIndexScope();
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+  for (const message of failures) {
+    console.error(message);
+  }
+  process.exit(1);
+}
 if (!sitemap.includes(`<loc>${ORIGIN}/drink/</loc>`)) {
   fail("sitemap is missing the drink list");
 }
 for (const slug of slugs) {
-  if (!sitemap.includes(`<loc>${ORIGIN}/drink/${slug}/</loc>`)) {
+  const listed = sitemap.includes(`<loc>${ORIGIN}/drink/${slug}/</loc>`);
+  if (drinkNoindex(slug)) {
+    if (listed) {
+      fail(`sitemap lists noindex /drink/${slug}/`);
+    }
+  } else if (!listed) {
     fail(`sitemap is missing /drink/${slug}/`);
   }
 }
@@ -757,6 +785,18 @@ for (const slug of slugs) {
 }
 if (!homeHtml.includes(`<meta property="og:url" content="${ORIGIN}/"/>`)) {
   fail(`home og:url is not ${ORIGIN}/`);
+}
+for (const [file, path] of [
+  ["index.html", "/"],
+  ["about/index.html", "/about/"],
+  ["drink/index.html", "/drink/"],
+  ["ba/office/index.html", "/ba/office/"],
+  ["category/citrus/index.html", "/category/citrus/"],
+]) {
+  const html = read(file);
+  if (/<meta\b[^>]*name="robots"[^>]*noindex/i.test(html)) {
+    fail(`${path} must stay indexable`);
+  }
 }
 
 // The 「本文へ」 skip link must stay clipped out of view until it has keyboard focus, at any scroll
@@ -945,4 +985,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`export ok: ${slugs.length} public drink pages`);
+const noindexDrinks = slugs.filter((slug) => drinkNoindex(slug)).length;
+console.log(`export ok: ${slugs.length} public drink pages, index scope ${indexScope.mode}, ${noindexDrinks} noindex drinks`);

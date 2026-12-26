@@ -279,8 +279,10 @@ const RETIRED = ["public/sitemap-pages.xml"];
 const SOURCES = [
   "data/drinks.csv",
   "data/drink-facts.json",
+  "data/index-scope.json",
   "data/still-seasons.json",
   "lib/drinks.ts",
+  "lib/index-scope.ts",
   "lib/scenes.ts",
   "lib/categories.ts",
   "lib/sitemap-entries.ts",
