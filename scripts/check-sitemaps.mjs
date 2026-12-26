@@ -1,9 +1,11 @@
 // Fails the build when the sitemap index is not an exact split of the exported pages
 // into scene/top, category+tag, and drink files.
 // Run after `next build`. /drink/shell/ is built and stays out of the sitemap, as before.
+// In focused index scope, published drinks outside keep stay built and stay out of the sitemap.
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { drinkNoindex, loadIndexScope } from "../lib/index-scope.ts";
 import { SITE_ORIGIN as ORIGIN } from "../lib/site-origin.ts";
 import { drinkContentLastmods } from "./drink-lastmod.mjs";
 
@@ -270,14 +272,45 @@ function publication() {
 }
 
 const { hidden, published } = publication();
+let indexScope;
+try {
+  indexScope = loadIndexScope();
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error));
+  for (const message of failures) {
+    console.error(`✗ ${message}`);
+  }
+  process.exit(1);
+}
 for (const loc of drinkLocs) {
   const slug = loc.slice(`${ORIGIN}/drink/`.length, -1);
   if (hidden.has(slug) || !published.has(slug)) {
     fail(`sitemap lists a hidden or unpublished drink ${loc}`);
   }
+  if (published.has(slug) && drinkNoindex(slug)) {
+    fail(`sitemap lists a noindex drink ${loc}`);
+  }
+}
+for (const slug of published) {
+  const loc = `${ORIGIN}/drink/${slug}/`;
+  if (drinkNoindex(slug)) {
+    if (drinkLocs.includes(loc)) {
+      fail(`focused sitemap still lists noindex drink ${loc}`);
+    }
+  } else if (!drinkLocs.includes(loc)) {
+    fail(`sitemap is missing indexable drink ${loc}`);
+  }
 }
 
-const expected = new Set(routesFromExport());
+const expected = new Set(
+  routesFromExport().filter((loc) => {
+    if (!loc.startsWith(`${ORIGIN}/drink/`) || loc === `${ORIGIN}/drink/`) {
+      return true;
+    }
+    const slug = loc.slice(`${ORIGIN}/drink/`.length, -1);
+    return !published.has(slug) || !drinkNoindex(slug);
+  }),
+);
 const actual = new Set([...sceneLocs, ...categoryLocs, ...drinkLocs]);
 const missing = [...expected].filter((loc) => !actual.has(loc)).sort();
 const extra = [...actual].filter((loc) => !expected.has(loc)).sort();
@@ -332,5 +365,5 @@ if (failures.length > 0) {
 
 const lastmods = [...scenesXml.matchAll(/<lastmod>/g), ...categoriesXml.matchAll(/<lastmod>/g), ...drinksXml.matchAll(/<lastmod>/g)].length;
 console.log(
-  `sitemaps ok: ${sceneLocs.length} scenes + ${categoryLocs.length} categories + ${drinkLocs.length} drinks = ${actual.size} urls, lastmod on ${lastmods}`,
+  `sitemaps ok: ${sceneLocs.length} scenes + ${categoryLocs.length} categories + ${drinkLocs.length} drinks = ${actual.size} urls, lastmod on ${lastmods}, index scope ${indexScope.mode}`,
 );

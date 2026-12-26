@@ -212,6 +212,9 @@ const disallowed = [...robots.matchAll(/^disallow:\s*(.+)$/gim)].map((match) => 
 if (disallowed.some((rule) => /index\.txt/i.test(rule))) {
   fail("robots.txt disallows index.txt, so Google will not fetch the noindex header");
 }
+if (disallowed.some((rule) => rule === "/" || rule.startsWith("/drink"))) {
+  fail("robots.txt disallows drink pages, so Google cannot fetch a noindex tag");
+}
 
 finish();
 
