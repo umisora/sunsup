@@ -455,8 +455,8 @@ for (const drink of publicDrinks) {
   }
   const robotsTag = html.match(/<meta name="robots" content="([^"]*)"\/>/)?.[1] ?? "";
   if (drinkNoindex(drink.slug)) {
-    if (robotsTag !== "noindex, follow") {
-      fail(`${drink.slug} robots is ${robotsTag || "missing"}, expected noindex, follow`);
+    if (robotsTag !== "noindex,follow") {
+      fail(`${drink.slug} robots is ${robotsTag || "missing"}, expected noindex,follow`);
     }
   } else if (/noindex/i.test(robotsTag) || /noindex/i.test(html.match(/<meta\b[^>]*name="robots"[^>]*>/)?.[0] ?? "")) {
     fail(`${drink.slug} has robots noindex`);

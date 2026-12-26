@@ -94,7 +94,7 @@ export async function generateMetadata({ params }: DrinkPageProps): Promise<Meta
       type: "article",
       ...(image ? { images: [image] } : {}),
     },
-    ...(drinkNoindex(drink.slug) ? { robots: { index: false, follow: true } } : {}),
+    ...(drinkNoindex(drink.slug) ? { robots: "noindex,follow" } : {}),
   };
 }
 
