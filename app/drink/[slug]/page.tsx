@@ -42,10 +42,11 @@ import {
   shareImage,
   shelfNeighbours,
   storeRows,
+  type Drink,
 } from "@/lib/drinks";
 import { isShopRow, OUT_LINKS_ID, outLinkMap } from "@/lib/out-links";
 import { drinkFacts } from "@/lib/drink-facts";
-import { drinkNoindex } from "@/lib/index-scope";
+import { drinkNoindex, indexScopeMode } from "@/lib/index-scope";
 import { drinkJsonLd, jsonLdText } from "@/lib/jsonld";
 import { scenePath, scenesFor } from "@/lib/scenes";
 import { heroSpecs } from "@/lib/servings";
@@ -65,6 +66,22 @@ const AXES = [
 ] as const;
 
 const RELATED_SHOWN = 8;
+
+function relatedDrinks(order: readonly Drink[], drink: Drink): Drink[] {
+  const mode = indexScopeMode();
+  switch (mode) {
+    case "all":
+      return relatedWindow(order, drink.slug, RELATED_SHOWN);
+    case "focused":
+      return drinkNoindex(drink.slug)
+        ? relatedWindow(order, drink.slug, RELATED_SHOWN)
+        : relatedWindow(order, drink.slug, RELATED_SHOWN, (item) => !drinkNoindex(item.slug));
+    default: {
+      const exhaustive: never = mode;
+      throw new Error(`unhandled index scope ${exhaustive}`);
+    }
+  }
+}
 
 export const dynamicParams = false;
 
@@ -109,7 +126,7 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
   const [primary] = rows;
   const order =
     drinkGroups().find((group) => categoryKey(group.category) === categoryKey(drink.category))?.drinks ?? [];
-  const related = relatedWindow(order, drink.slug, RELATED_SHOWN);
+  const related = relatedDrinks(order, drink);
   const neighbours = shelfNeighbours(drink);
   const shelf = categoryHref(categoryId(drink));
   const tags = tagsForDrink(drink.slug).map((tag) => ({ href: tag.path, label: tag.title }));
