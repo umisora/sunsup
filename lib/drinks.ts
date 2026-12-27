@@ -614,7 +614,7 @@ export function categoryId(drink: Drink): string {
 }
 
 /** The next `count` drinks after `slug` in `order`, wrapping at the end. Skips `slug`. */
-export function relatedWindow(order: readonly Drink[], slug: string, count: number): Drink[] {
+function relatedWindowIn(order: readonly Drink[], slug: string, count: number): Drink[] {
   const at = order.findIndex((item) => item.slug === slug);
   if (at < 0 || count < 1) {
     return [];
@@ -626,6 +626,35 @@ export function relatedWindow(order: readonly Drink[], slug: string, count: numb
     const drink = order[(at + step) % size];
     if (drink) {
       picked.push(drink);
+    }
+  }
+  return picked;
+}
+
+/**
+ * The next `count` drinks after `slug` in `order`, wrapping at the end. Skips `slug`.
+ * When `lead` is set, drinks that match it come first in that same window order.
+ * Remaining slots fill from `order`, still skipping `slug` and drinks already picked.
+ */
+export function relatedWindow(order: readonly Drink[], slug: string, count: number, lead?: (drink: Drink) => boolean): Drink[] {
+  if (!lead) {
+    return relatedWindowIn(order, slug, count);
+  }
+  const leading = order.filter((drink) => drink.slug === slug || lead(drink));
+  const picked = relatedWindowIn(leading, slug, count);
+  const room = Math.min(count, Math.max(0, order.length - 1));
+  if (picked.length >= room) {
+    return picked;
+  }
+  const seen = new Set(picked.map((drink) => drink.slug));
+  seen.add(slug);
+  for (const drink of relatedWindowIn(order, slug, Math.max(0, order.length - 1))) {
+    if (picked.length >= room) {
+      break;
+    }
+    if (!seen.has(drink.slug)) {
+      picked.push(drink);
+      seen.add(drink.slug);
     }
   }
   return picked;
