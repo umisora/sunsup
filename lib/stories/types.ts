@@ -76,6 +76,8 @@ export type MakerStoryData = {
   hero: {
     eyebrow: string;
     title: string;
+    /** Optional phrase segmentation matching title verbatim for clean Japanese line breaks. */
+    titlePhrases?: readonly string[];
     subtitle: string;
     lead: string;
   };

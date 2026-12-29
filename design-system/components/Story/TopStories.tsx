@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { cx } from "../../cx";
+import { Phrase } from "../Text/Text";
 import type { StoryImageCredit, StoryImageSpec } from "./types";
 import styles from "./TopStories.module.css";
 
@@ -9,6 +10,7 @@ export type TopStoryCardItem = {
   href: string;
   makerName: string;
   title: string;
+  titlePhrases?: readonly string[];
   readLabel: string;
   image: StoryImageSpec;
 };
@@ -116,7 +118,11 @@ export function TopStories({ featured, others }: TopStoriesProps) {
                   </div>
                   <div className={styles.body}>
                     <p className={styles.maker}>{card.makerName}</p>
-                    <h3 className={styles.cardTitle}>{card.title}</h3>
+                    <h3 className={styles.cardTitle}>
+                      {card.titlePhrases
+                        ? card.titlePhrases.map((phrase) => <Phrase key={phrase}>{phrase}</Phrase>)
+                        : card.title}
+                    </h3>
                     <span className={styles.read}>{card.readLabel}</span>
                   </div>
                 </Link>

@@ -73,6 +73,7 @@ export type TopStoryCard = {
   href: string;
   makerName: string;
   title: string;
+  titlePhrases?: readonly string[];
   readLabel: string;
   image: StoryImageSpec;
 };
@@ -115,11 +116,16 @@ export function topStoryShowcase(): { featured: readonly TopStoryCard[]; others:
     }
     const makerName = spec.makerName ?? producer.name;
     const readName = spec.readName ?? producer.name;
+    const titlePhrases = story.hero.titlePhrases;
+    if (titlePhrases && titlePhrases.join("") !== story.hero.title) {
+      throw new Error(`titlePhrases mismatch for slug: ${spec.slug}`);
+    }
     return {
       slug: story.place,
       href: producerPath({ slug: story.place }),
       makerName,
       title: story.hero.title,
+      titlePhrases,
       readLabel: `${readName}の話を読む`,
       image: story.heroImage,
     };
