@@ -117,8 +117,14 @@ const times = (haystack, needle) => {
 };
 
 // Approved bonenkai copy, outside scripts, in the element that owns it.
+// The official-facts tables added on 2026-12-29 sit in their own section. The count-table checks look past it.
+function withoutSceneFacts(visible) {
+  return visible.replace(/<section\b[^>]*aria-labelledby="scene-facts-title"[\s\S]*?<\/section>/gi, "");
+}
+
 function checkBonenkaiCopy(html, path) {
-  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const all = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const visible = withoutSceneFacts(all);
   const once = (label, needle) => {
     const count = times(visible, needle);
     if (count !== 1) {
