@@ -126,7 +126,7 @@ export const SCENES: readonly Scene[] = [
         id: "dry",
         title: "甘くない一本",
         line: "料理と一緒に飲みたい人のために、甘さ控えめのものを混ぜます。",
-        slugs: ["kimura-wasabi-ginger", "maison-perrier-raspberry-330", "hyuganatsu-cider-245", "umaji-yuzu-cider-280"],
+        slugs: ["maison-perrier-raspberry-330", "neo-soda-200", "perrier-glass-200", "sanpellegrino-sparkling-250"],
       },
     ],
     backLink: "年末と年始の飲み会で配れる瓶を、大きな瓶、小さな瓶、甘くない一本に分けています。",
@@ -353,7 +353,7 @@ export const SCENES: readonly Scene[] = [
         id: "dry",
         title: "甘くない一本",
         line: "甘いものが苦手な人にも渡せる、炭酸水と無糖の紅茶、ドライなジンジャーエールです。",
-        slugs: ["sanpellegrino-sparkling-250", "kimura-wasabi-ginger", "ucc-teatime-straight-900", "pokka-chiran-tea"],
+        slugs: ["sanpellegrino-sparkling-250", "perrier-glass-200", "ucc-teatime-straight-900", "pokka-chiran-tea"],
       },
     ],
     backLink: "お礼や手土産として、ソフトドリンクが好きな人に渡す一本を、ラベルで選ぶ瓶、大きな瓶、甘くない一本に分けています。",
@@ -430,7 +430,7 @@ export const SCENE_SETS: Record<string, SceneSet> = {
     roles: {
       kanpai: { reason: "小さな瓶なので、注がずにそのまま乾杯できます。", slugs: ["kimino-yuzu", "kimino-ringo", "shinshu-apple-cider-245", "kimura-fuji-yuzu"] },
       table: { reason: "780mlの大きな瓶。テーブルの真ん中に置いて、みんなで注ぎ分けます。", slugs: tableFirst("pom-mikan-straight-780") },
-      meal: { reason: "甘さ控えめで、料理と一緒に飲めます。", slugs: ["kimura-wasabi-ginger", "maison-perrier-raspberry-330", "hyuganatsu-cider-245", "umaji-yuzu-cider-280"] },
+      meal: { reason: "甘さ控えめで、料理と一緒に飲めます。", slugs: ["maison-perrier-raspberry-330", "neo-soda-200", "perrier-glass-200", "sanpellegrino-sparkling-250"] },
     },
   },
   kaisha: {
@@ -462,7 +462,7 @@ export const SCENE_SETS: Record<string, SceneSet> = {
     roles: {
       kanpai: { reason: "ラベルに話のたねがあって、そのまま手に持てる瓶です。", slugs: ["kimura-fukuneko", "noda-shio-cider", "shodoshima-olive-cider-200", "kimura-kiwi-cider"] },
       table: { reason: "家族で分けられる大きな瓶です。", slugs: ["ringowork-sweet-720", "pom-mikan-straight-780", "delmonte-pineapple-750", "acqua-panna-750"] },
-      meal: { reason: "甘さ控えめで、食事と一緒に飲めます。", slugs: ["sanpellegrino-sparkling-250", "kimura-wasabi-ginger", "ucc-teatime-straight-900", "pokka-chiran-tea"] },
+      meal: { reason: "甘さ控えめで、食事と一緒に飲めます。", slugs: ["sanpellegrino-sparkling-250", "perrier-glass-200", "ucc-teatime-straight-900", "pokka-chiran-tea"] },
     },
   },
 };

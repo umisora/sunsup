@@ -50,7 +50,7 @@ export const PHOTOS: Record<PhotoName, PhotoSpec> = {
     widths: [768, 1152],
     width: 1152,
     height: 1440,
-    alt: "明るい壁の前のテーブルに、KIMINO YUZU、りんごワーク研究所のりんごジュース、WASABIジンジャーエール、メゾンペリエ ラズベリーローズの瓶が並んでいます。",
+    alt: "明るい壁の前のテーブルに、KIMINO YUZU、りんごワーク研究所のりんごジュース、サンペレグリノ、メゾンペリエ ラズベリーローズの瓶が並んでいます。",
   },
   "scene-kaisha": {
     widths: [768, 1152],

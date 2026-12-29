@@ -46,6 +46,8 @@ import {
 } from "@/lib/drinks";
 import { isShopRow, OUT_LINKS_ID, outLinkMap } from "@/lib/out-links";
 import { drinkFacts } from "@/lib/drink-facts";
+import { drinkCompare, servingGuide } from "@/lib/drink-guide";
+import { CompareTableBlock, ServingGuideBlock } from "@/components/DrinkGuide";
 import { drinkNoindex, indexScopeMode } from "@/lib/index-scope";
 import { drinkJsonLd, jsonLdText } from "@/lib/jsonld";
 import { scenePath, scenesFor } from "@/lib/scenes";
@@ -131,6 +133,8 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
   const shelf = categoryHref(categoryId(drink));
   const tags = tagsForDrink(drink.slug).map((tag) => ({ href: tag.path, label: tag.title }));
   const facts = drinkFacts(drink.slug);
+  const guide = servingGuide(drink.slug);
+  const compare = drinkCompare(drink.slug);
   const folio = `No. ${String(catalogNumber(drink)).padStart(3, "0")} / ${loadDrinks().length}`;
   const still = (priority: boolean) =>
     drink.stillUrl ? (
@@ -183,6 +187,18 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
       {facts ? (
         <Section space="md" labelledBy="facts-title">
           <DrinkFacts id="facts-title" rows={facts.rows} sourceHref={facts.source} />
+        </Section>
+      ) : null}
+
+      {guide ? (
+        <Section space="md" labelledBy="serving-title">
+          <ServingGuideBlock id="serving-title" guide={guide} />
+        </Section>
+      ) : null}
+
+      {compare ? (
+        <Section space="md" labelledBy="compare-title">
+          <CompareTableBlock id="compare-title" table={compare} />
         </Section>
       ) : null}
 

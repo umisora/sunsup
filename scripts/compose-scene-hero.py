@@ -28,7 +28,7 @@ HEROES = {
     "bonenkai": dict(season="winter", drinks=[
         ("kimino-yuzu", 0.66),
         ("ringowork-original-720", 1.0),
-        ("kimura-wasabi-ginger", 0.66),
+        ("sanpellegrino-sparkling-250", 0.66),
         ("maison-perrier-raspberry-330", 0.70),
     ]),
     # Autumn: the season most office parties are planned in right now. Bottles 1.0, 185-190g cans about 0.6.
