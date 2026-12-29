@@ -55,7 +55,13 @@ export function drinkCompare(slug: string): CompareTable | null {
     };
   });
   // Drop a column that no row fills.
-  const columns = record.columns.filter((column) => rows.some((row) => (row.cells[column.key] ?? "").trim() !== ""));
+  // Keep a column only when the drink's own row and at least one other row have a checked value.
+  const own = rows.find((row) => row.current);
+  const columns = record.columns.filter(
+    (column) =>
+      (!own || (own.cells[column.key] ?? "").trim() !== "") &&
+      rows.some((row) => !row.current && (row.cells[column.key] ?? "").trim() !== ""),
+  );
   const sources = [...new Set(record.rows.map((row) => row.source).filter(Boolean))];
   return { heading: record.heading, columns, rows, note: record.note, sources };
 }
