@@ -537,6 +537,10 @@
   border: 1px solid var(--story-border);
 }
 
+.toneTint .seasonPanel {
+  background-color: var(--story-bg);
+}
+
 .seasonHeader {
   display: flex;
   align-items: center;

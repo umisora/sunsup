@@ -168,6 +168,121 @@
     );
   }
 
+  /* 静岡県吉田町・木村飲料: ラムネびんの深い青 × ラムネの青 × 大井川の青緑 × 富士山の雪の白 */
+  [data-place="kimura"] {
+    --story-bg: #fbfaf6;
+    --story-bg-tint: #eaf1f5;
+    --story-bg-deep: #1b3f5a;
+    --story-ink: #1f2421;
+    --story-ink-muted: #525d66;
+    --story-ink-inverse: #fbfaf6;
+    --story-ink-inverse-muted: #c5d4df;
+    --story-accent: #7fb7d9;
+    --story-accent-on-deep: #7fb7d9;
+    --story-accent-light: #3e8fc4;
+    --story-accent-text: #1f5f8b;
+    --story-water: #2d6b7e;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(24 56 80 / 0.86) 0%,
+      rgb(24 56 80 / 0.54) 44%,
+      rgb(24 56 80 / 0.16) 74%,
+      rgb(24 56 80 / 0.04) 100%
+    );
+  }
+
+  /* 神戸市・富永貿易: 夕暮れの神戸港の深い藍 × 洋館の明かりの金 × 神戸港の青 × 石造りの白 */
+  [data-place="tominaga"] {
+    --story-bg: #fbfaf6;
+    --story-bg-tint: #f6f0e6;
+    --story-bg-deep: #1c3148;
+    --story-ink: #1f2421;
+    --story-ink-muted: #595b5e;
+    --story-ink-inverse: #fbfaf6;
+    --story-ink-inverse-muted: #c9d3dc;
+    --story-accent: #d9a441;
+    --story-accent-on-deep: #d9a441;
+    --story-accent-light: #c8963e;
+    --story-accent-text: #8a5a12;
+    --story-water: #2f5f8a;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(24 44 66 / 0.86) 0%,
+      rgb(24 44 66 / 0.54) 44%,
+      rgb(24 44 66 / 0.16) 74%,
+      rgb(24 44 66 / 0.04) 100%
+    );
+  }
+
+  /* 大阪市・ダイドードリンコ: 深煎りコーヒー豆のこげ茶 × 自販機の黄 × 中之島の川の青 × ミルクの白 */
+  [data-place="dydo"] {
+    --story-bg: #fbf8f3;
+    --story-bg-tint: #f4ebdd;
+    --story-bg-deep: #3a2418;
+    --story-ink: #1f2421;
+    --story-ink-muted: #5e5650;
+    --story-ink-inverse: #fbf8f3;
+    --story-ink-inverse-muted: #d8ccc2;
+    --story-accent: #f0b429;
+    --story-accent-on-deep: #f0b429;
+    --story-accent-light: #f0b429;
+    --story-accent-text: #7a4a1e;
+    --story-water: #2f5f8a;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(50 30 20 / 0.86) 0%,
+      rgb(50 30 20 / 0.54) 44%,
+      rgb(50 30 20 / 0.16) 74%,
+      rgb(50 30 20 / 0.04) 100%
+    );
+  }
+
+  /* 横浜・キリンビバレッジ: キリンレモンびんの深い緑 × ラベルの黄 × 横浜港の青 × 透明感のある白 */
+  [data-place="kirin"] {
+    --story-bg: #fcfbf6;
+    --story-bg-tint: #f7f3e3;
+    --story-bg-deep: #1d3b32;
+    --story-ink: #1f2421;
+    --story-ink-muted: #555e58;
+    --story-ink-inverse: #fcfbf6;
+    --story-ink-inverse-muted: #c8d5cf;
+    --story-accent: #f2c230;
+    --story-accent-on-deep: #f2c230;
+    --story-accent-light: #f2c230;
+    --story-accent-text: #6e5400;
+    --story-water: #2f5f8a;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(24 52 44 / 0.86) 0%,
+      rgb(24 52 44 / 0.54) 44%,
+      rgb(24 52 44 / 0.16) 74%,
+      rgb(24 52 44 / 0.04) 100%
+    );
+  }
+
+  /* 名古屋・ポッカサッポロ: ポッカコーヒー缶の深い赤茶 × ホットの黄・缶の赤 × 冬の空の青 × ミルクの白 */
+  [data-place="pokka-sapporo"] {
+    --story-bg: #fbf8f4;
+    --story-bg-tint: #f6ece6;
+    --story-bg-deep: #3b1f24;
+    --story-ink: #1f2421;
+    --story-ink-muted: #615556;
+    --story-ink-inverse: #fbf8f4;
+    --story-ink-inverse-muted: #dacbce;
+    --story-accent: #f2c14e;
+    --story-accent-on-deep: #f2c14e;
+    --story-accent-light: #d9483b;
+    --story-accent-text: #a8322a;
+    --story-water: #3d5a73;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(52 26 32 / 0.86) 0%,
+      rgb(52 26 32 / 0.54) 44%,
+      rgb(52 26 32 / 0.16) 74%,
+      rgb(52 26 32 / 0.04) 100%
+    );
+  }
+
   body:has(article[data-surface="story"]) {
     background-color: #f8f7f2;
     background-image: none;
@@ -187,5 +302,25 @@
 
   body:has(article[data-surface="story"][data-place="ringo-work"]) {
     background-color: #fbf7f1;
+  }
+
+  body:has(article[data-surface="story"][data-place="kimura"]) {
+    background-color: #fbfaf6;
+  }
+
+  body:has(article[data-surface="story"][data-place="tominaga"]) {
+    background-color: #fbfaf6;
+  }
+
+  body:has(article[data-surface="story"][data-place="dydo"]) {
+    background-color: #fbf8f3;
+  }
+
+  body:has(article[data-surface="story"][data-place="kirin"]) {
+    background-color: #fcfbf6;
+  }
+
+  body:has(article[data-surface="story"][data-place="pokka-sapporo"]) {
+    background-color: #fbf8f4;
   }
 }

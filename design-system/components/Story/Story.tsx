@@ -324,8 +324,8 @@ export function SeasonStrip({ heading, items }: SeasonStripProps) {
       </div>
       <ol className={styles.seasonList} data-count={items.length}>
         {items.map((item) => (
-          <li key={`${item.period}-${item.title}`} className={cx(styles.seasonItem, item.highlight && styles.seasonHighlight)}>
-            <span className={styles.seasonPeriod}>{item.period}</span>
+          <li key={`${item.period ?? ""}-${item.title}`} className={cx(styles.seasonItem, item.highlight && styles.seasonHighlight)}>
+            {item.period ? <span className={styles.seasonPeriod}>{item.period}</span> : null}
             <p className={styles.seasonTitle}>{item.title}</p>
             <p className={styles.seasonDesc}>{item.description}</p>
           </li>

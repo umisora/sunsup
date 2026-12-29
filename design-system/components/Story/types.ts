@@ -40,7 +40,7 @@ export type StoryFactItem = {
 };
 
 export type SeasonItem = {
-  period: string;
+  period?: string;
   title: string;
   description: string;
   highlight?: boolean;
