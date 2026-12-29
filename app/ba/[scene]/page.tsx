@@ -25,6 +25,8 @@ import { BottleCountTable } from "@/design-system/components/BottleCountTable/Bo
 import { ShoppingList, ShoppingListCta } from "@/design-system/components/ShoppingList/ShoppingList";
 import { categoryHref, categoryId, categorySummaries, SITE_ORIGIN } from "@/lib/drinks";
 import { jsonLdText } from "@/lib/jsonld";
+import { sceneFactTable } from "@/lib/drink-guide";
+import { SceneFactsBlock } from "@/components/DrinkGuide";
 import { getScene, groupDrinks, sceneDrinks, sceneJsonLd, sceneSet, scenePath, SCENES } from "@/lib/scenes";
 
 type ScenePageProps = {
@@ -73,6 +75,7 @@ export default async function ScenePage({ params }: ScenePageProps) {
   const categoryPages = categorySummaries().filter((item) => used.has(item.id));
   const list = sceneSet(scene);
   const hasList = list.cards.some((card) => card.items.length > 0);
+  const factTable = sceneFactTable(scene);
 
   return (
     <Motion>
@@ -128,6 +131,12 @@ export default async function ScenePage({ params }: ScenePageProps) {
           </Section>
         );
       })}
+
+      {factTable ? (
+        <Section space="md" labelledBy="scene-facts-title">
+          <SceneFactsBlock id="scene-facts-title" table={factTable} />
+        </Section>
+      ) : null}
 
       {scene.countTable ? (
         <Section space="md" labelledBy={scene.countTable.headingId}>

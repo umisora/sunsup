@@ -1,0 +1,74 @@
+{
+  "about": "Official figures for drinks listed on scene pages. Only values checked on the maker page. A drink with no checked value is left out. Volume is omitted when the maker page does not state it.",
+  "drinks": {
+    "pom-mikan-straight-780": {
+      "volume": "780ml",
+      "ingredients": "うんしゅうみかん（愛媛県）",
+      "juice": "ストレート",
+      "source": "https://www.ehime-inryo.co.jp/products/pure-juice/101350.html",
+      "checked": "2026-12-29"
+    },
+    "knk-kanjuku-apple-720": {
+      "volume": "720ml",
+      "ingredients": "りんご（青森県産）／酸化防止剤（ビタミンＣ）",
+      "juice": "ストレート",
+      "source": "https://knk.easy-myshop.jp/c-item-detail?ic=JU-001",
+      "checked": "2026-12-29"
+    },
+    "kimino-yuzu": {
+      "ingredients": "ゆず果汁（国内製造）、きび砂糖（有機）、炭酸",
+      "calories": "24kcal",
+      "source": "https://jp.kimino.com/products/yuzu-drink-product-title",
+      "checked": "2026-12-29"
+    },
+    "kimino-ringo": {
+      "ingredients": "りんご（国産）、炭酸",
+      "calories": "26kcal",
+      "source": "https://jp.kimino.com/products/ringo-sparkling-juice",
+      "checked": "2026-12-29"
+    },
+    "shinshu-apple-cider-245": {
+      "volume": "245ml",
+      "ingredients": "果糖ぶどう糖液糖(国内製造)、砂糖、りんご果汁／炭酸、香料、酸味料",
+      "source": "https://www.yokujoichiba.jp/view/item/000000002207",
+      "checked": "2026-12-29"
+    },
+    "kimura-fuji-yuzu": {
+      "volume": "240ml",
+      "calories": "44kcal",
+      "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/",
+      "checked": "2026-12-29"
+    },
+    "maison-perrier-raspberry-330": {
+      "volume": "330ml",
+      "ingredients": "水(鉱水)/炭酸、香料",
+      "source": "https://shop.nbkk.co.jp/products/%E3%83%A1%E3%82%BE%E3%83%B3%E3%83%9A%E3%83%AA%E3%82%A8%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-%E3%83%A9%E3%82%BA%E3%83%99%E3%83%AA%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%BA-330ml",
+      "checked": "2026-12-29"
+    },
+    "neo-soda-200": {
+      "volume": "200ml",
+      "ingredients": "水/炭酸",
+      "calories": "0kcal",
+      "source": "https://store.tomomasu.co.jp/products/neo-soda-24",
+      "checked": "2026-12-29"
+    },
+    "perrier-glass-200": {
+      "volume": "200ml",
+      "ingredients": "水（鉱水）、炭酸",
+      "source": "https://shop.nbkk.co.jp/products/p5-01",
+      "checked": "2026-12-29"
+    },
+    "sanpellegrino-sparkling-250": {
+      "volume": "250ml",
+      "ingredients": "水（鉱水）、炭酸",
+      "source": "https://shop.nbkk.co.jp/products/w2-02",
+      "checked": "2026-12-29"
+    }
+  },
+  "pages": {
+    "bonenkai": {
+      "heading": "載っているドリンクの公式情報",
+      "calorieBasis": "カロリー（100mlあたり）"
+    }
+  }
+}

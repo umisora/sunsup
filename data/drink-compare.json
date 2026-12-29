@@ -1,0 +1,232 @@
+{
+  "kimino-yuzu": {
+    "heading": "同じシリーズのドリンクと比べる",
+    "columns": [
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimino-yuzu",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、きび砂糖（有機）、炭酸",
+          "calories": "24kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-drink-product-title"
+      },
+      {
+        "slug": "kimino-ringo",
+        "cells": {
+          "ingredients": "りんご（国産）、炭酸",
+          "calories": "26kcal"
+        },
+        "source": "https://jp.kimino.com/products/ringo-sparkling-juice"
+      },
+      {
+        "slug": "kimino-mikan",
+        "cells": {
+          "ingredients": "みかん（国産）、きび砂糖（有機）、炭酸",
+          "calories": "22kcal"
+        },
+        "source": "https://jp.kimino.com/products/mikan-sparking-juice"
+      },
+      {
+        "slug": "kimino-momo",
+        "cells": {
+          "ingredients": "もも（国産）、きび砂糖（有機）、炭酸、酸味料",
+          "calories": "20kcal"
+        },
+        "source": "https://jp.kimino.com/products/%E3%82%82%E3%82%82-%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A5%E3%83%BC%E3%82%B9"
+      },
+      {
+        "slug": "kimino-yuzu-water",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、炭酸",
+          "calories": "0kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-sparkling-water"
+      }
+    ],
+    "note": "KIMINO RINGOスパークリングジュースは、原材料に砂糖が書かれていません。YUZUスパークリングウォーターは、公式ページに「こちらは無糖で甘くありません」とあります。"
+  },
+  "pom-mikan-straight-780": {
+    "heading": "大きな瓶のみかんジュースと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "pom-mikan-straight-780",
+        "cells": {
+          "volume": "780ml",
+          "ingredients": "うんしゅうみかん（愛媛県）",
+          "juice": "ストレート",
+          "calories": "47kcal（※当社推定値）"
+        },
+        "source": "https://www.ehime-inryo.co.jp/products/pure-juice/101350.html"
+      },
+      {
+        "slug": "mikkabi-mikan-1000",
+        "cells": {
+          "volume": "1000ml",
+          "ingredients": "うんしゅうみかん（静岡県産）",
+          "juice": "ストレート果汁100％",
+          "calories": "47kcal"
+        },
+        "source": "https://mikkabimikan.jp/products/juice-05"
+      }
+    ],
+    "note": "二つは、原材料もカロリーもよく似ています。違うのは、瓶の大きさとみかんの産地です。"
+  },
+  "dydo-wano-yuzu": {
+    "heading": "同じシリーズのレモンと比べる",
+    "columns": [
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（1本500mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "dydo-wano-yuzu",
+        "cells": {
+          "juice": "ゆず果汁0.1％（高知県産）",
+          "calories": "0kcal"
+        },
+        "source": "https://www.dydo.co.jp/products/detail/1176/"
+      },
+      {
+        "slug": "dydo-wano-lemon",
+        "cells": {
+          "juice": "有機レモン果汁0.3％（イタリア製造）",
+          "calories": "0kcal"
+        },
+        "source": "https://www.dydo.co.jp/products/detail/1175/"
+      }
+    ],
+    "note": "どちらも0kcalの炭酸水です。果汁の割合は、レモンのほうが高く書かれています。"
+  },
+  "kuro-oolong-350": {
+    "heading": "ほかの烏龍茶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量・容器"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kuro-oolong-350",
+        "cells": {
+          "volume": "350ml ペットボトル",
+          "ingredients": "烏龍茶（中国福建省）／烏龍茶抽出物、ビタミンＣ",
+          "calories": "0kcal（350mlあたり）"
+        },
+        "source": "https://beverageandfood.direct.suntory.co.jp/products/kenkoucha-kuroulong-otpp-350ml-24"
+      },
+      {
+        "slug": "suntory-oolong-340",
+        "cells": {
+          "volume": "340g 缶",
+          "ingredients": "烏龍茶（中国福建省）／ビタミンＣ",
+          "calories": "0kcal（100gあたり）"
+        },
+        "source": "https://products.suntory.co.jp/d/4901777004825/"
+      },
+      {
+        "slug": "suntory-oolong-600",
+        "cells": {
+          "volume": "600ml ペットボトル",
+          "ingredients": "烏龍茶（中国福建省）／ビタミンＣ",
+          "calories": "0kcal（1000mlあたり）"
+        },
+        "source": "https://beverageandfood.direct.suntory.co.jp/products/oolongtea-600"
+      },
+      {
+        "slug": "pom-kuro-oolong",
+        "cells": {
+          "volume": "500ml ペットボトル",
+          "ingredients": "烏龍茶（中国）／ビタミンC",
+          "calories": "0kcal（100mlあたり）"
+        },
+        "source": "https://www.ehime-inryo.co.jp/products/etc/136820.html"
+      }
+    ],
+    "note": "この表の4本では、黒烏龍茶だけ原材料に「烏龍茶抽出物」が入っています。"
+  },
+  "cheerio-goody-apple-280": {
+    "heading": "同じ280mlのりんごのペットボトルと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "cheerio-goody-apple-280",
+        "cells": {
+          "volume": "280ml",
+          "juice": "りんご果汁20％",
+          "calories": "47kcal（推定値）"
+        },
+        "source": "https://www.cheerio.co.jp/lineup/goody%E3%82%8A%E3%82%93%E3%81%94/"
+      },
+      {
+        "slug": "pokka-tsugaru-apple",
+        "cells": {
+          "volume": "280ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）、りんご果汁／酸味料、酸化防止剤（ビタミンC）、香料",
+          "calories": "45kcal"
+        },
+        "source": "https://www.pokkasapporo-fb.jp/products/otherdrink/other/WK08.html"
+      }
+    ],
+    "note": "容量は同じ280mlで、カロリーは100mlあたり2kcal違いです。"
+  }
+}

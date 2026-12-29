@@ -92,9 +92,10 @@ for (const slug of slugs) {
   }
 }
 
-const absent = drinkFacts("kimino-yuzu");
-if (absent !== null) {
-  fail("kimino-yuzu should not have a facts table");
+// kimino-yuzu joined the facts table with the approved unique-content pilot (2026-12-29).
+const kimino = drinkFacts("kimino-yuzu");
+if (kimino === null) {
+  fail("kimino-yuzu is missing its facts table");
 }
 const yuzu = getDrink("kimino-yuzu");
 if (yuzu) {

@@ -1299,7 +1299,8 @@
     "ingredients": "うんしゅうみかん（愛媛県）",
     "volume": "780ml",
     "calories": "47kcal（100mlあたり※当社推定値）",
-    "source": "https://www.ehime-inryo.co.jp/products/pure-juice/101350.html"
+    "source": "https://www.ehime-inryo.co.jp/products/pure-juice/101350.html",
+    "juice": "ストレート（濃縮をしていない）"
   },
   "pom-mikan-190": {
     "ingredients": "うんしゅうみかん（愛媛県）",
@@ -1813,5 +1814,11 @@
     "calories": "47kcal（製品100mlあたり※推定値）",
     "juice": "20％",
     "source": "https://www.cheerio.co.jp/lineup/goody%E3%82%8A%E3%82%93%E3%81%94/"
+  },
+  "kimino-yuzu": {
+    "ingredients": "ゆず果汁（国内製造）、きび砂糖（有機）、炭酸",
+    "calories": "24kcal（100mlあたり）",
+    "carbonated": "あり",
+    "source": "https://jp.kimino.com/products/yuzu-drink-product-title"
   }
 }

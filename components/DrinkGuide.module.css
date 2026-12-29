@@ -1,0 +1,102 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 56rem;
+}
+
+.places {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place a {
+  color: var(--text-accent-deep);
+}
+
+.serving {
+  margin: 0;
+}
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--border-default);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: baseline;
+  text-align: start;
+  color: var(--text-primary);
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  line-height: var(--leading-relaxed);
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.table thead th {
+  color: var(--text-accent-deep);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 500;
+  min-width: 7.5em;
+}
+
+.table a {
+  color: inherit;
+}
+
+.current th,
+.current td {
+  background: var(--surface-raised);
+}
+
+.note,
+.source {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.group + .group {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 767px) {
+  .table th,
+  .table td {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  }
+
+  .table tbody td {
+    min-width: 5.5em;
+  }
+}
