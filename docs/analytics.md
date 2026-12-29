@@ -38,8 +38,9 @@ One `$pageview` mechanism is enabled. The SDK chunk loads asynchronously, so the
 
 Shop-link clicks also send a custom `outbound_click` event (Amazon, Rakuten, maker shops, and the same links the D1 `/api/click` beacon already counts). The D1 beacon is unchanged. Each click keeps `shop`, `host`, `drink_slug`, `path`, `venue` (when the page is `/ba/.../`), `position` (0-based index among shop links on the page), `source` (`page` or `list`), and `analytics_qa`, plus the same anonymous SDK fields as a pageview. It also keeps `viewport` (`narrow` when `matchMedia("(max-width: 767px)")` matches, otherwise `wide`), `headcount_changed`, and `count_table_viewed`. A link inside the shopping list also keeps `headcount` (an integer from 1 to 200) and `role` (`kanpai`, `table`, or `meal`, from `data-list-role`).
 
-Three more events use the same filter:
+Four more events use the same filter:
 
+- `story_click` — a click on a top-page maker story card or link (`/maker/<slug>/`, tagged with `data-story-slug`, `data-story-source`, and `data-story-position`). Properties: `maker_slug`, `path`, `source` (`top_card` or `top_list`), `position`, `viewport`.
 - `count_table_view` — once per pathname, when at least half of the bottle-count table is visible. Properties: `venue`, `viewport`.
 - `headcount_change` — one event per finished edit of the shopping-list headcount (1.5 seconds after the last step, on blur, or immediately before a store or LINE click). Skipped when the count does not change. Properties: `venue`, `headcount_from`, `headcount_to`, `method` (`step_up`, `step_down`, `type`, `mixed`), `change_index`, `table_on_page`, `viewport`.
 - `list_share` — the LINE link or the copy button. Properties: `venue`, `method` (`line` or `copy`), `headcount`, `headcount_changed`, `viewport`. The shared text is not a property.
