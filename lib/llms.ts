@@ -9,6 +9,7 @@ import { CATEGORY_PAGES, categoryDescription, categoryDrinks, categoryPagePath }
 import { DRINK_INDEX_DESCRIPTION, DRINK_INDEX_TITLE, SITE_ORIGIN } from "./drinks";
 import { OFFICE_PAGE, OFFICE_PATH } from "./office-page";
 import { SCENES, scenePath } from "./scenes";
+import { PRODUCERS, producerPath } from "./producers";
 import { sitemapCategoryPaths, sitemapScenePaths } from "./sitemap-entries";
 import { MUTOU, mutouDescription, publishedTags, resolveMutouTag } from "./tags";
 import type { PublishedTag } from "./tags";
@@ -76,8 +77,9 @@ export function llmsText(): string {
     ),
   ];
   const tags = publishedTags().map((tag) => entry(tag.title, tag.path, descriptionForTag(tag)));
+  const makers = PRODUCERS.map((producer) => entry(producer.metaTitle, producerPath(producer), producer.description));
   const about = [entry(ABOUT_TITLE, "/about/", ABOUT_DESCRIPTION)];
-  assertSamePages([...scenes, ...categories, ...tags, ...about].map((item) => item.path));
+  assertSamePages([...scenes, ...makers, ...categories, ...tags, ...about].map((item) => item.path));
 
   const parts = [
     `# ${SITE_NAME}`,
@@ -85,6 +87,8 @@ export function llmsText(): string {
     `> ${SITE_DESCRIPTION}`,
     "",
     ...section("Scenes", scenes),
+    "",
+    ...section("Producers", makers),
     "",
     ...section("Categories", categories),
   ];

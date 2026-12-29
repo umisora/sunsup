@@ -18,6 +18,7 @@ function escapeRegExp(value) {
 const originPattern = escapeRegExp(ORIGIN);
 const DRINK_LOC = new RegExp(`^${originPattern}/drink/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
 const SCENE_LOC = new RegExp(`^${originPattern}/ba/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
+const MAKER_LOC = new RegExp(`^${originPattern}/maker/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
 const CATEGORY_LOC = new RegExp(`^${originPattern}/(?:category|tag)/[a-z0-9]+(?:-[a-z0-9]+)*/$`);
 const TOP_LOCS = new Set([`${ORIGIN}/`, `${ORIGIN}/about/`, `${ORIGIN}/drink/`]);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -169,7 +170,7 @@ if (duplicates.length > 20) {
 }
 
 function locKind(loc) {
-  if (TOP_LOCS.has(loc) || SCENE_LOC.test(loc)) {
+  if (TOP_LOCS.has(loc) || SCENE_LOC.test(loc) || MAKER_LOC.test(loc)) {
     return "scene";
   }
   if (CATEGORY_LOC.test(loc)) {
