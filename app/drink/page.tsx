@@ -59,11 +59,11 @@ export default function DrinkIndexPage() {
       <CategoryNav categories={categories} total={total} />
       <Section space="md" label="飲み会">
         <Stack gap={5} align="stretch">
-          {[...SCENES].sort((a, b) => (a.slug === "bonenkai" ? -1 : b.slug === "bonenkai" ? 1 : 0)).map((scene) => (
+          {[...SCENES].sort((a, b) => (a.slug === "bonenkai" ? -1 : b.slug === "bonenkai" ? 1 : 0)).map((scene, index) => (
             <VenueLink
               key={scene.slug}
               href={scenePath(scene)}
-              media={<Photo name={scene.hero} sizes="(min-width: 768px) 420px, 100vw" position="50% 50%" decorative />}
+              media={<Photo name={scene.hero} sizes="(min-width: 768px) 420px, 100vw" position="50% 50%" decorative priority={index === 0} />}
               eyebrow={scene.eyebrow}
               title={<Phrase>{scene.title}</Phrase>}
               body={scene.backLink}
