@@ -34,7 +34,7 @@ function documentTitle(title: string, absoluteTitle?: boolean): string {
 }
 
 function pageKind(path: string): "WebPage" | "CollectionPage" {
-  if (path === "/drink/" || path.startsWith("/category/") || path.startsWith("/ba/") || path.startsWith("/tag/")) {
+  if (path === "/drink/" || path.startsWith("/category/") || path.startsWith("/ba/") || path.startsWith("/tag/") || path.startsWith("/maker/")) {
     return "CollectionPage";
   }
   return "WebPage";

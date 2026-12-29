@@ -3,13 +3,14 @@ import { loadDrinks, SITE_ORIGIN } from "./drinks";
 import { drinkNoindex } from "./index-scope";
 import { OFFICE_PATH } from "./office-page";
 import { SCENES, scenePath } from "./scenes";
+import { PRODUCERS, producerPath } from "./producers";
 import { publishedTags } from "./tags";
 
 export { SITE_ORIGIN };
 
-/** Home, about, the drink index, and /ba/ scene pages. */
+/** Home, about, the drink index, /ba/ scene pages, and /maker/ producer pages. */
 export function sitemapScenePaths(): string[] {
-  return ["/", OFFICE_PATH, ...SCENES.map(scenePath), "/about/", "/drink/"];
+  return ["/", OFFICE_PATH, ...SCENES.map(scenePath), ...PRODUCERS.map(producerPath), "/about/", "/drink/"];
 }
 
 /** Category pages and published tag pages. */

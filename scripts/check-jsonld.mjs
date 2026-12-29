@@ -30,7 +30,7 @@ function decode(value) {
 }
 
 function expectedKind(route) {
-  if (route === "/drink/" || route.startsWith("/category/") || route.startsWith("/ba/") || route.startsWith("/tag/")) {
+  if (route === "/drink/" || route.startsWith("/category/") || route.startsWith("/ba/") || route.startsWith("/tag/") || route.startsWith("/maker/")) {
     return "CollectionPage";
   }
   return "WebPage";
@@ -139,7 +139,7 @@ export function pageProblems(html, route, origin) {
     }
   }
 
-  if (route.startsWith("/category/") || route.startsWith("/ba/") || route.startsWith("/tag/")) {
+  if (route.startsWith("/category/") || route.startsWith("/ba/") || route.startsWith("/tag/") || route.startsWith("/maker/")) {
     const lists = items.filter((item) => item["@type"] === "ItemList");
     const entries = lists[0]?.itemListElement;
     if (lists.length !== 1 || !Array.isArray(entries) || entries.length < 1) {

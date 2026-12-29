@@ -1,0 +1,207 @@
+/* つくり手のストーリーページ。紙と麻の地に、産地の名前を大きく置く。 */
+
+.hero {
+  width: min(100% - 2 * var(--layout-gutter), var(--layout-wrap));
+  margin-inline: auto;
+  padding-block: clamp(40px, 7vw, 96px) clamp(32px, 5vw, 72px);
+  display: grid;
+  gap: var(--space-6);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.place {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-feature-settings: var(--features-display);
+  font-size: clamp(52px, 16vw, 120px);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  word-break: keep-all;
+}
+
+.placeLine {
+  display: block;
+}
+
+/* Two-line place names stay large but a touch smaller, so each line fills the width evenly. */
+.place[data-long] {
+  font-size: clamp(56px, 17vw, 112px);
+}
+
+.maker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding-block-start: var(--space-3);
+  border-top: 1px solid var(--border-default);
+  width: 100%;
+}
+
+.makerName {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-primary);
+}
+
+.legalName {
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.heroStills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-6) var(--space-4) var(--space-5);
+  list-style: none;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(to bottom, var(--surface-raised), color-mix(in srgb, var(--surface-raised) 60%, var(--palette-sand)));
+  box-shadow: var(--shadow-plinth);
+}
+
+.heroStill {
+  min-width: 0;
+}
+
+/* The middle bottle stands tallest, like bottles set out on a table. */
+.heroStills[data-count="3"] .heroStill:nth-child(2) {
+  transform: translateY(calc(-1 * var(--space-5)));
+}
+
+.heroStills[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.heroStills[data-count="1"] .heroStill {
+  width: min(60%, 240px);
+}
+
+.heroLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.heroName {
+  font-size: var(--step--2);
+  line-height: var(--leading-snug);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  text-align: center;
+  word-break: auto-phrase;
+}
+
+.story {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.storyBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 36em;
+}
+
+.paragraph {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 2;
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-primary);
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sourceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--step--1);
+  line-height: var(--leading-relaxed);
+}
+
+.others {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.otherLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-plinth);
+  color: inherit;
+  text-decoration: none;
+}
+
+.otherPlace {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  letter-spacing: var(--tracking-heading);
+  color: var(--text-primary);
+}
+
+.otherName {
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.back {
+  margin: var(--space-5) 0 0;
+  font-size: var(--step-small);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .story {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-7);
+  }
+
+  .others {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
