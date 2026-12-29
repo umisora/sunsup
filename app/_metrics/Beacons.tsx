@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { isOutKind, OUT_LINKS_ID, type OutKind, type OutLinkMap } from "@/lib/out-links";
 import { rakutenDestinationUrl } from "@/lib/rakuten-affiliate";
-import { captureOutboundClick } from "@/lib/web-analytics";
-import { flushHeadcountChange, outboundUsageProps, resetUsageSession, venueFromPath } from "@/lib/usage-session";
+import { captureOutboundClick, captureStoryClick, type StoryClickSource } from "@/lib/web-analytics";
+import { currentViewport, flushHeadcountChange, outboundUsageProps, resetUsageSession, venueFromPath } from "@/lib/usage-session";
 
 /**
  * Counts page views and store-link clicks with navigator.sendBeacon.
@@ -91,6 +91,30 @@ function shopPosition(anchor: Element): number {
   return index;
 }
 
+type ResolvedStory = {
+  slug: string;
+  source: StoryClickSource;
+  position: number;
+};
+
+function isStorySource(value: string | null): value is StoryClickSource {
+  return value === "top_card" || value === "top_list";
+}
+
+function resolveStory(anchor: Element): ResolvedStory | null {
+  const slug = anchor.getAttribute("data-story-slug");
+  const source = anchor.getAttribute("data-story-source");
+  const rawPosition = anchor.getAttribute("data-story-position");
+  if (!slug || !isStorySource(source) || rawPosition === null) {
+    return null;
+  }
+  const position = Number.parseInt(rawPosition, 10);
+  if (!Number.isInteger(position) || position < 0) {
+    return null;
+  }
+  return { slug, source, position };
+}
+
 function onClick(event: MouseEvent): void {
   try {
     if (event.type === "auxclick" && event.button !== 1) {
@@ -99,6 +123,17 @@ function onClick(event: MouseEvent): void {
     const target = event.target instanceof Element ? event.target.closest("a[href]") : null;
     const href = target?.getAttribute("href");
     if (!target || !href) {
+      return;
+    }
+    const story = resolveStory(target);
+    if (story) {
+      captureStoryClick({
+        makerSlug: story.slug,
+        path: window.location.pathname,
+        source: story.source,
+        position: story.position,
+        viewport: currentViewport(),
+      });
       return;
     }
     const shop = resolveShop(target, href);

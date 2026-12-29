@@ -6,6 +6,7 @@ import {
   COUNT_TABLE_VIEW_PROPERTIES,
   beginWebAnalytics,
   captureOutboundClick,
+  captureStoryClick,
   ESSENTIAL_EVENT_PROPERTIES,
   HEADCOUNT_CHANGE_EVENT,
   HEADCOUNT_CHANGE_PROPERTIES,
@@ -14,11 +15,14 @@ import {
   OUTBOUND_CLICK_EVENT,
   OUTBOUND_CLICK_PROPERTIES,
   PAGEVIEW_EVENT,
+  STORY_CLICK_EVENT,
+  STORY_CLICK_PROPERTIES,
   rememberAnalyticsQa,
   resolveIngestionConfig,
   sanitizeCapturedEvent,
   sanitizeCapturedOutboundClick,
   sanitizeCapturedPageview,
+  sanitizeCapturedStoryClick,
   shouldCaptureHostname,
   PRODUCTION_HOSTNAME,
   type AnalyticsClient,
@@ -551,6 +555,55 @@ expect(captured.at(-1)?.properties?.count_table_viewed === false, "captureOutbou
 expect(captured.at(-1)?.properties?.role === "meal", "captureOutboundClick sends role");
 expect(captured.at(-1)?.properties?.viewport === "narrow", "captureOutboundClick sends viewport");
 expect(captured.at(-1)?.properties?.text === undefined, "captureOutboundClick has no share text");
+
+const storyClickAt = captured.length;
+captureStoryClick({
+  makerSlug: "umaji",
+  path: "/",
+  source: "top_card",
+  position: 0,
+  viewport: "wide",
+});
+expect(captured.length === storyClickAt + 1 && captured[storyClickAt]?.event === STORY_CLICK_EVENT, "captureStoryClick sends story_click");
+expect(captured[storyClickAt]?.properties?.maker_slug === "umaji", "captureStoryClick keeps maker_slug");
+expect(captured[storyClickAt]?.properties?.path === "/", "captureStoryClick keeps path");
+expect(captured[storyClickAt]?.properties?.source === "top_card", "captureStoryClick keeps source");
+expect(captured[storyClickAt]?.properties?.position === 0, "captureStoryClick keeps position");
+expect(captured[storyClickAt]?.properties?.viewport === "wide", "captureStoryClick keeps viewport");
+const storyAllowed = new Set<string>([...ESSENTIAL_EVENT_PROPERTIES, ...STORY_CLICK_PROPERTIES]);
+const storyKept = sanitizeCapturedEvent(
+  {
+    event: STORY_CLICK_EVENT,
+    properties: {
+      ...anonymousProperties(captured[storyClickAt]?.properties ?? {}),
+      $raw_user_agent: "secret",
+      email: "person@example.com",
+    },
+  },
+  { search: "?analytics_qa=1", storage: memoryStorage() },
+);
+expect(storyKept !== null && storyKept.event === STORY_CLICK_EVENT, "story_click passes the sanitizer");
+expect(storyKept?.properties.analytics_qa === true, "story_click keeps analytics_qa");
+expect(
+  Object.keys(storyKept?.properties ?? {}).every((key) => storyAllowed.has(key)),
+  "story_click strips extra properties",
+);
+expect(
+  sanitizeCapturedStoryClick(
+    {
+      event: STORY_CLICK_EVENT,
+      properties: anonymousProperties({
+        maker_slug: "umaji",
+        path: "/",
+        source: "unknown",
+        position: 0,
+        viewport: "wide",
+      }),
+    },
+    { search: "", storage: memoryStorage() },
+  ) === null,
+  "story_click with an unknown source is dropped",
+);
 
 expect(currentViewport() === "wide", "without matchMedia the viewport is wide");
 Object.defineProperty(globalThis, "matchMedia", {

@@ -52,6 +52,7 @@ export {
 } from "./components/Story/Story";
 export { StoryBanner } from "./components/Story/StoryBanner";
 export { StoryFloat } from "./components/Story/StoryFloat";
+export { TopStories, type TopStoryCardItem, type TopStoryLinkItem } from "./components/Story/TopStories";
 export { Surface, type SurfaceTone } from "./components/Surface/Surface";
 export { Tile } from "./components/Tile/Tile";
 export { DisplayLines, Eyebrow, FillText, Numeral, Phrase, SoftBreak, Text, TextLink } from "./components/Text/Text";

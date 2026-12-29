@@ -1,0 +1,320 @@
+/*
+  Top-page maker stories band.
+  Reads semantic --story-* and catalog tokens only (no raw hex).
+*/
+
+.section {
+  width: 100%;
+  margin-top: var(--space-5);
+  padding: 56px var(--layout-gutter) var(--space-7);
+  background-color: var(--story-bg-deep);
+  color: var(--story-ink-inverse);
+}
+
+.inner {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.heading {
+  margin: 0 0 28px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--story-ink-inverse);
+  text-wrap: pretty;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.article {
+  --card-bg: var(--story-bg);
+  --card-ink: var(--story-bg-deep);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: var(--card-bg);
+  color: var(--story-ink);
+}
+
+.article[data-place="ehime-inryo"] {
+  --card-bg: color-mix(in srgb, var(--story-bg-tint) 60%, var(--palette-linen));
+  --card-ink: color-mix(in srgb, var(--story-water) 24%, var(--palette-glass-deep));
+}
+
+.article[data-place="aoren"] {
+  --card-bg: color-mix(in srgb, var(--story-accent-light) 4%, var(--palette-linen));
+  --card-ink: color-mix(in srgb, var(--story-accent-text) 78%, var(--story-ink));
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--card-ink);
+  outline-offset: -2px;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--story-ink) 12%, var(--card-bg));
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+
+.card:hover .photo,
+.card:focus-visible .photo {
+  transform: scale(1.03);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+}
+
+.maker {
+  margin: 0 0 8px;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--card-ink);
+}
+
+.cardTitle {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  font-feature-settings: normal;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--story-ink);
+  text-wrap: wrap;
+  word-break: auto-phrase;
+}
+
+.read {
+  display: inline-block;
+  align-self: flex-start;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--card-ink);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.card:hover .read,
+.card:focus-visible .read {
+  opacity: 0.78;
+}
+
+.credit {
+  margin: 0;
+  padding: 0 20px 14px;
+  font-family: var(--font-text);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--story-ink-muted) 88%, var(--story-ink));
+}
+
+.creditLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.creditLink:focus-visible {
+  outline: 2px solid var(--card-ink);
+  outline-offset: 2px;
+}
+
+.creditNote {
+  margin: 14px 0 0;
+  font-family: var(--font-text);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: color-mix(in srgb, var(--story-ink-inverse) 72%, var(--story-ink-inverse-muted));
+}
+
+.rest {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--story-ink-inverse) 35%, transparent);
+}
+
+.otherHead {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--story-ink-inverse);
+  text-wrap: pretty;
+}
+
+.otherList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.otherItem {
+  min-width: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--story-ink-inverse) 23%, transparent);
+}
+
+.otherLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 0;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--story-ink-inverse);
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.otherLink::after {
+  content: "↗";
+  flex: none;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--story-accent) 68%, var(--story-ink-inverse));
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.otherLink:hover {
+  opacity: 0.88;
+}
+
+.otherLink:hover::after,
+.otherLink:focus-visible::after {
+  transform: translate(2px, -2px);
+}
+
+.otherLink:focus-visible {
+  outline: 2px solid var(--story-ink-inverse);
+  outline-offset: 2px;
+}
+
+@media (max-width: 899px) {
+  .article:not(.first) .card {
+    display: grid;
+    grid-template-columns: 42% 58%;
+  }
+
+  .article:not(.first) .media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 160px;
+  }
+
+  .article:not(.first) .body {
+    padding: 16px 14px;
+  }
+
+  .article:not(.first) .cardTitle {
+    margin-bottom: 12px;
+    font-size: 19px;
+  }
+
+  .article:not(.first) .credit {
+    padding: 6px 14px 12px;
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    margin-top: var(--space-7);
+    padding: 80px var(--space-7) var(--space-8);
+  }
+
+  .heading {
+    margin-bottom: 36px;
+    font-size: 42px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .body {
+    flex: 1;
+  }
+
+  .read {
+    margin-top: auto;
+  }
+
+  .credit {
+    margin-top: auto;
+  }
+
+  .otherList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .read,
+  .otherLink,
+  .otherLink::after {
+    transition: none;
+  }
+
+  .card:hover .photo,
+  .card:focus-visible .photo,
+  .otherLink:hover::after,
+  .otherLink:focus-visible::after {
+    transform: none;
+  }
+}

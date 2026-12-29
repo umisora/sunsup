@@ -15,6 +15,7 @@ export const QA_QUERY_PARAM = "analytics_qa";
 export const QA_STORAGE_KEY = "analytics_qa";
 export const PAGEVIEW_EVENT = "$pageview";
 export const OUTBOUND_CLICK_EVENT = "outbound_click";
+export const STORY_CLICK_EVENT = "story_click";
 export const COUNT_TABLE_VIEW_EVENT = "count_table_view";
 export const HEADCOUNT_CHANGE_EVENT = "headcount_change";
 export const LIST_SHARE_EVENT = "list_share";
@@ -25,6 +26,7 @@ const HOSTNAME = /^[A-Za-z0-9.-]{1,253}$/;
 const PATH = /^\/[A-Za-z0-9/_-]{0,200}$/;
 const OUT_SHOPS = new Set(["amazon", "rakuten", "direct", "other", "official"]);
 const OUT_SOURCES = new Set(["page", "list"]);
+const STORY_SOURCES = new Set(["top_card", "top_list"]);
 const VIEWPORTS = new Set(["narrow", "wide"]);
 const HEADCOUNT_METHODS = new Set(["step_up", "step_down", "type", "mixed"]);
 const SHARE_METHODS = new Set(["line", "copy"]);
@@ -93,9 +95,20 @@ export const HEADCOUNT_CHANGE_PROPERTIES = [
 
 export const LIST_SHARE_PROPERTIES = ["venue", "method", "headcount", "headcount_changed", "viewport"] as const;
 
+export const STORY_CLICK_PROPERTIES = ["maker_slug", "path", "source", "position", "viewport"] as const;
+
 export type AnalyticsViewport = "narrow" | "wide";
 export type HeadcountMethod = "step_up" | "step_down" | "type" | "mixed";
 export type ListShareMethod = "line" | "copy";
+export type StoryClickSource = "top_card" | "top_list";
+
+export interface StoryClickDetail {
+  makerSlug: string;
+  path: string;
+  source: StoryClickSource;
+  position: number;
+  viewport: AnalyticsViewport;
+}
 
 export interface OutboundClickDetail {
   shop: string;
@@ -389,6 +402,44 @@ function sanitizeCapturedListShare(
   });
 }
 
+export function sanitizeCapturedStoryClick(
+  event: CaptureResult,
+  context: { search: string; storage: QaStorage },
+): CaptureResult | null {
+  if (event.event !== STORY_CLICK_EVENT || !event.properties) {
+    return null;
+  }
+  return sanitizeAnonymousEvent(event, context, (properties, qa) => {
+    const makerSlug = properties.maker_slug;
+    const path = properties.path;
+    const source = readRequiredChoice(properties.source, STORY_SOURCES);
+    const position = properties.position;
+    const viewport = readRequiredChoice(properties.viewport, VIEWPORTS);
+    if (typeof makerSlug !== "string" || !SLUG.test(makerSlug)) {
+      return null;
+    }
+    if (typeof path !== "string" || !PATH.test(path)) {
+      return null;
+    }
+    if (!source || !viewport) {
+      return null;
+    }
+    if (typeof position !== "number" || !Number.isInteger(position) || position < 0 || position > 999) {
+      return null;
+    }
+    return {
+      maker_slug: makerSlug,
+      path,
+      source,
+      position,
+      viewport,
+      analytics_qa: qa,
+      $process_person_profile: false,
+      $is_identified: false,
+    };
+  });
+}
+
 /** before_send entry: keep only the events this site means to send. */
 export function sanitizeCapturedEvent(
   event: CaptureResult,
@@ -399,6 +450,9 @@ export function sanitizeCapturedEvent(
   }
   if (event.event === OUTBOUND_CLICK_EVENT) {
     return sanitizeCapturedOutboundClick(event, context);
+  }
+  if (event.event === STORY_CLICK_EVENT) {
+    return sanitizeCapturedStoryClick(event, context);
   }
   if (event.event === COUNT_TABLE_VIEW_EVENT) {
     return sanitizeCapturedCountTableView(event, context);
@@ -650,6 +704,23 @@ export function captureListShare(detail: ListShareDetail): void {
       method: detail.method,
       headcount: detail.headcount,
       headcount_changed: detail.headcountChanged,
+      viewport: detail.viewport,
+    });
+  } catch {
+    // Counting is best effort.
+  }
+}
+
+export function captureStoryClick(detail: StoryClickDetail): void {
+  try {
+    if (!activeClient) {
+      return;
+    }
+    activeClient.capture(STORY_CLICK_EVENT, {
+      maker_slug: detail.makerSlug,
+      path: detail.path,
+      source: detail.source,
+      position: detail.position,
       viewport: detail.viewport,
     });
   } catch {
