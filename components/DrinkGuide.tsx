@@ -55,25 +55,25 @@ export function CompareTableBlock({ id, table }: { id: string; table: CompareTab
         {table.heading}
       </Text>
       <div className={styles.scroll}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col">品名</th>
+        <table className={styles.table} role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">品名</th>
               {table.columns.map((column) => (
-                <th key={column.key} scope="col">
+                <th key={column.key} role="columnheader" scope="col">
                   {column.label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {table.rows.map((row) => (
-              <tr key={row.slug} className={row.current ? styles.current : undefined}>
-                <th scope="row">
+              <tr role="row" key={row.slug} className={row.current ? styles.current : undefined}>
+                <th role="rowheader" scope="row">
                   {row.href && !row.current ? <a href={row.href}>{row.name}</a> : row.name}
                 </th>
                 {table.columns.map((column) => (
-                  <td key={column.key}>{row.cells[column.key] ?? ""}</td>
+                  <td key={column.key} role="cell" data-label={column.label}>{row.cells[column.key] ?? ""}</td>
                 ))}
               </tr>
             ))}
@@ -99,25 +99,25 @@ export function SceneFactsBlock({ id, table }: { id: string; table: SceneFactTab
             {group.title}
           </Text>
           <div className={styles.scroll}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">品名</th>
+            <table className={styles.table} role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">品名</th>
                   {group.columns.map((column) => (
-                    <th key={column.key} scope="col">
+                    <th key={column.key} role="columnheader" scope="col">
                       {column.label}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {group.rows.map((row) => (
-                  <tr key={row.slug}>
-                    <th scope="row">
+                  <tr role="row" key={row.slug}>
+                    <th role="rowheader" scope="row">
                       <a href={row.href}>{row.name}</a>
                     </th>
                     {group.columns.map((column) => (
-                      <td key={column.key}>{row.cells[column.key] ?? ""}</td>
+                      <td key={column.key} role="cell" data-label={column.label}>{row.cells[column.key] ?? ""}</td>
                     ))}
                   </tr>
                 ))}
