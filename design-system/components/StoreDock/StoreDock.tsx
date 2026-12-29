@@ -45,7 +45,7 @@ export function StoreDock({ name, href, action, anchorId, sponsored = false }: S
   }, [anchorId]);
 
   return (
-    <div className={styles.dock} data-shown={shown || undefined} aria-hidden={!shown || undefined}>
+    <div className={styles.dock} data-store-dock="" data-shown={shown || undefined} aria-hidden={!shown || undefined}>
       <p className={styles.name}>{name}</p>
       <a href={href} className={styles.action} target={SHOP_LINK_TARGET} rel={sponsored || isRetailerHref(href) ? SHOP_LINK_REL : "noopener nofollow"} tabIndex={shown ? undefined : -1}>
         {action}

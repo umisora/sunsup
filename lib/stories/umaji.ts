@@ -18,6 +18,7 @@ export const UMAJI_PHOTOS = {
     alt: "深い緑の山々に囲まれた高知県馬路村馬路地区の全景。山あいを安田川が流れ、集落が広がっている",
     caption: "馬路村馬路地区の全景（山と安田川）",
     position: "50% 34%",
+    thumbSrc: "/images/umaji/01-umaji-village-valley-160.webp",
     credit: {
       creditText: "Photo: Saigen Jiro (CC0 / Wikimedia Commons)",
       commonsUrl: "https://commons.wikimedia.org/wiki/File%3AUmaji-chiku_in_Umaji-mura%2C_zenkei.jpg",
@@ -113,6 +114,7 @@ export const UMAJI_OG_IMAGE = {
 
 export const UMAJI_STORY = {
   place: "umaji",
+  shortPlace: "馬路村",
   hero: {
     eyebrow: "高知県安芸郡・産地とつくり手",
     title: "11月、村じゅうがゆずの香りに包まれる。",

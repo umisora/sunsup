@@ -5,7 +5,8 @@
   overriding semantic tokens locally while keeping header, footer and typography unified.
 */
 @layer themes {
-  [data-surface="story"] {
+  [data-surface="story"],
+  [data-place] {
     --story-bg: #f8f7f2;
     --story-bg-tint: #eef3ec;
     --story-bg-deep: #1e3a2f;
@@ -24,7 +25,9 @@
       rgb(18 32 26 / 0.36) 48%,
       rgb(18 32 26 / 0.08) 100%
     );
+  }
 
+  [data-surface="story"] {
     /* Bridge shared catalog components (DrinkShowcase, Eyebrow, TextLink) onto the story surface. */
     --surface-page: var(--story-bg);
     --surface-raised: #ffffff;
@@ -49,7 +52,7 @@
   }
 
   /* 高知県・馬路村: 魚梁瀬杉の深い緑 × 完熟ゆずの黄 × 安田川の青 × 土佐漆喰の白 */
-  [data-surface="story"][data-place="umaji"] {
+  [data-place="umaji"] {
     --story-bg: #f8f7f2;
     --story-bg-tint: #eef3ec;
     --story-bg-deep: #1e3a2f;
@@ -69,7 +72,7 @@
     );
   }
 
-  body:has([data-surface="story"]) {
+  body:has(article[data-surface="story"]) {
     background-color: #f8f7f2;
     background-image: none;
   }
