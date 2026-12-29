@@ -2,6 +2,7 @@ import type { StoryImageSpec } from "@/design-system";
 import type { MakerStoryData } from "./types";
 
 const WIDTHS = [640, 960, 1280, 1600] as const;
+const HERO_WIDTHS = [320, 480, 640, 960, 1280, 1600] as const;
 
 const EHIME_KIOKU_URL = "https://www.i-manabi.jp/system/regionals/regionals/ecode:1/7/view/1276";
 const SANKEI_2024_URL = "https://www.sankei.com/article/20240607-WO5U5H2DQ5LOFKIRECCXYCEV4Q/";
@@ -9,13 +10,12 @@ const SANKEI_2024_URL = "https://www.sankei.com/article/20240607-WO5U5H2DQ5LOFKI
 export const EHIME_INRYO_PHOTOS = {
   karihamaSea: {
     basePath: "/images/ehime-inryo/01-karihama-terraces-sea",
-    widths: WIDTHS,
+    widths: HERO_WIDTHS,
     width: 1600,
     height: 1200,
     alt: "宇和海を見下ろす斜面に広がる、愛媛県西予市・狩浜の石垣の段畑とみかんの木々",
     caption: "宇和海を見下ろす、西予市・狩浜の段畑。",
     position: "50% 38%",
-    thumbSrc: "/images/ehime-inryo/01-karihama-terraces-sea-160.webp",
     credit: {
       creditText: "Photo: Indiana jo (CC BY-SA 4.0 / Wikimedia Commons)",
       commonsUrl: "https://commons.wikimedia.org/wiki/File:Karihama_Terrace_Field_03.jpg",

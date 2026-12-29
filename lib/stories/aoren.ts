@@ -2,19 +2,19 @@ import type { StoryImageSpec } from "@/design-system";
 import type { MakerStoryData } from "./types";
 
 const WIDTHS = [640, 960, 1280, 1600] as const;
+const HERO_WIDTHS = [320, 480, 640, 960, 1280, 1600] as const;
 
 const FELISSIMO_URL = "https://www.felissimo.co.jp/jisedai/tips/tips-835/";
 
 export const AOREN_PHOTOS = {
   orchardIwaki: {
     basePath: "/images/aoren/01-apple-orchard-mt-iwaki-autumn",
-    widths: WIDTHS,
+    widths: HERO_WIDTHS,
     width: 1600,
     height: 900,
     alt: "岩木山を背に赤いりんごが実る、青森県弘前市の秋のりんご園",
     caption: "岩木山のふもとに広がる、秋のりんご園。",
     position: "52% 45%",
-    thumbSrc: "/images/aoren/01-apple-orchard-mt-iwaki-autumn-160.webp",
     credit: {
       creditText: "Photo: 掬茶 (CC BY-SA 4.0 / Wikimedia Commons)",
       commonsUrl: "https://commons.wikimedia.org/wiki/File:Apple_orchard_and_Mt._Iwaki,_autumn_2018.jpg",

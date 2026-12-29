@@ -2,19 +2,19 @@ import type { StoryImageSpec } from "@/design-system";
 import type { MakerStoryData } from "./types";
 
 const WIDTHS = [640, 960, 1280, 1600] as const;
+const HERO_WIDTHS = [320, 480, 640, 960, 1280, 1600] as const;
 
 const DRINK_PLANET_URL = "https://www.drinkplanet.jp/bartenders/view/144";
 
 export const KIMINO_PHOTOS = {
   aridaMikan: {
     basePath: "/images/kimino/01-arida-mikan-mountain-sea",
-    widths: WIDTHS,
+    widths: HERO_WIDTHS,
     width: 1600,
     height: 1070,
     alt: "みかんの実る斜面と川、遠くに海を望む和歌山県有田市の「有田みかんの山」",
     caption: "みかんが実る、和歌山県有田市の「有田みかんの山」。",
     position: "68% 48%",
-    thumbSrc: "/images/kimino/01-arida-mikan-mountain-sea-160.webp",
     credit: {
       creditText: "Photo: 有田市 (CC BY 4.0 / Wikimedia Commons)",
       commonsUrl: "https://commons.wikimedia.org/wiki/File:Wakayama-Mount_Arida_mandarin_orange-xl.jpg",
