@@ -8,18 +8,18 @@ import type {
 import type { MakerStoryData } from "./types";
 
 const WIDTHS = [640, 960, 1280, 1600] as const;
+const HERO_WIDTHS = [320, 480, 640, 960, 1280, 1600] as const;
 const R_TSUSHIN_URL = "https://www.r-tsushin.com/people/pioneer/mochifumi_totani/";
 
 export const UMAJI_PHOTOS = {
   valley: {
     basePath: "/images/umaji/01-umaji-village-valley",
-    widths: WIDTHS,
+    widths: HERO_WIDTHS,
     width: 1600,
     height: 1064,
     alt: "深い緑の山々に囲まれた高知県馬路村馬路地区の全景。山あいを安田川が流れ、集落が広がっている",
     caption: "馬路村馬路地区の全景（山と安田川）",
     position: "50% 34%",
-    thumbSrc: "/images/umaji/01-umaji-village-valley-160.webp",
     credit: {
       creditText: "Photo: Saigen Jiro (CC0 / Wikimedia Commons)",
       commonsUrl: "https://commons.wikimedia.org/wiki/File%3AUmaji-chiku_in_Umaji-mura%2C_zenkei.jpg",
