@@ -1,4 +1,4 @@
-@layer tokens, themes, reset, base, motion;
+@layer tokens, reset, base, themes, motion;
 
 @import "./tokens.css";
 @import "./base.css";

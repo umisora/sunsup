@@ -229,7 +229,7 @@
     );
   }
 
-  body:has([data-surface="story"][data-place="umaji"]) {
+  body:has([data-surface="story"]) {
     background-color: #f8f7f2;
     background-image: none;
   }
