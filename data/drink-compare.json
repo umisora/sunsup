@@ -228,5 +228,1127 @@
       }
     ],
     "note": "容量は同じ280mlで、カロリーは100mlあたり2kcal違いです。"
+  },
+  "kimino-ringo": {
+    "heading": "同じシリーズのドリンクと比べる",
+    "columns": [
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimino-yuzu",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、きび砂糖（有機）、炭酸",
+          "calories": "24kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-drink-product-title"
+      },
+      {
+        "slug": "kimino-ringo",
+        "cells": {
+          "ingredients": "りんご（国産）、炭酸",
+          "calories": "26kcal"
+        },
+        "source": "https://jp.kimino.com/products/ringo-sparkling-juice"
+      },
+      {
+        "slug": "kimino-mikan",
+        "cells": {
+          "ingredients": "みかん（国産）、きび砂糖（有機）、炭酸",
+          "calories": "22kcal"
+        },
+        "source": "https://jp.kimino.com/products/mikan-sparking-juice"
+      },
+      {
+        "slug": "kimino-momo",
+        "cells": {
+          "ingredients": "もも（国産）、きび砂糖（有機）、炭酸、酸味料",
+          "calories": "20kcal"
+        },
+        "source": "https://jp.kimino.com/products/%E3%82%82%E3%82%82-%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A5%E3%83%BC%E3%82%B9"
+      },
+      {
+        "slug": "kimino-yuzu-water",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、炭酸",
+          "calories": "0kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-sparkling-water"
+      }
+    ],
+    "note": "KIMINO RINGOスパークリングジュースは、原材料に砂糖が書かれていません。YUZUスパークリングウォーターは、公式ページに「こちらは無糖で甘くありません」とあります。"
+  },
+  "kimino-mikan": {
+    "heading": "同じシリーズのドリンクと比べる",
+    "columns": [
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimino-yuzu",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、きび砂糖（有機）、炭酸",
+          "calories": "24kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-drink-product-title"
+      },
+      {
+        "slug": "kimino-ringo",
+        "cells": {
+          "ingredients": "りんご（国産）、炭酸",
+          "calories": "26kcal"
+        },
+        "source": "https://jp.kimino.com/products/ringo-sparkling-juice"
+      },
+      {
+        "slug": "kimino-mikan",
+        "cells": {
+          "ingredients": "みかん（国産）、きび砂糖（有機）、炭酸",
+          "calories": "22kcal"
+        },
+        "source": "https://jp.kimino.com/products/mikan-sparking-juice"
+      },
+      {
+        "slug": "kimino-momo",
+        "cells": {
+          "ingredients": "もも（国産）、きび砂糖（有機）、炭酸、酸味料",
+          "calories": "20kcal"
+        },
+        "source": "https://jp.kimino.com/products/%E3%82%82%E3%82%82-%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A5%E3%83%BC%E3%82%B9"
+      },
+      {
+        "slug": "kimino-yuzu-water",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、炭酸",
+          "calories": "0kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-sparkling-water"
+      }
+    ],
+    "note": "KIMINO RINGOスパークリングジュースは、原材料に砂糖が書かれていません。YUZUスパークリングウォーターは、公式ページに「こちらは無糖で甘くありません」とあります。"
+  },
+  "kimino-momo": {
+    "heading": "同じシリーズのドリンクと比べる",
+    "columns": [
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimino-yuzu",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、きび砂糖（有機）、炭酸",
+          "calories": "24kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-drink-product-title"
+      },
+      {
+        "slug": "kimino-ringo",
+        "cells": {
+          "ingredients": "りんご（国産）、炭酸",
+          "calories": "26kcal"
+        },
+        "source": "https://jp.kimino.com/products/ringo-sparkling-juice"
+      },
+      {
+        "slug": "kimino-mikan",
+        "cells": {
+          "ingredients": "みかん（国産）、きび砂糖（有機）、炭酸",
+          "calories": "22kcal"
+        },
+        "source": "https://jp.kimino.com/products/mikan-sparking-juice"
+      },
+      {
+        "slug": "kimino-momo",
+        "cells": {
+          "ingredients": "もも（国産）、きび砂糖（有機）、炭酸、酸味料",
+          "calories": "20kcal"
+        },
+        "source": "https://jp.kimino.com/products/%E3%82%82%E3%82%82-%E3%82%B9%E3%83%91%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%B3%E3%82%B0%E3%82%B8%E3%83%A5%E3%83%BC%E3%82%B9"
+      },
+      {
+        "slug": "kimino-yuzu-water",
+        "cells": {
+          "ingredients": "ゆず果汁（国内製造）、炭酸",
+          "calories": "0kcal"
+        },
+        "source": "https://jp.kimino.com/products/yuzu-sparkling-water"
+      }
+    ],
+    "note": "KIMINO RINGOスパークリングジュースは、原材料に砂糖が書かれていません。YUZUスパークリングウォーターは、公式ページに「こちらは無糖で甘くありません」とあります。"
+  },
+  "dydo-wano-lemon": {
+    "heading": "同じシリーズのゆずと比べる",
+    "columns": [
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（1本500mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "dydo-wano-yuzu",
+        "cells": {
+          "juice": "ゆず果汁0.1％（高知県産）",
+          "calories": "0kcal"
+        },
+        "source": "https://www.dydo.co.jp/products/detail/1176/"
+      },
+      {
+        "slug": "dydo-wano-lemon",
+        "cells": {
+          "juice": "有機レモン果汁0.3％（イタリア製造）",
+          "calories": "0kcal"
+        },
+        "source": "https://www.dydo.co.jp/products/detail/1175/"
+      }
+    ],
+    "note": "どちらも0kcalの炭酸水です。果汁の割合は、レモンのほうが高く書かれています。"
+  },
+  "kimura-shine-muscat": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      },
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      }
+    ]
+  },
+  "kimura-fuji-yuzu": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      },
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      }
+    ]
+  },
+  "kimura-ichigo-cider": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      },
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      }
+    ]
+  },
+  "kimura-izu-lemon": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      },
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      }
+    ]
+  },
+  "kimura-mikan-cider": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      },
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      }
+    ]
+  },
+  "kimura-momo-cider": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      },
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      }
+    ]
+  },
+  "kimura-wasabi-ginger": {
+    "heading": "きむらの240mlの瓶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー（100mlあたり）"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kimura-wasabi-ginger",
+        "cells": {
+          "volume": "240ml",
+          "calories": "37kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/wasabi-gingerale/"
+      },
+      {
+        "slug": "kimura-shine-muscat",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shinemuscat_cider/"
+      },
+      {
+        "slug": "kimura-fuji-yuzu",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/fujiyuzu_cider/"
+      },
+      {
+        "slug": "kimura-ichigo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "44kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_ichigo_cider/"
+      },
+      {
+        "slug": "kimura-izu-lemon",
+        "cells": {
+          "volume": "240ml",
+          "calories": "39kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/izu_lemon_cider/"
+      },
+      {
+        "slug": "kimura-mikan-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "47kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/shizuoka_mikan_cider/"
+      },
+      {
+        "slug": "kimura-momo-cider",
+        "cells": {
+          "volume": "240ml",
+          "calories": "49kcal"
+        },
+        "source": "https://www.kimura-drink.net/products/cider/kanjyuku_momo_cider/"
+      }
+    ]
+  },
+  "maison-perrier-raspberry-330": {
+    "heading": "ほかの炭酸水と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "maison-perrier-raspberry-330",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "水(鉱水)/炭酸、香料"
+        },
+        "source": "https://shop.nbkk.co.jp/products/%E3%83%A1%E3%82%BE%E3%83%B3%E3%83%9A%E3%83%AA%E3%82%A8%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-%E3%83%A9%E3%82%BA%E3%83%99%E3%83%AA%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%BA-330ml"
+      },
+      {
+        "slug": "perrier-glass-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "水（鉱水）、炭酸"
+        },
+        "source": "https://shop.nbkk.co.jp/products/p5-01"
+      },
+      {
+        "slug": "perrier-glass-330",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "水（鉱水）、炭酸"
+        },
+        "source": "https://shop.nbkk.co.jp/products/p5-02"
+      },
+      {
+        "slug": "sanpellegrino-sparkling-250",
+        "cells": {
+          "volume": "250ml",
+          "ingredients": "水（鉱水）、炭酸"
+        },
+        "source": "https://shop.nbkk.co.jp/products/w2-02"
+      }
+    ]
+  },
+  "perrier-glass-330": {
+    "heading": "ほかの炭酸水と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "perrier-glass-330",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "水（鉱水）、炭酸"
+        },
+        "source": "https://shop.nbkk.co.jp/products/p5-02"
+      },
+      {
+        "slug": "perrier-glass-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "水（鉱水）、炭酸"
+        },
+        "source": "https://shop.nbkk.co.jp/products/p5-01"
+      },
+      {
+        "slug": "sanpellegrino-sparkling-250",
+        "cells": {
+          "volume": "250ml",
+          "ingredients": "水（鉱水）、炭酸"
+        },
+        "source": "https://shop.nbkk.co.jp/products/w2-02"
+      },
+      {
+        "slug": "maison-perrier-raspberry-330",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "水(鉱水)/炭酸、香料"
+        },
+        "source": "https://shop.nbkk.co.jp/products/%E3%83%A1%E3%82%BE%E3%83%B3%E3%83%9A%E3%83%AA%E3%82%A8%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3-%E3%83%A9%E3%82%BA%E3%83%99%E3%83%AA%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%BA-330ml"
+      }
+    ]
+  },
+  "hyuganatsu-cider-245": {
+    "heading": "同じ245mlの瓶のサイダーと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "hyuganatsu-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "砂糖、日向夏みかん果汁、酸味料 香料、ビタミンC"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000001605"
+      },
+      {
+        "slug": "amaou-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "糖類(砂糖、水飴)、いちご果汁、酸味料、香料 着色料(アントシアニン、カラメル)"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000001606"
+      },
+      {
+        "slug": "shinshu-apple-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)、砂糖、りんご果汁／炭酸、香料、酸味料"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000002207"
+      }
+    ]
+  },
+  "amaou-cider-245": {
+    "heading": "同じ245mlの瓶のサイダーと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "amaou-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "糖類(砂糖、水飴)、いちご果汁、酸味料、香料 着色料(アントシアニン、カラメル)"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000001606"
+      },
+      {
+        "slug": "hyuganatsu-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "砂糖、日向夏みかん果汁、酸味料 香料、ビタミンC"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000001605"
+      },
+      {
+        "slug": "shinshu-apple-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)、砂糖、りんご果汁／炭酸、香料、酸味料"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000002207"
+      }
+    ]
+  },
+  "kobe-chabo-jasmine-500": {
+    "heading": "ほかのお茶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kobe-chabo-jasmine-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "ジャスミン茶（中国）/ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=769"
+      },
+      {
+        "slug": "oiocha-pure-green-600",
+        "cells": {
+          "volume": "600ml",
+          "ingredients": "緑茶（日本）、酵母/ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.itoen.jp/products/51072/"
+      },
+      {
+        "slug": "sangaria-houjicha-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "緑茶(国産、輸入)／ビタミンC"
+        },
+        "source": "https://sangaria.co.jp/products/subarashii-ocha/"
+      },
+      {
+        "slug": "awa-bancha-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "後発酵茶(阿波晩茶)/ビタミンC"
+        },
+        "source": "https://awabancha-hanazen.co.jp/products/伝統発酵茶-阿波晩茶100-ペットボトル-500ml-24本入り"
+      }
+    ]
+  },
+  "oiocha-pure-green-600": {
+    "heading": "ほかのお茶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "oiocha-pure-green-600",
+        "cells": {
+          "volume": "600ml",
+          "ingredients": "緑茶（日本）、酵母/ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.itoen.jp/products/51072/"
+      },
+      {
+        "slug": "kobe-chabo-jasmine-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "ジャスミン茶（中国）/ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=769"
+      },
+      {
+        "slug": "sangaria-houjicha-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "緑茶(国産、輸入)／ビタミンC"
+        },
+        "source": "https://sangaria.co.jp/products/subarashii-ocha/"
+      },
+      {
+        "slug": "pokka-chiran-tea",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "紅茶（紅茶葉（日本））／ビタミンC、香料",
+          "calories": "0kcal"
+        },
+        "source": "https://www.pokkasapporo-fb.jp/products/cha/tea/WU53.html"
+      }
+    ]
+  },
+  "sangaria-houjicha-500": {
+    "heading": "ほかのほうじ茶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "sangaria-houjicha-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "緑茶(国産、輸入)／ビタミンC"
+        },
+        "source": "https://sangaria.co.jp/products/subarashii-ocha/"
+      },
+      {
+        "slug": "dydo-houji-410",
+        "cells": {
+          "volume": "410ml",
+          "ingredients": "緑茶（国産）／ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.dydo.co.jp/products/detail/1251/"
+      },
+      {
+        "slug": "pokka-kaga-bouhouji",
+        "cells": {
+          "volume": "275ml",
+          "ingredients": "緑茶（国産）／ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.pokkasapporo-fb.jp/products/cha/houjicha/WW45.html"
+      },
+      {
+        "slug": "pokka-houjicha-525",
+        "cells": {
+          "volume": "525ml",
+          "ingredients": "緑茶（国産）／ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.pokkasapporo-fb.jp/products/cha/houjicha/WW46.html"
+      }
+    ]
+  },
+  "awa-bancha-500": {
+    "heading": "ほかのお茶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "awa-bancha-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "後発酵茶(阿波晩茶)/ビタミンC"
+        },
+        "source": "https://awabancha-hanazen.co.jp/products/伝統発酵茶-阿波晩茶100-ペットボトル-500ml-24本入り"
+      },
+      {
+        "slug": "oiocha-pure-green-600",
+        "cells": {
+          "volume": "600ml",
+          "ingredients": "緑茶（日本）、酵母/ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.itoen.jp/products/51072/"
+      },
+      {
+        "slug": "sangaria-houjicha-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "緑茶(国産、輸入)／ビタミンC"
+        },
+        "source": "https://sangaria.co.jp/products/subarashii-ocha/"
+      },
+      {
+        "slug": "kobe-chabo-jasmine-500",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "ジャスミン茶（中国）/ビタミンC",
+          "calories": "0kcal"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=769"
+      }
+    ]
+  },
+  "dogo-cider-330": {
+    "heading": "ほかの瓶のサイダーと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "dogo-cider-330",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "果糖ぶどう糖液糖（国産）・酸味料（国産）・香料（国産）"
+        },
+        "source": "https://minakuchi-shuzo.jp/products/dogo-cider"
+      },
+      {
+        "slug": "shinshu-apple-cider-245",
+        "cells": {
+          "volume": "245ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)、砂糖、りんご果汁／炭酸、香料、酸味料"
+        },
+        "source": "https://www.yokujoichiba.jp/view/item/000000002207"
+      },
+      {
+        "slug": "umaji-yuzu-cider-280",
+        "cells": {
+          "volume": "280ml",
+          "ingredients": "ゆず(高知県産)、はちみつ、果糖ぶどう糖液糖、食塩/炭酸、酸味料、甘味料(スクラロース、アセスルファムK)"
+        },
+        "source": "https://www.yuzu.or.jp/category/7/203730.html"
+      }
+    ]
   }
 }
