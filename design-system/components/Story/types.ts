@@ -22,8 +22,6 @@ export type StoryImageSpec = {
   caption: string;
   /** Optional CSS object-position value for framing crops. */
   position?: string;
-  /** Optional lightweight WebP thumbnail URL (e.g. 160w) for small circular avatars. */
-  thumbSrc?: string;
   credit: StoryImageCredit;
 };
 
