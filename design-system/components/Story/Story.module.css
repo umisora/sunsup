@@ -214,9 +214,9 @@
   --band-bg: var(--story-bg-deep);
   --band-ink: var(--story-ink-inverse);
   --band-muted: var(--story-ink-inverse-muted);
-  --band-accent: var(--story-accent);
+  --band-accent: var(--story-accent-on-deep, var(--story-accent));
   --band-border: var(--story-border-inverse);
-  --band-link: var(--story-accent);
+  --band-link: var(--story-accent-on-deep, var(--story-accent));
   background-color: var(--band-bg);
   color: var(--band-ink);
 }
@@ -431,6 +431,11 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
+.toneDeep .quote {
+  border-inline-start-color: var(--band-accent);
+  background: color-mix(in srgb, var(--story-ink-inverse) 8%, transparent);
+}
+
 .quoteText {
   margin: 0;
   font-family: var(--font-display);
@@ -544,7 +549,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--story-accent);
+  background-color: var(--story-accent-light, var(--story-accent));
   flex: none;
 }
 
@@ -608,9 +613,9 @@
 }
 
 .seasonHighlight::after {
-  background-color: var(--story-accent);
-  border-color: var(--story-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--story-accent) 26%, transparent);
+  background-color: var(--story-accent-light, var(--story-accent));
+  border-color: var(--story-accent-light, var(--story-accent));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--story-accent-light, var(--story-accent)) 26%, transparent);
 }
 
 .seasonPeriod {
@@ -643,7 +648,7 @@
   padding: 16px 18px 18px 30px;
   margin-left: 0;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--story-accent) 12%, var(--story-bg));
+  background: color-mix(in srgb, var(--story-accent-light, var(--story-accent)) 12%, var(--story-bg));
 }
 
 .seasonHighlight::after {
@@ -818,6 +823,11 @@
     gap: 20px;
   }
 
+  .seasonList[data-count="5"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
   .seasonItem {
     padding: 28px 0 0;
   }
@@ -829,6 +839,10 @@
     bottom: auto;
     width: auto;
     height: 1px;
+  }
+
+  .seasonList[data-count="5"] .seasonItem::before {
+    right: -16px;
   }
 
   .seasonItem:last-child::before {

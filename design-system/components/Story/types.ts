@@ -27,10 +27,17 @@ export type StoryImageSpec = {
   credit: StoryImageCredit;
 };
 
+export type StoryFactSegment = {
+  text: string;
+  kind: "number" | "unit";
+};
+
 export type StoryFactItem = {
   prefix?: string;
   number: string;
   suffix?: string;
+  /** Optional mixed number/unit display (e.g. "3万6千トン") when a value contains multiple numeric groups. */
+  segments?: readonly StoryFactSegment[];
   description: string;
 };
 
@@ -44,6 +51,8 @@ export type SeasonItem = {
 export type StorySourceItem = {
   label: string;
   href: string;
+  /** True when the cited URL is also a direct shop page (requires rel="sponsored"). */
+  shop?: boolean;
 };
 
 export type StoryPhotoCreditItem = {

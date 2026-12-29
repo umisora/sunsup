@@ -289,9 +289,19 @@ export function StoryFactsStrip({ items, label = "土地の数字" }: StoryFacts
       {items.map((item) => (
         <li key={`${item.prefix ?? ""}${item.number}${item.suffix ?? ""}`} className={styles.factItem}>
           <div className={styles.factValue}>
-            {item.prefix ? <span className={styles.factPrefix}>{item.prefix}</span> : null}
-            <span className={styles.factNumber}>{item.number}</span>
-            {item.suffix ? <span className={styles.factSuffix}>{item.suffix}</span> : null}
+            {item.segments ? (
+              item.segments.map((seg, index) => (
+                <span key={`${index}-${seg.text}`} className={seg.kind === "number" ? styles.factNumber : styles.factSuffix}>
+                  {seg.text}
+                </span>
+              ))
+            ) : (
+              <>
+                {item.prefix ? <span className={styles.factPrefix}>{item.prefix}</span> : null}
+                <span className={styles.factNumber}>{item.number}</span>
+                {item.suffix ? <span className={styles.factSuffix}>{item.suffix}</span> : null}
+              </>
+            )}
           </div>
           <p className={styles.factDesc}>{item.description}</p>
         </li>
@@ -312,9 +322,9 @@ export function SeasonStrip({ heading, items }: SeasonStripProps) {
       <div className={styles.seasonHeader}>
         <h3 className={styles.seasonHeading}>{heading}</h3>
       </div>
-      <ol className={styles.seasonList}>
+      <ol className={styles.seasonList} data-count={items.length}>
         {items.map((item) => (
-          <li key={item.period} className={cx(styles.seasonItem, item.highlight && styles.seasonHighlight)}>
+          <li key={`${item.period}-${item.title}`} className={cx(styles.seasonItem, item.highlight && styles.seasonHighlight)}>
             <span className={styles.seasonPeriod}>{item.period}</span>
             <p className={styles.seasonTitle}>{item.title}</p>
             <p className={styles.seasonDesc}>{item.description}</p>
@@ -352,7 +362,7 @@ export function StoryCredits({
                 href={source.href}
                 className={styles.sourceAnchor}
                 target="_blank"
-                rel="nofollow noopener noreferrer"
+                rel={source.shop ? "sponsored nofollow noopener noreferrer" : "nofollow noopener noreferrer"}
               >
                 {source.label}
               </a>
@@ -401,6 +411,7 @@ export type {
   SeasonItem,
   StoryBandTone,
   StoryFactItem,
+  StoryFactSegment,
   StoryImageCredit,
   StoryImageSpec,
   StoryPhotoCreditItem,

@@ -44,6 +44,7 @@ export {
   type SeasonItem,
   type StoryBandTone,
   type StoryFactItem,
+  type StoryFactSegment,
   type StoryImageCredit,
   type StoryImageSpec,
   type StoryPhotoCreditItem,
