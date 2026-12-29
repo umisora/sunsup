@@ -20,12 +20,14 @@ import {
   TableShelf,
   Text,
   Tile,
+  TopStories,
   VenueLink,
 } from "@/design-system";
 import { VisitHero } from "@/design-system/components/VisitHero/VisitHero";
 import { TABLE_CAST } from "@/design-system/components/TableArrival/cast";
 import { categorySummaries, getDrink, loadDrinks, officeEntries, seasonalPicks, seasonOf } from "@/lib/drinks";
 import { SCENES, scenePath } from "@/lib/scenes";
+import { topStoryShowcase } from "@/lib/stories";
 import { DEFAULT_STORY_ID, STORIES, storyById, type Daypart, type Season } from "@/lib/visit";
 import { HOME_TITLE, SITE_DESCRIPTION } from "@/design-system/brand";
 import { jsonLdText, siteJsonLd } from "@/lib/jsonld";
@@ -109,6 +111,7 @@ assertVisitCatalog();
 export default function HomePage() {
   const total = loadDrinks().length;
   const season = seasonalPicks(seasonOf(new Date()), 8);
+  const stories = topStoryShowcase();
 
   return (
     <Motion>
@@ -125,6 +128,7 @@ export default function HomePage() {
             オフィスの飲み会を見る
           </JourneyCta>
         }
+        afterHero={<TopStories featured={stories.featured} others={stories.others} />}
       />
 
       <TableShelf />

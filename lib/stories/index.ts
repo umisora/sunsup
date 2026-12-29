@@ -1,5 +1,5 @@
 import type { StoryImageSpec } from "@/design-system";
-import { producerPath } from "../producers";
+import { getProducer, producerPath } from "../producers";
 import { AOREN_STORY_DATA } from "./aoren";
 import { DYDO_STORY_DATA } from "./dydo";
 import { EHIME_INRYO_STORY_DATA } from "./ehime-inryo";
@@ -66,6 +66,79 @@ export function storyForProducer(slug: string): ProducerStoryMeta | null {
 
 export function storyPageForProducer(slug: string): MakerStoryData | null {
   return STORY_PAGES_BY_SLUG[slug] ?? null;
+}
+
+export type TopStoryCard = {
+  slug: string;
+  href: string;
+  makerName: string;
+  title: string;
+  readLabel: string;
+  image: StoryImageSpec;
+};
+
+export type TopStoryLink = {
+  slug: string;
+  href: string;
+  name: string;
+};
+
+type FeaturedStorySpec = {
+  slug: string;
+  makerName?: string;
+  readName?: string;
+};
+
+const TOP_FEATURED_STORIES: readonly FeaturedStorySpec[] = [
+  { slug: "umaji", makerName: "馬路村農協", readName: "馬路村" },
+  { slug: "ehime-inryo" },
+  { slug: "aoren" },
+];
+
+const TOP_OTHER_STORIES: readonly { slug: string; useShortPlace?: boolean }[] = [
+  { slug: "kimino" },
+  { slug: "ringo-work" },
+  { slug: "kimura" },
+  { slug: "tominaga" },
+  { slug: "dydo", useShortPlace: true },
+  { slug: "kirin" },
+  { slug: "pokka-sapporo" },
+];
+
+/** Featured maker story cards and remaining maker links for the top page section. */
+export function topStoryShowcase(): { featured: readonly TopStoryCard[]; others: readonly TopStoryLink[] } {
+  const featured: TopStoryCard[] = TOP_FEATURED_STORIES.map((spec) => {
+    const story = STORY_PAGES_BY_SLUG[spec.slug];
+    const producer = getProducer(spec.slug);
+    if (!story || !producer) {
+      throw new Error(`top story missing for slug: ${spec.slug}`);
+    }
+    const makerName = spec.makerName ?? producer.name;
+    const readName = spec.readName ?? producer.name;
+    return {
+      slug: story.place,
+      href: producerPath({ slug: story.place }),
+      makerName,
+      title: story.hero.title,
+      readLabel: `${readName}の話を読む`,
+      image: story.heroImage,
+    };
+  });
+
+  const others: TopStoryLink[] = TOP_OTHER_STORIES.map((spec) => {
+    const story = STORY_PAGES_BY_SLUG[spec.slug];
+    const producer = getProducer(spec.slug);
+    if (!story || !producer) {
+      throw new Error(`top story link missing for slug: ${spec.slug}`);
+    }
+    return {
+      slug: story.place,
+      href: producerPath({ slug: story.place }),
+      name: spec.useShortPlace ? story.shortPlace : producer.name,
+    };
+  });
+
+  return { featured, others };
 }
 
 export type { MakerStoryData, StoryBlock, StoryOgImage, StorySectionBand } from "./types";

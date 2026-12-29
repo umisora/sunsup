@@ -17,6 +17,7 @@ type VisitHeroProps = {
   aside?: ReactNode;
   title: ReactNode;
   actions?: ReactNode;
+  afterHero?: ReactNode;
 };
 
 function requireStory(id: string): VisitStory {
@@ -118,7 +119,7 @@ function heroDrinks(drinks: readonly PickedDrink[]): HeroTableDrink[] {
 }
 
 /** Home hero whose story and stills can change after the static default has painted. */
-export function VisitHero({ labelledBy, initialId, aside, title, actions }: VisitHeroProps) {
+export function VisitHero({ labelledBy, initialId, aside, title, actions, afterHero }: VisitHeroProps) {
   const [page, setPage] = useState<PickedStory[] | null>(null);
   const [broken, setBroken] = useState<readonly string[]>([]);
   const [extras, setExtras] = useState<readonly PickedDrink[]>([]);
@@ -246,6 +247,7 @@ export function VisitHero({ labelledBy, initialId, aside, title, actions }: Visi
           </Fragment>
         </Text>
       </HeroStage>
+      {afterHero}
       {more.map((item) => {
         const extra = storyById(item.id);
         if (!extra) {
