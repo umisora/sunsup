@@ -157,3 +157,80 @@
     }
   }
 }
+
+/*
+  Story surface theming (v2).
+  The catalog surface (:root) stays calm daylight paper/linen/ink.
+  Story pages wrap their article in data-surface="story" and data-place="<slug>",
+  overriding semantic tokens locally while keeping header, footer and typography unified.
+*/
+@layer themes {
+  [data-surface="story"] {
+    --story-bg: #f8f7f2;
+    --story-bg-tint: #eef3ec;
+    --story-bg-deep: #1e3a2f;
+    --story-ink: #1f2421;
+    --story-ink-muted: #556058;
+    --story-ink-inverse: #f8f7f2;
+    --story-ink-inverse-muted: #c9d5cd;
+    --story-accent: #e5a91a;
+    --story-accent-text: #8c6200;
+    --story-water: #2d6b7e;
+    --story-border: color-mix(in srgb, var(--story-ink) 14%, transparent);
+    --story-border-inverse: color-mix(in srgb, var(--story-ink-inverse) 22%, transparent);
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(18 32 26 / 0.8) 0%,
+      rgb(18 32 26 / 0.36) 48%,
+      rgb(18 32 26 / 0.08) 100%
+    );
+
+    /* Bridge shared catalog components (DrinkShowcase, Eyebrow, TextLink) onto the story surface. */
+    --surface-page: var(--story-bg);
+    --surface-raised: #ffffff;
+    --surface-sunken: var(--story-bg-tint);
+    --text-primary: var(--story-ink);
+    --text-secondary: color-mix(in srgb, var(--story-ink) 80%, var(--story-ink-muted));
+    --text-muted: var(--story-ink-muted);
+    --text-accent: var(--story-accent-text);
+    --text-accent-deep: var(--story-accent-text);
+    --text-inverse: var(--story-ink-inverse);
+    --text-inverse-muted: var(--story-ink-inverse-muted);
+    --text-link: var(--story-water);
+    --border-subtle: var(--story-border);
+    --border-default: color-mix(in srgb, var(--story-ink) 20%, transparent);
+    --border-inverse: var(--story-border-inverse);
+    --action-accent: var(--story-accent);
+    --action-focus: var(--story-water);
+    --shadow-plinth: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 0 0 1px color-mix(in srgb, var(--story-ink) 10%, transparent);
+
+    background-color: var(--story-bg);
+    color: var(--story-ink);
+  }
+
+  /* 高知県・馬路村: 魚梁瀬杉の深い緑 × 完熟ゆずの黄 × 安田川の青 × 土佐漆喰の白 */
+  [data-surface="story"][data-place="umaji"] {
+    --story-bg: #f8f7f2;
+    --story-bg-tint: #eef3ec;
+    --story-bg-deep: #1e3a2f;
+    --story-ink: #1f2421;
+    --story-ink-muted: #556058;
+    --story-ink-inverse: #f8f7f2;
+    --story-ink-inverse-muted: #c9d5cd;
+    --story-accent: #e5a91a;
+    --story-accent-text: #8c6200;
+    --story-water: #2d6b7e;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(18 32 26 / 0.86) 0%,
+      rgb(18 32 26 / 0.54) 44%,
+      rgb(18 32 26 / 0.16) 74%,
+      rgb(18 32 26 / 0.04) 100%
+    );
+  }
+
+  body:has([data-surface="story"][data-place="umaji"]) {
+    background-color: #f8f7f2;
+    background-image: none;
+  }
+}

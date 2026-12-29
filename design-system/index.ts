@@ -28,6 +28,27 @@ export { SkipLink } from "./components/SkipLink/SkipLink";
 export { SeasonStill } from "./components/SeasonStill/SeasonStill";
 export { ExternalPhoto, Photo, PreloadExternal, PreloadPhoto, StillLife } from "./components/StillLife/StillLife";
 export { StoreSlot, storeAction } from "./components/StoreSlot/StoreSlot";
+export {
+  PreloadStoryImage,
+  SeasonStrip,
+  StoryBand,
+  StoryChapterHead,
+  StoryCredits,
+  StoryFactsStrip,
+  StoryFigure,
+  StoryHero,
+  StoryProse,
+  StoryQuote,
+  StoryTheme,
+  storyStyles,
+  type SeasonItem,
+  type StoryBandTone,
+  type StoryFactItem,
+  type StoryImageCredit,
+  type StoryImageSpec,
+  type StoryPhotoCreditItem,
+  type StorySourceItem,
+} from "./components/Story/Story";
 export { Surface, type SurfaceTone } from "./components/Surface/Surface";
 export { Tile } from "./components/Tile/Tile";
 export { DisplayLines, Eyebrow, FillText, Numeral, Phrase, SoftBreak, Text, TextLink } from "./components/Text/Text";

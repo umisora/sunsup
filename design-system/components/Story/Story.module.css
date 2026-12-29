@@ -1,0 +1,866 @@
+/*
+  Story surface components (design system v2).
+  Reads semantic --story-* tokens only, never raw hex.
+  Mobile-first (390px) scaling up to wide magazine spreads (1280px).
+*/
+
+.story {
+  background-color: var(--story-bg);
+  color: var(--story-ink);
+  overflow-x: clip;
+}
+
+/* Shared editorial container widths */
+
+.wrap {
+  width: min(var(--layout-wrap), 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+}
+
+.wide {
+  width: min(960px, 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+}
+
+.proseColumn {
+  width: min(38em, 100%);
+  margin-inline: auto;
+}
+
+/* ── StoryHero ──────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 84svh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--story-bg-deep);
+  color: var(--story-ink-inverse);
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    var(--story-scrim),
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--story-bg-deep) 66%, transparent) 0%,
+      transparent 48%
+    );
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  width: min(var(--layout-wrap), 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+  padding-block: clamp(120px, 24svh, 240px) clamp(32px, 5.5vw, 68px);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--step--2);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-label);
+  color: var(--story-ink-inverse);
+  text-shadow: 0 1px 12px rgb(12 22 18 / 0.65);
+}
+
+.heroEyebrow::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--story-accent);
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6.8vw, 50px);
+  font-weight: 500;
+  font-feature-settings: var(--features-display);
+  line-height: 1.32;
+  letter-spacing: 0.05em;
+  color: var(--story-ink-inverse);
+  text-shadow: 0 2px 24px rgb(12 22 18 / 0.42);
+  text-wrap: balance;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.heroSubtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.35vw, 17px);
+  letter-spacing: 0.08em;
+  color: var(--story-ink-inverse);
+  text-shadow: 0 1px 14px rgb(12 22 18 / 0.55);
+}
+
+.heroSubtitle::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 2px;
+  background-color: var(--story-accent);
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 38em;
+  font-size: clamp(14.5px, 1.15vw, 16.5px);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--story-ink-inverse) 94%, transparent);
+  text-shadow: 0 1px 14px rgb(12 22 18 / 0.36);
+}
+
+.heroCreditBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: 10px;
+  background-color: var(--story-bg);
+  border-bottom: 1px solid var(--story-border);
+}
+
+.heroCreditInner {
+  width: min(var(--layout-wrap), 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-size: var(--step--2);
+  line-height: 1.5;
+  color: var(--story-ink-muted);
+}
+
+/* ── StoryBand ──────────────────────────────────────────────────────────── */
+
+.band {
+  position: relative;
+  padding-block: clamp(56px, 7.5vw, 104px);
+}
+
+.bandFlushTop {
+  padding-top: 0;
+}
+
+.bandDivider {
+  border-top: 1px solid var(--story-border);
+}
+
+.tonePaper {
+  --band-bg: var(--story-bg);
+  --band-ink: var(--story-ink);
+  --band-muted: var(--story-ink-muted);
+  --band-accent: var(--story-accent-text);
+  --band-border: var(--story-border);
+  --band-link: var(--story-water);
+  background-color: var(--band-bg);
+  color: var(--band-ink);
+}
+
+.toneTint {
+  --band-bg: var(--story-bg-tint);
+  --band-ink: var(--story-ink);
+  --band-muted: var(--story-ink-muted);
+  --band-accent: var(--story-accent-text);
+  --band-border: var(--story-border);
+  --band-link: var(--story-water);
+  background-color: var(--band-bg);
+  color: var(--band-ink);
+}
+
+.toneDeep {
+  --band-bg: var(--story-bg-deep);
+  --band-ink: var(--story-ink-inverse);
+  --band-muted: var(--story-ink-inverse-muted);
+  --band-accent: var(--story-accent);
+  --band-border: var(--story-border-inverse);
+  --band-link: var(--story-accent);
+  background-color: var(--band-bg);
+  color: var(--band-ink);
+}
+
+/* ── Chapter heading & editorial prose ──────────────────────────────────── */
+
+.chapterHead {
+  width: min(38em, 100%);
+  margin-inline: auto;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chapterHeadWide {
+  width: 100%;
+  max-width: none;
+}
+
+.chapterMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chapterNumber {
+  font-family: var(--font-mark);
+  font-size: clamp(28px, 3vw, 38px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--band-accent);
+}
+
+.chapterRule {
+  width: 32px;
+  height: 1px;
+  background-color: var(--band-accent);
+  opacity: 0.65;
+}
+
+.chapterKicker {
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  color: var(--band-muted);
+}
+
+.chapterTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 2.8vw, 34px);
+  font-weight: 500;
+  font-feature-settings: var(--features-display);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-heading);
+  color: var(--band-ink);
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.prose {
+  width: min(38em, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  font-size: clamp(16px, 1.05vw, 17px);
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--band-ink);
+}
+
+.prose p {
+  margin: 0;
+  line-break: strict;
+}
+
+.introProse {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.35vw, 19.5px);
+  line-height: 2.1;
+  letter-spacing: 0.06em;
+}
+
+.chapterLead {
+  width: min(38em, 100%);
+  margin: 0 0 clamp(28px, 4vw, 44px);
+  font-size: clamp(15.5px, 1.15vw, 17px);
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: var(--band-muted);
+}
+
+/* ── StoryFigure ────────────────────────────────────────────────────────── */
+
+.figure {
+  margin: 0;
+}
+
+.figureFull {
+  width: 100%;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.figureWide {
+  width: 100%;
+  margin-block: clamp(28px, 4.5vw, 52px);
+}
+
+.figureInset {
+  width: min(740px, 100% - 2 * var(--layout-gutter));
+  margin: clamp(32px, 4.5vw, 52px) auto;
+}
+
+.figureInline {
+  width: 100%;
+  margin: 0;
+}
+
+.figureFrame {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--band-ink) 8%, transparent);
+}
+
+.figureFull .figureFrame {
+  aspect-ratio: 16 / 10;
+}
+
+.figureFullBlend .figureFrame::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent 0%, var(--band-bg) 100%);
+  pointer-events: none;
+}
+
+.figureWide .figureFrame {
+  aspect-ratio: 4 / 3;
+}
+
+.figureInset .figureFrame,
+.figureInline .figureFrame {
+  border-radius: var(--radius-md);
+}
+
+.figureImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.figureCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-top: 10px;
+  font-size: var(--step--2);
+  line-height: 1.6;
+  color: var(--band-muted);
+}
+
+.figureFull .figureCaption,
+.figureWide .figureCaption {
+  width: min(960px, 100% - 2 * var(--layout-gutter));
+  margin-inline: auto;
+}
+
+.figureFull .figureCaption {
+  width: min(var(--layout-wrap), 100% - 2 * var(--layout-gutter));
+}
+
+.captionText {
+  letter-spacing: 0.04em;
+}
+
+.captionCredit {
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.88;
+}
+
+.creditLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-underline-offset: 0.25em;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.creditLink:hover {
+  opacity: 0.75;
+}
+
+/* ── StoryQuote ─────────────────────────────────────────────────────────── */
+
+.quote {
+  width: min(38em, 100%);
+  margin: clamp(32px, 4.5vw, 52px) auto;
+  padding: var(--space-4) var(--space-5);
+  border-inline-start: 3px solid var(--story-water);
+  background: color-mix(in srgb, var(--story-bg) 56%, transparent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.quoteText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 500;
+  font-feature-settings: var(--features-display);
+  line-height: 1.85;
+  letter-spacing: 0.05em;
+  color: var(--band-ink);
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.quoteFooter {
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+  color: var(--band-muted);
+}
+
+.quoteSourceLink {
+  color: var(--band-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--band-link) 45%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.quoteSourceLink:hover {
+  text-decoration-color: var(--band-link);
+}
+
+/* ── StoryFactsStrip ────────────────────────────────────────────────────── */
+
+.factsStrip {
+  width: min(960px, 100%);
+  margin: clamp(44px, 6vw, 72px) auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid color-mix(in srgb, var(--band-accent) 48%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--band-accent) 48%, transparent);
+}
+
+.factItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+}
+
+.factItem + .factItem {
+  border-top: 1px solid color-mix(in srgb, var(--band-accent) 32%, transparent);
+}
+
+.factValue {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1.1;
+}
+
+.factPrefix,
+.factSuffix {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--band-ink);
+}
+
+.factNumber {
+  font-family: var(--font-mark);
+  font-size: clamp(44px, 5vw, 62px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--band-accent);
+}
+
+.factDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  color: var(--band-muted);
+}
+
+/* ── SeasonStrip ────────────────────────────────────────────────────────── */
+
+.seasonPanel {
+  width: min(960px, 100%);
+  margin: clamp(40px, 5.5vw, 68px) auto 0;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+  background-color: var(--story-bg-tint);
+  border: 1px solid var(--story-border);
+}
+
+.seasonHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(24px, 3.5vw, 36px);
+}
+
+.seasonHeader::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--story-accent);
+  flex: none;
+}
+
+.seasonHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.9vw, 23px);
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  color: var(--story-ink);
+}
+
+.seasonList {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seasonItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0 24px 28px;
+}
+
+.seasonItem:last-child {
+  padding-bottom: 0;
+}
+
+/* Vertical timeline line on mobile */
+.seasonItem::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 0;
+  width: 1px;
+  background-color: color-mix(in srgb, var(--story-ink) 20%, transparent);
+}
+
+.seasonItem:last-child::before {
+  display: none;
+}
+
+/* Season marker dot */
+.seasonItem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--story-bg);
+  border: 2px solid var(--story-water);
+}
+
+.seasonHighlight::after {
+  background-color: var(--story-accent);
+  border-color: var(--story-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--story-accent) 26%, transparent);
+}
+
+.seasonPeriod {
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--story-accent-text);
+}
+
+.seasonTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: var(--story-ink);
+}
+
+.seasonDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--story-ink-muted);
+}
+
+.seasonHighlight,
+.seasonHighlight:last-child {
+  padding: 16px 18px 18px 30px;
+  margin-left: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--story-accent) 12%, var(--story-bg));
+}
+
+.seasonHighlight::after {
+  left: 10px;
+  top: 22px;
+}
+
+/* ── Asymmetric editorial spread (Chapter 4 on desktop) ─────────────────── */
+
+.spread {
+  width: min(1040px, 100%);
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.spreadProse {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  font-size: clamp(16px, 1.05vw, 17px);
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: var(--band-ink);
+}
+
+.spreadProse p {
+  margin: 0;
+  line-break: strict;
+}
+
+/* ── StoryCredits ───────────────────────────────────────────────────────── */
+
+.credits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.creditGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.creditHeading {
+  margin: 0;
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  color: var(--story-ink-muted);
+}
+
+.creditList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--step--1);
+  line-height: 1.7;
+  color: var(--story-ink-muted);
+}
+
+.creditRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.creditSubject {
+  font-weight: 500;
+  color: var(--story-ink);
+}
+
+.creditMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.creditNote {
+  margin: var(--space-2) 0 0;
+  font-size: var(--step--2);
+  line-height: 1.75;
+  color: var(--story-ink-muted);
+}
+
+.sourceAnchor {
+  color: var(--story-water);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--story-water) 42%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.sourceAnchor:hover {
+  text-decoration-color: var(--story-water);
+}
+
+/* ── Responsive breakpoints (768px / 960px / 1280px) ────────────────────── */
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: min(86svh, 820px);
+  }
+
+  .heroScrim {
+    background:
+      var(--story-scrim),
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--story-bg-deep) 52%, transparent) 0%,
+        color-mix(in srgb, var(--story-bg-deep) 18%, transparent) 52%,
+        transparent 76%
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--story-bg-deep) 68%, transparent) 0%,
+        transparent 52%
+      );
+  }
+
+  .heroTitle {
+    font-size: clamp(36px, 4.2vw, 52px);
+  }
+
+  .figureFull .figureFrame {
+    aspect-ratio: 21 / 10;
+    max-height: 76svh;
+  }
+
+  .figureWide {
+    width: min(960px, 100% - 2 * var(--layout-gutter));
+    margin-inline: auto;
+  }
+
+  .figureWide .figureFrame {
+    border-radius: var(--radius-md);
+  }
+
+  .figureWide .figureCaption {
+    width: 100%;
+  }
+
+  .factsStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .factItem {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .factItem:first-child {
+    padding-inline-start: 0;
+  }
+
+  .factItem:last-child {
+    padding-inline-end: 0;
+  }
+
+  .factItem + .factItem {
+    border-top: none;
+    border-inline-start: 1px solid color-mix(in srgb, var(--band-accent) 36%, transparent);
+  }
+
+  .seasonList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .seasonItem {
+    padding: 28px 0 0;
+  }
+
+  .seasonItem::before {
+    left: 0;
+    right: -20px;
+    top: 5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .seasonItem:last-child::before {
+    display: none;
+  }
+
+  .seasonItem::after {
+    left: 0;
+    top: 0;
+  }
+
+  .seasonHighlight,
+  .seasonHighlight:last-child {
+    padding: 34px 18px 18px;
+    margin: -6px -10px -10px;
+  }
+
+  .seasonHighlight::after {
+    left: 18px;
+    top: 6px;
+  }
+}
+
+@media (min-width: 960px) {
+  .spread {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(36px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .credits {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(40px, 5vw, 72px);
+  }
+}
