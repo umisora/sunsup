@@ -143,6 +143,16 @@ export function UmajiStory({ drinks, others }: UmajiStoryProps) {
               stillUrl: drink.stillUrl,
             }))}
           />
+          <div className={styles.chapterActions}>
+            <Link href="/drink/" className={styles.chapterBackBtn}>
+              <span className={styles.chapterBackIcon} aria-hidden="true">
+                <svg viewBox="0 0 24 12">
+                  <path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </span>
+              <span>ドリンク一覧にもどる</span>
+            </Link>
+          </div>
         </div>
       </StoryBand>
 

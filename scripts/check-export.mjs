@@ -539,6 +539,20 @@ for (const drink of publicDrinks) {
       fail(`${drink.slug} renders an empty ${emptyMarker}`);
     }
   }
+  if (direct && official) {
+    if (direct === official) {
+      if (html.includes("公式サイトで見る")) {
+        fail(`${drink.slug} renders duplicate 公式サイトで見る when 直販URL equals 公式URL`);
+      }
+      if (!html.includes("公式ショップで見る")) {
+        fail(`${drink.slug} is missing 公式ショップで見る when 直販URL equals 公式URL`);
+      }
+    } else {
+      if (!html.includes("公式ショップで見る") || !html.includes("公式サイトで見る")) {
+        fail(`${drink.slug} should render both 公式ショップで見る and 公式サイトで見る when URLs differ`);
+      }
+    }
+  }
   // Amazon query-string tags stay out. Rakuten uses the hb.afl wrapper from
   // lib/rakuten-affiliate.ts, which does not use tag=. rel=sponsored is checked
   // in scripts/check-shop-links.mjs.

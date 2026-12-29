@@ -1,5 +1,82 @@
 /* Page-level layout touches specific to /maker/umaji/ closing links. */
 
+.chapterActions {
+  display: flex;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.chapterBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 6px 24px 6px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--story-bg-deep);
+  color: var(--story-ink-inverse);
+  font-size: var(--step-small);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -16px rgb(18 32 26 / 0.65);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.chapterBackBtn:hover,
+.chapterBackBtn:focus-visible {
+  background-color: color-mix(in srgb, var(--story-bg-deep) 88%, #000000);
+}
+
+.chapterBackBtn:focus-visible {
+  outline: 2px solid var(--story-water);
+  outline-offset: 3px;
+}
+
+.chapterBackIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--story-accent);
+  color: var(--story-ink);
+  transition: transform 280ms var(--ease-out);
+}
+
+.chapterBackIcon svg {
+  width: 16px;
+  height: 8px;
+  transform: scaleX(-1);
+}
+
+.chapterBackBtn:hover .chapterBackIcon,
+.chapterBackBtn:focus-visible .chapterBackIcon {
+  transform: translateX(-3px);
+}
+
+@media (max-width: 767px) {
+  .chapterBackBtn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapterBackBtn,
+  .chapterBackIcon {
+    transition: none;
+  }
+
+  .chapterBackBtn:hover .chapterBackIcon,
+  .chapterBackBtn:focus-visible .chapterBackIcon {
+    transform: none;
+  }
+}
+
 .othersSection {
   margin-top: clamp(44px, 6vw, 72px);
   padding-top: clamp(36px, 5vw, 56px);

@@ -21,6 +21,8 @@ import {
   StillLife,
   StoreDock,
   StoreSlot,
+  StoryBanner,
+  StoryFloat,
   storeAction,
   TableCard,
   TableShelf,
@@ -49,6 +51,7 @@ import { drinkFacts } from "@/lib/drink-facts";
 import { drinkCompare, servingGuide } from "@/lib/drink-guide";
 import { CompareTableBlock, ServingGuideBlock } from "@/components/DrinkGuide";
 import { producerForDrink } from "@/lib/producers";
+import { storyForProducer } from "@/lib/stories";
 import { ProducerNote } from "@/components/ProducerNote";
 import { drinkNoindex, indexScopeMode } from "@/lib/index-scope";
 import { drinkJsonLd, jsonLdText } from "@/lib/jsonld";
@@ -136,6 +139,7 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
   const tags = tagsForDrink(drink.slug).map((tag) => ({ href: tag.path, label: tag.title }));
   const facts = drinkFacts(drink.slug);
   const producer = producerForDrink(drink.slug);
+  const producerStory = producer ? storyForProducer(producer.producer.slug) : null;
   const guide = servingGuide(drink.slug);
   const compare = drinkCompare(drink.slug);
   const folio = `No. ${String(catalogNumber(drink)).padStart(3, "0")} / ${loadDrinks().length}`;
@@ -193,7 +197,18 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
         </Section>
       ) : null}
 
-      {producer ? (
+      {producerStory ? (
+        <Section space="md" labelledBy="producer-title">
+          <StoryBanner
+            id="producer-title"
+            place={producerStory.slug}
+            href={producerStory.href}
+            title={producerStory.title}
+            buttonLabel={`${producerStory.shortPlace}の話を読む`}
+            image={producerStory.heroImage}
+          />
+        </Section>
+      ) : producer ? (
         <Section space="md" labelledBy="producer-title">
           <ProducerNote
             id="producer-title"
@@ -284,6 +299,15 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
 
       {primary ? (
         <StoreDock name={drink.name} href={primary.href} action={storeAction(primary)} anchorId="store-row" sponsored={isShopRow(primary, rows)} />
+      ) : null}
+
+      {producerStory ? (
+        <StoryFloat
+          place={producerStory.slug}
+          href={producerStory.href}
+          label={`${producerStory.shortPlace}の話`}
+          image={producerStory.heroImage}
+        />
       ) : null}
     </Motion>
   );
