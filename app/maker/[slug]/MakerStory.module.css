@@ -1,4 +1,4 @@
-/* Page-level layout touches specific to /maker/umaji/ closing links. */
+/* Page-level layout touches shared by /maker/<slug>/ story-surface pages. */
 
 .chapterActions {
   display: flex;

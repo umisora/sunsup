@@ -1,6 +1,11 @@
 import type { StoryImageSpec } from "@/design-system";
 import { producerPath } from "../producers";
-import { UMAJI_PHOTOS, UMAJI_STORY } from "./umaji";
+import { AOREN_STORY_DATA } from "./aoren";
+import { EHIME_INRYO_STORY_DATA } from "./ehime-inryo";
+import { KIMINO_STORY_DATA } from "./kimino";
+import { RINGO_WORK_STORY_DATA } from "./ringo-work";
+import type { MakerStoryData } from "./types";
+import { UMAJI_STORY_DATA } from "./umaji";
 
 export type ProducerStoryMeta = {
   /** Matches Producer.slug and [data-place="<slug>"] in themes.css. */
@@ -15,20 +20,42 @@ export type ProducerStoryMeta = {
   href: string;
 };
 
+const ALL_STORY_PAGES: readonly MakerStoryData[] = [
+  EHIME_INRYO_STORY_DATA,
+  KIMINO_STORY_DATA,
+  AOREN_STORY_DATA,
+  RINGO_WORK_STORY_DATA,
+  UMAJI_STORY_DATA,
+];
+
+const STORY_PAGES_BY_SLUG: Readonly<Record<string, MakerStoryData>> = Object.fromEntries(
+  ALL_STORY_PAGES.map((story) => [story.place, story]),
+);
+
+function toStoryMeta(story: MakerStoryData): ProducerStoryMeta {
+  return {
+    slug: story.place,
+    shortPlace: story.shortPlace,
+    title: story.hero.title,
+    heroImage: story.heroImage,
+    href: producerPath({ slug: story.place }),
+  };
+}
+
 /**
  * Makers whose /maker/<slug>/ page runs on the story surface (data-surface="story").
  * Adding a new maker here automatically enables cross-link banners and floating pills on its drink pages.
  */
-export const PRODUCER_STORIES: Readonly<Record<string, ProducerStoryMeta>> = {
-  umaji: {
-    slug: UMAJI_STORY.place,
-    shortPlace: UMAJI_STORY.shortPlace,
-    title: UMAJI_STORY.hero.title,
-    heroImage: UMAJI_PHOTOS.valley,
-    href: producerPath({ slug: UMAJI_STORY.place }),
-  },
-};
+export const PRODUCER_STORIES: Readonly<Record<string, ProducerStoryMeta>> = Object.fromEntries(
+  ALL_STORY_PAGES.map((story) => [story.place, toStoryMeta(story)]),
+);
 
 export function storyForProducer(slug: string): ProducerStoryMeta | null {
   return PRODUCER_STORIES[slug] ?? null;
 }
+
+export function storyPageForProducer(slug: string): MakerStoryData | null {
+  return STORY_PAGES_BY_SLUG[slug] ?? null;
+}
+
+export type { MakerStoryData, StoryBlock, StoryOgImage, StorySectionBand } from "./types";

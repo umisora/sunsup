@@ -5,6 +5,7 @@ import type {
   StoryPhotoCreditItem,
   StorySourceItem,
 } from "@/design-system";
+import type { MakerStoryData } from "./types";
 
 const WIDTHS = [640, 960, 1280, 1600] as const;
 const R_TSUSHIN_URL = "https://www.r-tsushin.com/people/pioneer/mochifumi_totani/";
@@ -257,3 +258,97 @@ export const UMAJI_STORY = {
   derivativeNotice:
     "※CC BY-SA ライセンスの写真（千本山・段々畑・雨露をまとったゆず）はリサイズおよび WebP 変換を行って掲載しており、加工画像にもそれぞれ同一のライセンス（CC BY-SA 3.0 / CC BY-SA 4.0）が適用されます。",
 } as const;
+
+export const UMAJI_STORY_DATA: MakerStoryData = {
+  place: UMAJI_STORY.place,
+  shortPlace: UMAJI_STORY.shortPlace,
+  heroImage: UMAJI_PHOTOS.valley,
+  ogImage: UMAJI_OG_IMAGE,
+  hero: UMAJI_STORY.hero,
+  bands: [
+    {
+      tone: "paper",
+      label: "導入",
+      blocks: [{ kind: "prose", variant: "intro", paragraphs: UMAJI_STORY.intro }],
+    },
+    {
+      tone: "deep",
+      labelledBy: "umaji-chapter-1",
+      flushTop: true,
+      blocks: [
+        { kind: "figure", image: UMAJI_PHOTOS.senbonyama, layout: "full", blendBottom: true },
+        {
+          kind: "chapterHead",
+          id: "umaji-chapter-1",
+          number: UMAJI_STORY.chapter1.number,
+          title: UMAJI_STORY.chapter1.title,
+        },
+        { kind: "prose", paragraphs: UMAJI_STORY.chapter1.paragraphs },
+        { kind: "facts", items: UMAJI_STORY.chapter1.facts },
+      ],
+    },
+    {
+      tone: "tint",
+      labelledBy: "umaji-chapter-2",
+      blocks: [
+        {
+          kind: "chapterHead",
+          id: "umaji-chapter-2",
+          number: UMAJI_STORY.chapter2.number,
+          title: UMAJI_STORY.chapter2.title,
+        },
+        { kind: "figure", image: UMAJI_PHOTOS.terraced, layout: "wide", aspectRatio: "16 / 10" },
+        { kind: "prose", paragraphs: UMAJI_STORY.chapter2.beforeQuote },
+        { kind: "quote", ...UMAJI_STORY.chapter2.quote },
+        { kind: "prose", paragraphs: UMAJI_STORY.chapter2.afterQuote },
+      ],
+    },
+    {
+      tone: "paper",
+      labelledBy: "umaji-chapter-3",
+      blocks: [
+        {
+          kind: "chapterHead",
+          id: "umaji-chapter-3",
+          number: UMAJI_STORY.chapter3.number,
+          title: UMAJI_STORY.chapter3.title,
+        },
+        { kind: "figure", image: UMAJI_PHOTOS.nishikawa, layout: "wide", aspectRatio: "3 / 2" },
+        { kind: "prose", paragraphs: UMAJI_STORY.chapter3.beforeInset },
+        { kind: "figure", image: UMAJI_PHOTOS.raindrops, layout: "inset", aspectRatio: "4 / 3" },
+        { kind: "prose", paragraphs: UMAJI_STORY.chapter3.afterInset },
+        { kind: "seasons", heading: UMAJI_STORY.chapter3.seasonHeading, items: UMAJI_STORY.chapter3.seasons },
+      ],
+    },
+    {
+      tone: "tint",
+      labelledBy: "umaji-chapter-4",
+      blocks: [
+        {
+          kind: "chapterHead",
+          id: "umaji-chapter-4",
+          number: UMAJI_STORY.chapter4.number,
+          title: UMAJI_STORY.chapter4.title,
+        },
+        { kind: "prose", paragraphs: UMAJI_STORY.chapter4.beforeQuote },
+        { kind: "quote", ...UMAJI_STORY.chapter4.quote },
+        {
+          kind: "spread",
+          paragraphs: UMAJI_STORY.chapter4.afterQuote,
+          image: UMAJI_PHOTOS.sunlight,
+          aspectRatio: "3 / 2",
+        },
+      ],
+    },
+  ],
+  drinksChapter: {
+    number: UMAJI_STORY.chapter5.number,
+    title: UMAJI_STORY.chapter5.title,
+    lead: UMAJI_STORY.chapter5.lead,
+    showcaseLabel: "馬路村農業協同組合のドリンク",
+    columns: 3,
+  },
+  sources: UMAJI_STORY.sources,
+  photoCredits: UMAJI_STORY.photoCredits,
+  derivativeNotice: UMAJI_STORY.derivativeNotice,
+};
