@@ -23,6 +23,7 @@ const PRODUCT = "https://product.rakuten.co.jp/shop/item/";
 const SEARCH = "https://search.rakuten.co.jp/search/mall/yuzu/?s=2&sid=1";
 const AMAZON = "https://www.amazon.co.jp/dp/B079QW8R2R";
 const DIRECT = "https://jp.kimino.com/products/yuzu-drink-product-title";
+const OFFICIAL = "https://jp.kimino.com/pages/yuzu";
 const OTHER_RAKUTEN = "https://item.rakuten.co.jp/misonoya/b16-4/";
 
 function wrapped(original: string): string {
@@ -65,7 +66,7 @@ const drink: Drink = {
   look: "見た目",
   size: "サイズ",
   taste: "味",
-  officialUrl: DIRECT,
+  officialUrl: OFFICIAL,
   amazonUrl: AMAZON,
   rakutenUrl: ITEM,
   directUrl: DIRECT,
@@ -82,7 +83,17 @@ expect(href("Amazon") === AMAZON, "storeRows leaves Amazon alone");
 expect(href("楽天") === wrapped(ITEM), "storeRows wraps the Rakuten column");
 expect(href("公式ショップ") === DIRECT, "storeRows leaves a direct shop alone");
 expect(href("その他の通販") === wrapped(OTHER_RAKUTEN), "storeRows wraps a Rakuten URL filed under another store");
-expect(href("公式") === DIRECT, "storeRows leaves the brand site alone");
+expect(href("公式") === OFFICIAL, "storeRows leaves the brand site alone when it differs from the direct shop");
+
+const sameOfficialRows = storeRows({ ...drink, officialUrl: DIRECT });
+expect(
+  sameOfficialRows.some((row) => row.label === "公式ショップ" && row.href === DIRECT),
+  "storeRows keeps the direct shop when directUrl and officialUrl match",
+);
+expect(
+  !sameOfficialRows.some((row) => row.label === "公式"),
+  "storeRows drops the duplicate official row when directUrl and officialUrl match",
+);
 
 const map = outLinkMap(drink.slug, rows);
 expect(map.slug === "sample", "the click map keeps the drink slug");

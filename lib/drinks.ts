@@ -756,14 +756,16 @@ export function storeRows(drink: Drink): StoreRow[] {
   if (drink.rakutenUrl) {
     rows.push({ label: "楽天", href: rakutenAffiliateUrl(drink.rakutenUrl), text: "楽天" });
   }
-  if (drink.directUrl) {
-    rows.push({ label: "公式ショップ", href: rakutenAffiliateUrl(drink.directUrl), text: "公式ショップ" });
+  const directHref = drink.directUrl ? rakutenAffiliateUrl(drink.directUrl) : "";
+  if (directHref) {
+    rows.push({ label: "公式ショップ", href: directHref, text: "公式ショップ" });
   }
   if (drink.otherUrl) {
     rows.push({ label: "その他の通販", href: rakutenAffiliateUrl(drink.otherUrl), text: otherStoreText(drink.otherUrl) });
   }
-  if (drink.officialUrl) {
-    rows.push({ label: "公式", href: rakutenAffiliateUrl(drink.officialUrl), text: "公式サイト" });
+  const officialHref = drink.officialUrl ? rakutenAffiliateUrl(drink.officialUrl) : "";
+  if (officialHref && officialHref !== directHref) {
+    rows.push({ label: "公式", href: officialHref, text: "公式サイト" });
   }
   return rows;
 }
