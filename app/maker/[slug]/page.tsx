@@ -19,6 +19,8 @@ import { drinkNoindex } from "@/lib/index-scope";
 import { drinkItemList, jsonLdText, routeJsonLd } from "@/lib/jsonld";
 import { getDrink, loadDrinks, SITE_ORIGIN, type Drink } from "@/lib/drinks";
 import { getProducer, PRODUCERS, producerDrinks, producerPath, type Producer } from "@/lib/producers";
+import { UMAJI_OG_IMAGE } from "@/lib/stories/umaji";
+import { UmajiStory } from "./UmajiStory";
 import styles from "./page.module.css";
 
 type ProducerPageProps = {
@@ -38,6 +40,12 @@ export async function generateMetadata({ params }: ProducerPageProps): Promise<M
   }
   const path = producerPath(producer);
   const still = getDrink(producer.heroSlugs[0] ?? "")?.stillUrl;
+  const ogImages =
+    producer.slug === "umaji"
+      ? [{ url: UMAJI_OG_IMAGE.url, width: UMAJI_OG_IMAGE.width, height: UMAJI_OG_IMAGE.height, alt: UMAJI_OG_IMAGE.alt }]
+      : still
+        ? [{ url: still, alt: producer.name }]
+        : [{ url: "/og/stylish.jpg", width: 1200, height: 630, alt: `${SITE_NAME} ${producer.metaTitle}` }];
   return {
     title: producer.metaTitle,
     description: producer.description,
@@ -49,9 +57,7 @@ export async function generateMetadata({ params }: ProducerPageProps): Promise<M
       siteName: SITE_NAME,
       locale: "ja_JP",
       type: "article",
-      images: still
-        ? [{ url: still, alt: producer.name }]
-        : [{ url: "/og/stylish.jpg", width: 1200, height: 630, alt: `${SITE_NAME} ${producer.metaTitle}` }],
+      images: ogImages,
     },
   };
 }
@@ -84,10 +90,22 @@ export default async function ProducerPage({ params }: ProducerPageProps) {
     notFound();
   }
   const drinks = producerDrinks(producer, loadDrinks(), (slug) => !drinkNoindex(slug));
+  const others = PRODUCERS.filter((other) => other.slug !== producer.slug);
+
+  if (producer.slug === "umaji") {
+    return (
+      <Motion>
+        {producerJsonLd(producer).map((data, index) => (
+          <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(data) }} />
+        ))}
+        <UmajiStory drinks={drinks} others={others} />
+      </Motion>
+    );
+  }
+
   const heroes = producer.heroSlugs
     .map(getDrink)
     .filter((drink): drink is Drink => drink !== undefined && Boolean(drink.stillUrl));
-  const others = PRODUCERS.filter((other) => other.slug !== producer.slug);
 
   return (
     <Motion>
