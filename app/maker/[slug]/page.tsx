@@ -19,8 +19,8 @@ import { drinkNoindex } from "@/lib/index-scope";
 import { drinkItemList, jsonLdText, routeJsonLd } from "@/lib/jsonld";
 import { getDrink, loadDrinks, SITE_ORIGIN, type Drink } from "@/lib/drinks";
 import { getProducer, PRODUCERS, producerDrinks, producerPath, type Producer } from "@/lib/producers";
-import { UMAJI_OG_IMAGE } from "@/lib/stories/umaji";
-import { UmajiStory } from "./UmajiStory";
+import { storyPageForProducer } from "@/lib/stories";
+import { MakerStory } from "./MakerStory";
 import styles from "./page.module.css";
 
 type ProducerPageProps = {
@@ -39,13 +39,13 @@ export async function generateMetadata({ params }: ProducerPageProps): Promise<M
     return { title: "このページはありません" };
   }
   const path = producerPath(producer);
+  const story = storyPageForProducer(producer.slug);
   const still = getDrink(producer.heroSlugs[0] ?? "")?.stillUrl;
-  const ogImages =
-    producer.slug === "umaji"
-      ? [{ url: UMAJI_OG_IMAGE.url, width: UMAJI_OG_IMAGE.width, height: UMAJI_OG_IMAGE.height, alt: UMAJI_OG_IMAGE.alt }]
-      : still
-        ? [{ url: still, alt: producer.name }]
-        : [{ url: "/og/stylish.jpg", width: 1200, height: 630, alt: `${SITE_NAME} ${producer.metaTitle}` }];
+  const ogImages = story
+    ? [{ url: story.ogImage.url, width: story.ogImage.width, height: story.ogImage.height, alt: story.ogImage.alt }]
+    : still
+      ? [{ url: still, alt: producer.name }]
+      : [{ url: "/og/stylish.jpg", width: 1200, height: 630, alt: `${SITE_NAME} ${producer.metaTitle}` }];
   return {
     title: producer.metaTitle,
     description: producer.description,
@@ -92,13 +92,14 @@ export default async function ProducerPage({ params }: ProducerPageProps) {
   const drinks = producerDrinks(producer, loadDrinks(), (slug) => !drinkNoindex(slug));
   const others = PRODUCERS.filter((other) => other.slug !== producer.slug);
 
-  if (producer.slug === "umaji") {
+  const story = storyPageForProducer(producer.slug);
+  if (story) {
     return (
       <Motion>
         {producerJsonLd(producer).map((data, index) => (
           <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(data) }} />
         ))}
-        <UmajiStory drinks={drinks} others={others} />
+        <MakerStory story={story} drinks={drinks} others={others} />
       </Motion>
     );
   }

@@ -15,6 +15,8 @@
     --story-ink-inverse: #f8f7f2;
     --story-ink-inverse-muted: #c9d5cd;
     --story-accent: #e5a91a;
+    --story-accent-on-deep: #e5a91a;
+    --story-accent-light: #e5a91a;
     --story-accent-text: #8c6200;
     --story-water: #2d6b7e;
     --story-border: color-mix(in srgb, var(--story-ink) 14%, transparent);
@@ -61,6 +63,8 @@
     --story-ink-inverse: #f8f7f2;
     --story-ink-inverse-muted: #c9d5cd;
     --story-accent: #e5a91a;
+    --story-accent-on-deep: #e5a91a;
+    --story-accent-light: #e5a91a;
     --story-accent-text: #8c6200;
     --story-water: #2d6b7e;
     --story-scrim: linear-gradient(
@@ -72,8 +76,116 @@
     );
   }
 
+  /* 愛媛県・えひめ飲料: 段々畑の深い緑 × 完熟みかんの橙 × 宇和海の青 × 冬晴れの光 */
+  [data-place="ehime-inryo"] {
+    --story-bg: #fbf8f2;
+    --story-bg-tint: #fbeeda;
+    --story-bg-deep: #1f3d3a;
+    --story-ink: #1f2421;
+    --story-ink-muted: #565e5a;
+    --story-ink-inverse: #fbf8f2;
+    --story-ink-inverse-muted: #c8d5d2;
+    --story-accent: #f08a24;
+    --story-accent-on-deep: #f6b15a;
+    --story-accent-light: #f08a24;
+    --story-accent-text: #9a4e06;
+    --story-water: #2c6e8f;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(18 36 34 / 0.86) 0%,
+      rgb(18 36 34 / 0.54) 44%,
+      rgb(18 36 34 / 0.16) 74%,
+      rgb(18 36 34 / 0.04) 100%
+    );
+  }
+
+  /* 日本の果樹園・KIMINO: 夕空の深い藍 × 桃の花のピンク × 和歌山の海の青 × あたたかい白 */
+  [data-place="kimino"] {
+    --story-bg: #fbfaf7;
+    --story-bg-tint: #f6eef0;
+    --story-bg-deep: #233a4a;
+    --story-ink: #1f2421;
+    --story-ink-muted: #555d62;
+    --story-ink-inverse: #fbfaf7;
+    --story-ink-inverse-muted: #c9d4dc;
+    --story-accent: #e58aa0;
+    --story-accent-on-deep: #f2a9b8;
+    --story-accent-light: #e58aa0;
+    --story-accent-text: #a8435e;
+    --story-water: #2f6f8f;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(20 34 44 / 0.86) 0%,
+      rgb(20 34 44 / 0.54) 44%,
+      rgb(20 34 44 / 0.16) 74%,
+      rgb(20 34 44 / 0.04) 100%
+    );
+  }
+
+  /* 青森県弘前市・JAアオレン: りんごの葉の深い緑 × ふじの赤・熟し黄 × 岩木川の青 × 雪明かり */
+  [data-place="aoren"] {
+    --story-bg: #f8f8f4;
+    --story-bg-tint: #eef3ea;
+    --story-bg-deep: #1f3a2a;
+    --story-ink: #1f2421;
+    --story-ink-muted: #545f57;
+    --story-ink-inverse: #f8f8f4;
+    --story-ink-inverse-muted: #c8d5cc;
+    --story-accent: #f2c14e;
+    --story-accent-on-deep: #f2c14e;
+    --story-accent-light: #c8323a;
+    --story-accent-text: #a3242c;
+    --story-water: #2f5f8a;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(18 34 24 / 0.86) 0%,
+      rgb(18 34 24 / 0.54) 44%,
+      rgb(18 34 24 / 0.16) 74%,
+      rgb(18 34 24 / 0.04) 100%
+    );
+  }
+
+  /* 青森県板柳町・りんごワーク研究所: 紅玉の深い紅 × りんごの赤 × 岩木川の青緑 × 果肉の白 */
+  [data-place="ringo-work"] {
+    --story-bg: #fbf7f1;
+    --story-bg-tint: #f6ebdd;
+    --story-bg-deep: #3a2a2e;
+    --story-ink: #1f2421;
+    --story-ink-muted: #605658;
+    --story-ink-inverse: #fbf7f1;
+    --story-ink-inverse-muted: #d7cbcf;
+    --story-accent: #f2a39a;
+    --story-accent-on-deep: #f2a39a;
+    --story-accent-light: #d9534f;
+    --story-accent-text: #a3332f;
+    --story-water: #3c6e71;
+    --story-scrim: linear-gradient(
+      to top,
+      rgb(36 24 28 / 0.86) 0%,
+      rgb(36 24 28 / 0.54) 44%,
+      rgb(36 24 28 / 0.16) 74%,
+      rgb(36 24 28 / 0.04) 100%
+    );
+  }
+
   body:has(article[data-surface="story"]) {
     background-color: #f8f7f2;
     background-image: none;
+  }
+
+  body:has(article[data-surface="story"][data-place="ehime-inryo"]) {
+    background-color: #fbf8f2;
+  }
+
+  body:has(article[data-surface="story"][data-place="kimino"]) {
+    background-color: #fbfaf7;
+  }
+
+  body:has(article[data-surface="story"][data-place="aoren"]) {
+    background-color: #f8f8f4;
+  }
+
+  body:has(article[data-surface="story"][data-place="ringo-work"]) {
+    background-color: #fbf7f1;
   }
 }
