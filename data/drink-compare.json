@@ -3559,5 +3559,572 @@
         "source": "https://www.ehime-inryo.co.jp/products/pure-juice/112810.html"
       }
     ]
+  },
+  "kobe-chabo-oolong-185": {
+    "heading": "ほかの烏龍茶と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kobe-chabo-oolong-185",
+        "cells": {
+          "volume": "185g",
+          "ingredients": "烏龍茶（中国）/ビタミンC"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=781"
+      },
+      {
+        "slug": "suntory-oolong-340",
+        "cells": {
+          "volume": "340g",
+          "ingredients": "烏龍茶（中国福建省）／ビタミンＣ"
+        },
+        "source": "https://products.suntory.co.jp/d/4901777004825/"
+      },
+      {
+        "slug": "pom-kuro-oolong",
+        "cells": {
+          "volume": "500ml",
+          "ingredients": "烏龍茶（中国）／ビタミンC"
+        },
+        "source": "https://www.ehime-inryo.co.jp/products/etc/136820.html"
+      }
+    ]
+  },
+  "swan-ramune": {
+    "heading": "ほかの友桝飲料の炭酸と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "swan-ramune",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+          "calories": "38kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/swan-kramune-200-30"
+      },
+      {
+        "slug": "swan-cider",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "砂糖(国内製造)/炭酸、香料、酸味料",
+          "calories": "38kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/swan-330-24"
+      },
+      {
+        "slug": "tomomasu-melon",
+        "cells": {
+          "volume": "300ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、香料、酸味料",
+          "calories": "52kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/kajitsu-msk-24"
+      }
+    ]
+  },
+  "kobe-las-cola-350": {
+    "heading": "神戸居留地の炭酸と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kobe-las-cola-350",
+        "cells": {
+          "volume": "350ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、カラメル色素、酸味料、甘味料（アセスルファムK、スクラロース）、香料、カフェイン"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=705"
+      },
+      {
+        "slug": "kobe-las-lemonlime-350",
+        "cells": {
+          "volume": "350ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、酸味料、甘味料（アセスルファムK、スクラロース）、香料"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=701"
+      },
+      {
+        "slug": "kobe-cider-250",
+        "cells": {
+          "volume": "250ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、酸味料、ビタミンC、甘味料（アセスルファムK、スクラロース）、香料"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=695"
+      }
+    ]
+  },
+  "kobe-las-lemonlime-350": {
+    "heading": "神戸居留地の炭酸と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kobe-las-lemonlime-350",
+        "cells": {
+          "volume": "350ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、酸味料、甘味料（アセスルファムK、スクラロース）、香料"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=701"
+      },
+      {
+        "slug": "kobe-las-cola-350",
+        "cells": {
+          "volume": "350ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、カラメル色素、酸味料、甘味料（アセスルファムK、スクラロース）、香料、カフェイン"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=705"
+      },
+      {
+        "slug": "kobe-cider-250",
+        "cells": {
+          "volume": "250ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、酸味料、ビタミンC、甘味料（アセスルファムK、スクラロース）、香料"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=695"
+      }
+    ]
+  },
+  "kobe-cider-250": {
+    "heading": "ほかの炭酸と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "kobe-cider-250",
+        "cells": {
+          "volume": "250ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、酸味料、ビタミンC、甘味料（アセスルファムK、スクラロース）、香料",
+          "calories": "19kcal（100mlあたり）"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=695"
+      },
+      {
+        "slug": "kobe-las-lemonlime-350",
+        "cells": {
+          "volume": "350ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、酸味料、甘味料（アセスルファムK、スクラロース）、香料"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=701"
+      },
+      {
+        "slug": "kobe-las-cola-350",
+        "cells": {
+          "volume": "350ml",
+          "ingredients": "果糖ぶどう糖液糖（国内製造）/炭酸、カラメル色素、酸味料、甘味料（アセスルファムK、スクラロース）、香料、カフェイン"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=705"
+      },
+      {
+        "slug": "swan-ramune",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+          "calories": "38kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/swan-kramune-200-30"
+      }
+    ]
+  },
+  "picnic-ichigo-ole-200": {
+    "heading": "ほかのいちごや果実のオ・レと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "picnic-ichigo-ole-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "乳製品(国内製造、外国製造)、砂糖、砂糖混合果糖ぶどう糖液糖、ココナッツオイル、いちご果汁、デキストリン、食塩／乳化剤、酸化防止剤（V.C）、ｐＨ調整剤、香料、カルミン酸色素",
+          "calories": "107kcal（1本200mlあたり）"
+        },
+        "source": "https://www.morinagamilk.co.jp/products/drink/piknik/25.html"
+      },
+      {
+        "slug": "meiji-ichigo-ole",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "砂糖、デキストリン、乳製品、水あめ、食用油脂、濃縮いちご果汁、食塩／香料、酸味料、乳化剤、クチナシ色素、甘味料（アセスルファムK）",
+          "juice": "1％",
+          "calories": "112kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027336.html"
+      },
+      {
+        "slug": "meiji-fruit-ole",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "ぶどう糖果糖液糖、乳製品、濃縮果汁（オレンジ、りんご、もも、西洋なし、パインアップル、レモン）、バナナピューレ／安定剤（CMC）、酸味料、ビタミンC、香料、着色料（β-カロテン）",
+          "juice": "10％未満",
+          "calories": "99kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027343.html"
+      }
+    ]
+  },
+  "meiji-ichigo-ole": {
+    "heading": "ほかのいちごや果実のオ・レと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "meiji-ichigo-ole",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "砂糖、デキストリン、乳製品、水あめ、食用油脂、濃縮いちご果汁、食塩／香料、酸味料、乳化剤、クチナシ色素、甘味料（アセスルファムK）",
+          "juice": "1％",
+          "calories": "112kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027336.html"
+      },
+      {
+        "slug": "picnic-ichigo-ole-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "乳製品(国内製造、外国製造)、砂糖、砂糖混合果糖ぶどう糖液糖、ココナッツオイル、いちご果汁、デキストリン、食塩／乳化剤、酸化防止剤（V.C）、ｐＨ調整剤、香料、カルミン酸色素",
+          "calories": "107kcal（1本200mlあたり）"
+        },
+        "source": "https://www.morinagamilk.co.jp/products/drink/piknik/25.html"
+      },
+      {
+        "slug": "meiji-fruit-ole",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "ぶどう糖果糖液糖、乳製品、濃縮果汁（オレンジ、りんご、もも、西洋なし、パインアップル、レモン）、バナナピューレ／安定剤（CMC）、酸味料、ビタミンC、香料、着色料（β-カロテン）",
+          "juice": "10％未満",
+          "calories": "99kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027343.html"
+      },
+      {
+        "slug": "meiji-banana",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "砂糖、乳製品、デキストリン、食用油脂、濃縮バナナ果汁、食塩／香料、乳化剤、酸味料、甘味料（アセスルファムK）、着色料（β-カロテン）",
+          "juice": "1％",
+          "calories": "90kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027435.html"
+      }
+    ]
+  },
+  "koiwai-junsui-ringo-430": {
+    "heading": "小岩井 純水ぶどうと、ほかのりんごジュースと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "koiwai-junsui-ringo-430",
+        "cells": {
+          "volume": "430ml",
+          "ingredients": "りんご（南アフリカ又はチリ）、果糖ぶどう糖液糖／酸味料、香料、安定剤（キサンタンガム）",
+          "calories": "44kcal（製品100mlあたり）"
+        },
+        "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6564"
+      },
+      {
+        "slug": "koiwai-junsui-grape-430",
+        "cells": {
+          "volume": "430ml",
+          "ingredients": "ぶどう（チリ、アルゼンチン、その他）、砂糖類（果糖ぶどう糖液糖、砂糖）／酸味料、香料",
+          "calories": "40kcal（製品100mlあたり）"
+        },
+        "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=6571"
+      },
+      {
+        "slug": "pom-apple-800",
+        "cells": {
+          "volume": "800ml",
+          "ingredients": "りんご（スペイン又はトルコ又はチリ）／香料",
+          "calories": "46kcal（100mlあたり※当社推定値）"
+        },
+        "source": "https://www.ehime-inryo.co.jp/products/pom-juice/132410.html"
+      }
+    ]
+  },
+  "meiji-tsuji-matcha-200": {
+    "heading": "ほかの抹茶やココアの乳飲料と比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "meiji-tsuji-matcha-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "砂糖（国内製造）、乳製品、デキストリン、まっ茶、食用油脂、食塩／安定剤（セルロース）、乳化剤、酸化防止剤（ビタミンC）、香料",
+          "calories": "90kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027312.html"
+      },
+      {
+        "slug": "koiwai-milk-cocoa-280",
+        "cells": {
+          "volume": "280g",
+          "ingredients": "砂糖（国内製造）、牛乳、脱脂粉乳、ココアパウダー、クリーム、食塩／セルロース、香料、乳化剤、安定剤（増粘多糖類）、シリコーン",
+          "calories": "46kcal（製品100gあたり）"
+        },
+        "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2212"
+      }
+    ]
+  },
+  "koiwai-milk-cocoa-280": {
+    "heading": "ほかのココアやミルクのドリンクと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "koiwai-milk-cocoa-280",
+        "cells": {
+          "volume": "280g",
+          "ingredients": "砂糖（国内製造）、牛乳、脱脂粉乳、ココアパウダー、クリーム、食塩／セルロース、香料、乳化剤、安定剤（増粘多糖類）、シリコーン",
+          "calories": "46kcal（製品100gあたり）"
+        },
+        "source": "https://products.kirin.co.jp/softdrink/softdrink/detail.html?id=2212"
+      },
+      {
+        "slug": "meiji-tsuji-matcha-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "砂糖（国内製造）、乳製品、デキストリン、まっ茶、食用油脂、食塩／安定剤（セルロース）、乳化剤、酸化防止剤（ビタミンC）、香料",
+          "calories": "90kcal（1本200mlあたり）"
+        },
+        "source": "https://www.meiji.co.jp/products/drink/4902705027312.html"
+      },
+      {
+        "slug": "dydo-blend-original-185",
+        "cells": {
+          "volume": "185g",
+          "ingredients": "牛乳（国内製造）、砂糖、コーヒー、脱脂粉乳、デキストリン／乳化剤",
+          "calories": "38kcal（100gあたり）"
+        },
+        "source": "https://www.dydo.co.jp/products/detail/1238/"
+      }
+    ]
+  },
+  "tomomasu-melon": {
+    "heading": "ほかの友桝飲料のサイダーと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "tomomasu-melon",
+        "cells": {
+          "volume": "300ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、香料、酸味料",
+          "calories": "52kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/kajitsu-msk-24"
+      },
+      {
+        "slug": "tomomasu-mango",
+        "cells": {
+          "volume": "300ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+          "calories": "41kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/kajitsu-mango-24"
+      },
+      {
+        "slug": "swan-ramune",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "果糖ぶどう糖液糖(国内製造)/炭酸、酸味料、香料",
+          "calories": "38kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/swan-kramune-200-30"
+      },
+      {
+        "slug": "swan-cider",
+        "cells": {
+          "volume": "330ml",
+          "ingredients": "砂糖(国内製造)/炭酸、香料、酸味料",
+          "calories": "38kcal（100mlあたり）"
+        },
+        "source": "https://store.tomomasu.co.jp/products/swan-330-24"
+      }
+    ]
+  },
+  "sunkist-grape-200": {
+    "heading": "ほかの小さな果汁のドリンクと比べる",
+    "columns": [
+      {
+        "key": "volume",
+        "label": "容量"
+      },
+      {
+        "key": "ingredients",
+        "label": "原材料"
+      },
+      {
+        "key": "juice",
+        "label": "果汁"
+      },
+      {
+        "key": "calories",
+        "label": "カロリー"
+      }
+    ],
+    "rows": [
+      {
+        "slug": "sunkist-grape-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "ぶどう／香料",
+          "juice": "100％",
+          "calories": "95kcal（1本200mlあたり）"
+        },
+        "source": "https://www.morinagamilk.co.jp/products/drink/sunkist100/77.html"
+      },
+      {
+        "slug": "kobe-grape100-185",
+        "cells": {
+          "volume": "185g",
+          "ingredients": "ぶどう（輸入）/香料、ぶどう果皮色素",
+          "juice": "100％",
+          "calories": "43kcal（100gあたり）"
+        },
+        "source": "https://www.tominaga.co.jp/products/detail.php?id=731"
+      },
+      {
+        "slug": "sunkist-pineapple-200",
+        "cells": {
+          "volume": "200ml",
+          "ingredients": "パインアップル／香料",
+          "juice": "100％",
+          "calories": "87kcal（1本200mlあたり）"
+        },
+        "source": "https://www.morinagamilk.co.jp/products/drink/sunkist100/9197.html"
+      }
+    ]
   }
 }
