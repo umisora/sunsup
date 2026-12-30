@@ -102,6 +102,55 @@ function LeafSvg({ color }: { color: string }): ReactElement {
   );
 }
 
+function DragonflySvg(): ReactElement {
+  return (
+    <svg viewBox="0 0 80 40" aria-hidden="true" className={styles.dragonfly}>
+      <g className={styles.dragonflyHind}>
+        <path
+          className={styles.dragonflyWing}
+          d="M47.2 18.4C40.4 12.2 28.6 6.4 16.8 5.6 11.2 5.2 8.4 8.4 11.6 11.6 16.8 16.6 32.4 19.2 47.2 19.6Z"
+        />
+        <path
+          className={styles.dragonflyWing}
+          d="M47.2 21.6C40.4 27.8 28.6 33.6 16.8 34.4 11.2 34.8 8.4 31.6 11.6 28.4 16.8 23.4 32.4 20.8 47.2 20.4Z"
+        />
+        <path className={styles.dragonflyVein} d="M45.6 18.8C36.8 14.2 26.4 9.4 16.2 8.2" />
+        <path className={styles.dragonflyVein} d="M45.6 21.2C36.8 25.8 26.4 30.6 16.2 31.8" />
+      </g>
+      <g className={styles.dragonflyFront}>
+        <path
+          className={styles.dragonflyWing}
+          d="M51.4 18.2C46.2 10.4 36.8 3.2 24.6 2.4 18.4 2 15.2 5.6 18.8 9.2 25.2 15.4 38.6 18.6 51.4 19.2Z"
+        />
+        <path
+          className={styles.dragonflyWing}
+          d="M51.4 21.8C46.2 29.6 36.8 36.8 24.6 37.6 18.4 38 15.2 34.4 18.8 30.8 25.2 24.6 38.6 21.4 51.4 20.8Z"
+        />
+        <path className={styles.dragonflyVein} d="M49.8 18.6C41.6 12.4 32.2 6.6 22.4 5.4" />
+        <path className={styles.dragonflyVein} d="M49.8 21.4C41.6 27.6 32.2 33.4 22.4 34.6" />
+        <path className={styles.dragonflyShimmer} d="M28.4 6.2C24.8 6.6 22.6 8.8 24.2 10.6 27.6 9.2 31.4 8.2 35.2 8.4 33.2 7.2 30.8 6.4 28.4 6.2Z" />
+        <path className={styles.dragonflyShimmer} d="M28.4 33.8C24.8 33.4 22.6 31.2 24.2 29.4 27.6 30.8 31.4 31.8 35.2 31.6 33.2 32.8 30.8 33.6 28.4 33.8Z" />
+      </g>
+      <path
+        d="M49.2 18.15C40.6 17.55 28.4 17.85 12.4 19.55 11.2 19.7 11.2 20.3 12.4 20.45 28.4 22.15 40.6 22.45 49.2 21.85Z"
+        fill="#3a2416"
+      />
+      <path
+        d="M48.4 18.7C40.2 18.25 29.2 18.5 14.6 19.85 29.2 20.15 40.2 20.35 48.4 20.05Z"
+        fill="#c4843a"
+      />
+      <path d="M42.6 18.35v3.3M36.4 18.45v3.15M30.2 18.6v2.95M24.2 18.85v2.55M18.6 19.15v2.15" stroke="#2a180e" strokeWidth="0.55" />
+      <ellipse cx="52.4" cy="20" rx="4.6" ry="3.15" fill="#4a2c18" />
+      <ellipse cx="52.6" cy="19.35" rx="3.3" ry="1.35" fill="#b56a2c" opacity="0.85" />
+      <ellipse cx="59.4" cy="20" rx="3.35" ry="2.85" fill="#2c1a10" />
+      <circle cx="60.7" cy="17.85" r="1.55" fill="#1a100a" />
+      <circle cx="60.7" cy="22.15" r="1.55" fill="#1a100a" />
+      <circle cx="61.15" cy="17.55" r="0.45" fill="#d7c4a4" opacity="0.7" />
+      <circle cx="61.15" cy="21.85" r="0.45" fill="#d7c4a4" opacity="0.7" />
+    </svg>
+  );
+}
+
 function MotionSvg({ kind, idPrefix }: { kind: MotionSvgKind; idPrefix: string }): ReactElement {
   switch (kind) {
     case "gold":
@@ -220,16 +269,7 @@ function MotionSvg({ kind, idPrefix }: { kind: MotionSvgKind; idPrefix: string }
         </svg>
       );
     case "dragonfly":
-      return (
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <g fill="#fffef5" stroke="#485b5a" strokeWidth="1.2" opacity="0.95">
-            <path d="M20 18C8 2 0 8 5 16c3 5 10 6 15 5ZM20 21C6 21 1 29 8 31c5 1 10-4 12-9ZM20 18C32 2 40 8 35 16c-3 5-10 6-15 5ZM20 21c14 0 19 8 12 10-5 1-10-4-12-9Z" />
-          </g>
-          <path d="M20 12v24" stroke="#b7472c" strokeWidth="3.6" strokeLinecap="round" />
-          <path d="M20 18v17" stroke="#e4a15b" strokeWidth="0.8" />
-          <circle cx="20" cy="10.5" r="3.4" fill="#863b28" />
-        </svg>
-      );
+      return <DragonflySvg />;
     case "fwGold":
       return <FireworkBurstSvg color="#ffd77e" inner="#fff4ce" gradId={`${idPrefix}-fw-gold`} />;
     case "fwPink":

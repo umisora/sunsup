@@ -155,6 +155,73 @@
   overflow: visible;
 }
 
+.dragonfly {
+  overflow: visible;
+}
+
+.dragonflyWing {
+  fill: rgba(236, 246, 252, 0.62);
+  stroke: rgba(52, 68, 76, 0.5);
+  stroke-width: 0.55;
+}
+
+.dragonflyVein {
+  fill: none;
+  stroke: rgba(70, 88, 96, 0.38);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+
+.dragonflyShimmer {
+  fill: rgba(255, 255, 255, 0.55);
+}
+
+.dragonflyFront,
+.dragonflyHind {
+  transform-box: view-box;
+  transform-origin: 50px 20px;
+}
+
+.seasonal[data-motion-active="true"] .dragonflyFront {
+  animation: dragonflyFlutter 90ms ease-in-out infinite alternate;
+}
+
+.seasonal[data-motion-active="true"] .dragonflyHind {
+  animation: dragonflyFlutterHind 110ms ease-in-out infinite alternate;
+}
+
+.seasonal[data-motion-active="true"] .dragonflyShimmer {
+  animation: dragonflyShimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes dragonflyFlutter {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes dragonflyFlutterHind {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes dragonflyShimmer {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
 .seasonal .seasonalMotionImg {
   position: static;
   inset: auto;
