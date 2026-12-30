@@ -1,0 +1,419 @@
+{
+  "note": "Season-independent transparent WebP cutouts (480w and 800w) under public/drinks/cutouts/{480,800}/<slug>.webp. Visually verified; any drink absent from this allowlist falls back to its normal plinth card.",
+  "drinks": {
+    "afternoon-milk-tea": {
+      "width": 204,
+      "height": 485,
+      "w480": 204,
+      "w800": 204
+    },
+    "cheerio-cocoa-185": {
+      "width": 190,
+      "height": 480,
+      "w480": 190,
+      "w800": 190
+    },
+    "daisen-cafe-au-lait-900": {
+      "width": 988,
+      "height": 704,
+      "w480": 480,
+      "w800": 800
+    },
+    "dydo-waka-yuzuremon-500": {
+      "width": 800,
+      "height": 800,
+      "w480": 480,
+      "w800": 800
+    },
+    "dydo-wano-yuzu": {
+      "width": 800,
+      "height": 800,
+      "w480": 480,
+      "w800": 800
+    },
+    "fentimans-ginger-beer-275": {
+      "width": 640,
+      "height": 482,
+      "w480": 480,
+      "w800": 640
+    },
+    "fever-tree-ginger-beer-200": {
+      "width": 1024,
+      "height": 1024,
+      "w480": 480,
+      "w800": 800
+    },
+    "fujiya-nectar-peach": {
+      "width": 350,
+      "height": 350,
+      "w480": 350,
+      "w800": 350
+    },
+    "gotas-gyokuro-700": {
+      "width": 1200,
+      "height": 1200,
+      "w480": 480,
+      "w800": 800
+    },
+    "gotas-sencha-700": {
+      "width": 1200,
+      "height": 1200,
+      "w480": 480,
+      "w800": 800
+    },
+    "kagome-grape-100": {
+      "width": 450,
+      "height": 450,
+      "w480": 450,
+      "w800": 450,
+      "wide": true
+    },
+    "kimino-mikan": {
+      "width": 1400,
+      "height": 1400,
+      "w480": 480,
+      "w800": 800
+    },
+    "kimino-mikan-water": {
+      "width": 1400,
+      "height": 1400,
+      "w480": 480,
+      "w800": 800
+    },
+    "kimino-yuzu": {
+      "width": 1000,
+      "height": 1000,
+      "w480": 480,
+      "w800": 800
+    },
+    "kimino-yuzu-water": {
+      "width": 1400,
+      "height": 1400,
+      "w480": 480,
+      "w800": 800
+    },
+    "kimura-fuji-yuzu": {
+      "width": 750,
+      "height": 750,
+      "w480": 480,
+      "w800": 750
+    },
+    "kimura-mikan-cider": {
+      "width": 750,
+      "height": 750,
+      "w480": 480,
+      "w800": 750
+    },
+    "kimura-mikan-cola": {
+      "width": 750,
+      "height": 750,
+      "w480": 480,
+      "w800": 750
+    },
+    "kimura-mikan100-200": {
+      "width": 750,
+      "height": 750,
+      "w480": 480,
+      "w800": 750
+    },
+    "kimura-wasabi-ginger": {
+      "width": 750,
+      "height": 750,
+      "w480": 480,
+      "w800": 750
+    },
+    "kodama-ginger-250": {
+      "width": 1000,
+      "height": 1000,
+      "w480": 480,
+      "w800": 800
+    },
+    "maison-perrier-lime-ginger-330": {
+      "width": 1000,
+      "height": 1000,
+      "w480": 480,
+      "w800": 800
+    },
+    "marukome-koji-soy": {
+      "width": 1000,
+      "height": 1000,
+      "w480": 480,
+      "w800": 800
+    },
+    "meiji-hojicha-latte-210": {
+      "width": 400,
+      "height": 400,
+      "w480": 400,
+      "w800": 400
+    },
+    "meiji-tsuji-hojicha-200": {
+      "width": 400,
+      "height": 400,
+      "w480": 400,
+      "w800": 400
+    },
+    "monin-ginger-syrup-700": {
+      "width": 700,
+      "height": 700,
+      "w480": 480,
+      "w800": 700
+    },
+    "monin-gingerbread-700": {
+      "width": 700,
+      "height": 700,
+      "w480": 480,
+      "w800": 700
+    },
+    "monin-lemon-ginger-700": {
+      "width": 700,
+      "height": 700,
+      "w480": 480,
+      "w800": 700
+    },
+    "neo-ginger-200": {
+      "width": 1080,
+      "height": 1080,
+      "w480": 480,
+      "w800": 800
+    },
+    "neo-ginger-95": {
+      "width": 1080,
+      "height": 1080,
+      "w480": 480,
+      "w800": 800
+    },
+    "nfs-tomato-720": {
+      "width": 805,
+      "height": 805,
+      "w480": 480,
+      "w800": 800
+    },
+    "odawara-mikan-cider-330": {
+      "width": 823,
+      "height": 823,
+      "w480": 480,
+      "w800": 800
+    },
+    "perrier-glass-750": {
+      "width": 1000,
+      "height": 1000,
+      "w480": 480,
+      "w800": 800
+    },
+    "pokka-chiran-tea": {
+      "width": 596,
+      "height": 596,
+      "w480": 480,
+      "w800": 596
+    },
+    "pokka-houjicha-525": {
+      "width": 596,
+      "height": 596,
+      "w480": 480,
+      "w800": 596
+    },
+    "pokka-kaga-bouhouji": {
+      "width": 596,
+      "height": 596,
+      "w480": 480,
+      "w800": 596
+    },
+    "pokka-mikan-400": {
+      "width": 596,
+      "height": 596,
+      "w480": 480,
+      "w800": 596
+    },
+    "pom-ashita-mikan": {
+      "width": 177,
+      "height": 279,
+      "w480": 177,
+      "w800": 177,
+      "wide": true
+    },
+    "pom-gyutto-mikan": {
+      "width": 88,
+      "height": 245,
+      "w480": 88,
+      "w800": 88
+    },
+    "pom-iyokan-125": {
+      "width": 178,
+      "height": 279,
+      "w480": 178,
+      "w800": 178,
+      "wide": true
+    },
+    "pom-mikan-190": {
+      "width": 137,
+      "height": 265,
+      "w480": 137,
+      "w800": 137,
+      "wide": true
+    },
+    "pom-mikan-straight-780": {
+      "width": 78,
+      "height": 245,
+      "w480": 78,
+      "w800": 78
+    },
+    "rbt-fall-in-love-grand-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-first-love-750": {
+      "width": 366,
+      "height": 550,
+      "w480": 366,
+      "w800": 366
+    },
+    "rbt-hiro-premium-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-irika-ryokucha-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-irika-sapphire-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-kaho-hojicha-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-kiyomi-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-koichiro-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-masa-premium-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-queen-of-blue-premium-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-riichi-premium-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "rbt-yoshida-elite-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "royalblue-fallinlove-deluxe-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "royalblue-queen-deluxe-750": {
+      "width": 549,
+      "height": 550,
+      "w480": 480,
+      "w800": 549,
+      "wide": true
+    },
+    "sangaria-grantea-milk-190": {
+      "width": 108,
+      "height": 135,
+      "w480": 108,
+      "w800": 108
+    },
+    "sangaria-houjicha-500": {
+      "width": 432,
+      "height": 540,
+      "w480": 432,
+      "w800": 432
+    },
+    "sangaria-kouchahime-275": {
+      "width": 108,
+      "height": 135,
+      "w480": 108,
+      "w800": 108
+    },
+    "sanpellegrino-aranciata": {
+      "width": 410,
+      "height": 1060,
+      "w480": 410,
+      "w800": 410
+    },
+    "sanpellegrino-sparkling-1000": {
+      "width": 700,
+      "height": 700,
+      "w480": 480,
+      "w800": 700
+    },
+    "sanpellegrino-sparkling-750": {
+      "width": 1000,
+      "height": 1000,
+      "w480": 480,
+      "w800": 800
+    },
+    "shirobara-chai-ole-900": {
+      "width": 988,
+      "height": 704,
+      "w480": 480,
+      "w800": 800
+    },
+    "suntory-oolong-340": {
+      "width": 580,
+      "height": 1080,
+      "w480": 480,
+      "w800": 580,
+      "wide": true
+    },
+    "umaji-yuzu-cider-280": {
+      "width": 1200,
+      "height": 1200,
+      "w480": 480,
+      "w800": 800
+    },
+    "wilkinson-ginger-can": {
+      "width": 153,
+      "height": 569,
+      "w480": 153,
+      "w800": 153
+    }
+  }
+}

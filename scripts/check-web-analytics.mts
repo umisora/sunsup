@@ -40,6 +40,16 @@ import {
   shareList,
   viewCountTable,
 } from "../lib/usage-session.ts";
+import {
+  SEASONAL_CALENDAR,
+  drinkCutout,
+  isDateInRange,
+  pickSeasonalVariant,
+  resetPageviewSeasonalCache,
+  resolvePageviewSeasonal,
+  seasonalVariantForPageview,
+  tokyoMonthDay,
+} from "../lib/seasonal-cards.ts";
 
 const FAKE_TOKEN = "phc_aaaaaaaaaaaaaaaa";
 const EU_HOST = "https://eu.i.posthog.com";
@@ -204,6 +214,117 @@ expect(
   ) === null,
   "an email distinct id is not sent",
 );
+expect(cleaned?.properties.seasonal_variant === "none", "pageview defaults seasonal_variant to none");
+expect(
+  sanitizeCapturedPageview(
+    { ...dirty, properties: { ...dirty.properties, seasonal_variant: "newyear-e" } },
+    { search: "", storage: memoryStorage() },
+  )?.properties.seasonal_variant === "newyear-e",
+  "pageview keeps an allowlisted seasonal_variant",
+);
+expect(
+  sanitizeCapturedPageview(
+    { ...dirty, properties: { ...dirty.properties, seasonal_variant: "unlisted-variant" } },
+    { search: "", storage: memoryStorage() },
+  ) === null,
+  "pageview drops an unknown seasonal_variant",
+);
+
+// Seasonal calendar rules (Asia/Tokyo, year wrap, disabled ranges, gaps, query overrides, random pick)
+expect(tokyoMonthDay(new Date("2026-12-30T14:59:59Z")) === "12-30", "23:59 JST on Dec 30 is 12-30");
+expect(tokyoMonthDay(new Date("2026-12-30T15:00:00Z")) === "12-31", "00:00 JST on Dec 31 is 12-31");
+expect(isDateInRange("12-31", "12-31", "01-07"), "12-31 starts year-wrapping newyear");
+expect(isDateInRange("01-01", "12-31", "01-07"), "01-01 is inside year-wrapping newyear");
+expect(isDateInRange("01-07", "12-31", "01-07"), "01-07 ends year-wrapping newyear");
+expect(!isDateInRange("12-30", "12-31", "01-07"), "12-30 is before newyear");
+expect(!isDateInRange("01-08", "12-31", "01-07"), "01-08 is after newyear");
+expect(
+  pickSeasonalVariant({ now: new Date("2026-12-30T14:59:59Z") }) === null,
+  "Dec 30 JST stays off (winter disabled)",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-12-30T15:00:00Z") })?.variant.id === "newyear-e",
+  "Dec 31 00:00 JST activates newyear-e",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2027-01-07T14:59:59Z") })?.variant.id === "newyear-e",
+  "Jan 07 23:59 JST keeps newyear-e active",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2027-01-07T15:00:00Z") }) === null,
+  "Jan 08 00:00 JST returns to normal cards",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z") }) === null,
+  "June gap has no active season",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-09-15T03:00:00Z") }) === null,
+  "September gap has no active season",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: "?season=newyear" })?.variant.id === "newyear-e",
+  "?season=newyear forces newyear-e on any date",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: "?season=newyear-e" })?.variant.id === "newyear-e",
+  "?season=newyear-e forces variant directly",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2027-01-01T03:00:00Z"), search: "?season=none" }) === null,
+  "?season=none disables even during newyear window",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: "?season=sakura" }) === null,
+  "?season=sakura with no variants falls back cleanly",
+);
+const winterEntry = SEASONAL_CALENDAR.seasons.find((entry) => entry.id === "winter");
+expect(
+  winterEntry?.start === "01-08" &&
+    winterEntry?.end === "02-10" &&
+    winterEntry?.extraRanges?.some((r) => r.start === "12-26" && r.end === "12-30") === true,
+  "winter covers 12-26..12-30 and 01-08..02-10",
+);
+const multiCal = {
+  timeZone: "Asia/Tokyo",
+  seasons: [
+    {
+      id: "summer",
+      label: "夏",
+      enabled: true,
+      start: "07-01",
+      end: "08-31",
+      variants: [
+        { id: "summer-a", label: "A", plate: "/a.webp", plate400: "/a4.webp" },
+        { id: "summer-b", label: "B", plate: "/b.webp", plate400: "/b4.webp" },
+      ],
+    },
+  ],
+};
+expect(
+  pickSeasonalVariant({ now: new Date("2026-07-15T03:00:00Z"), calendar: multiCal, random: () => 0.1 })?.variant.id === "summer-a",
+  "multi-variant season picks first variant on low roll",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-07-15T03:00:00Z"), calendar: multiCal, random: () => 0.9 })?.variant.id === "summer-b",
+  "multi-variant season picks second variant on high roll",
+);
+resetPageviewSeasonalCache();
+expect(
+  seasonalVariantForPageview({ pathname: "/", search: "?season=newyear", now: new Date("2026-06-15T03:00:00Z") }) === "newyear-e",
+  "top page reports newyear-e when active",
+);
+expect(
+  seasonalVariantForPageview({ pathname: "/drink/kimino-yuzu/", search: "?season=newyear", now: new Date("2026-06-15T03:00:00Z") }) === "none",
+  "non-top pages report none even with ?season=newyear",
+);
+expect(
+  resolvePageviewSeasonal({ pathname: "/", search: "?season=none", now: new Date("2027-01-01T03:00:00Z") }) === null,
+  "resolvePageviewSeasonal honors ?season=none",
+);
+expect(drinkCutout("kimino-yuzu") !== undefined, "verified drink is on cutout allowlist");
+expect(drinkCutout("mikkabi-mikan-1000") === undefined, "fallback drink is absent from cutout allowlist");
+expect(drinkCutout("kitayama-jabarush") === undefined, "oversized multipack is absent from cutout allowlist");
 
 
 const outboundAllowed = new Set<string>([...ESSENTIAL_EVENT_PROPERTIES, ...OUTBOUND_CLICK_PROPERTIES]);

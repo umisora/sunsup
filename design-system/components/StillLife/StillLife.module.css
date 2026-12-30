@@ -101,3 +101,181 @@
 :global(a):hover .hoverZoom img {
   scale: 1.04;
 }
+
+/* Seasonal card frame: exact same 4:5 outer geometry as .plinth (0 CLS). */
+.seasonal {
+  background:
+    radial-gradient(ellipse 46% 9% at 50% 89%, color-mix(in srgb, var(--surface-plinth-floor) 80%, transparent), transparent 72%),
+    linear-gradient(to bottom, var(--surface-plinth) 72%, color-mix(in srgb, var(--surface-plinth) 92%, var(--palette-sand)));
+  box-shadow: var(--shadow-plinth);
+}
+
+.seasonal .seasonalPlate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.seasonalFloor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 46% 9% at 50% 89%,
+    color-mix(in srgb, var(--surface-plinth-floor) 82%, transparent),
+    transparent 72%
+  );
+  mix-blend-mode: multiply;
+}
+
+.seasonal .seasonalProduct {
+  position: absolute;
+  inset: 9% 10% 9%;
+  width: 80%;
+  height: 82%;
+  object-fit: contain;
+  border-radius: var(--radius-xs);
+  mix-blend-mode: normal;
+  z-index: 2;
+  transition: scale var(--duration-slow) var(--ease-out);
+}
+
+:global(a):hover .seasonal .seasonalProduct {
+  scale: 1.04;
+}
+
+.seasonalGlow {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: scale(0.95);
+  will-change: transform, opacity;
+}
+
+.seasonalMotion .seasonalGlow {
+  animation: seasonalSunGlow 8s ease-in-out infinite;
+}
+
+.seasonalMotion[data-motion-paused="true"] .seasonalGlow,
+.seasonalMotion[data-motion-paused="true"] .seasonalFlake {
+  animation-play-state: paused;
+}
+
+@keyframes seasonalSunGlow {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+.seasonalFlakes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.seasonalFlake {
+  position: absolute;
+  border-radius: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, #f3dc98 0%, #cfa146 60%, #e8c76f 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Four sparse flecks kept near the outer edges, away from product, sun, and cranes. */
+.flake1 {
+  top: 5.5%;
+  left: 6%;
+  width: 5px;
+  height: 3px;
+}
+
+.flake2 {
+  top: 8.5%;
+  right: 5.5%;
+  width: 4.5px;
+  height: 2.5px;
+}
+
+.flake3 {
+  top: 44%;
+  right: 4.5%;
+  width: 5px;
+  height: 3px;
+}
+
+.flake4 {
+  top: 73%;
+  left: 5.5%;
+  width: 4.5px;
+  height: 2.5px;
+}
+
+.seasonalMotion .flake1 {
+  animation: seasonalFlakeDriftA 8s ease-in-out infinite 0s;
+}
+
+.seasonalMotion .flake2 {
+  animation: seasonalFlakeDriftB 8s ease-in-out infinite -2.2s;
+}
+
+.seasonalMotion .flake3 {
+  animation: seasonalFlakeDriftA 8s ease-in-out infinite -4.5s;
+}
+
+.seasonalMotion .flake4 {
+  animation: seasonalFlakeDriftB 8s ease-in-out infinite -6.3s;
+}
+
+@keyframes seasonalFlakeDriftA {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.74;
+    transform: translate3d(-2px, 5px, 0) rotate(12deg);
+  }
+}
+
+@keyframes seasonalFlakeDriftB {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0) rotate(16deg);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate3d(2px, 6px, 0) rotate(-10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonalGlow,
+  .seasonalFlakes {
+    display: none;
+  }
+
+  .seasonalGlow,
+  .seasonalFlake {
+    animation: none !important;
+  }
+}

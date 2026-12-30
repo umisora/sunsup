@@ -142,6 +142,7 @@ export default function HomePage() {
         <DrinkShowcase
           label={season.label}
           columns={4}
+          seasonalCards
           drinks={season.drinks.map((drink) => ({ ...drink, label: drink.category }))}
         />
       </Section>
@@ -159,6 +160,7 @@ export default function HomePage() {
         />
         <DrinkShowcase
           label="おすすめ6本"
+          seasonalCards
           drinks={officeEntries().map((drink) => ({ ...drink, label: drink.category }))}
         />
       </Section>

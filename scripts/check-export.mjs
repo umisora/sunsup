@@ -753,10 +753,34 @@ for (const slug of seasonSlugs) {
     }
   }
 }
+const seasonalCalendar = JSON.parse(readFileSync(join("data", "seasonal-calendar.json"), "utf8"));
+const seasonalDirIds = new Set(seasonalCalendar.seasons.map((entry) => entry.id));
+for (const entry of seasonalCalendar.seasons) {
+  for (const variant of entry.variants) {
+    for (const rel of [variant.plate, variant.plate400]) {
+      const target = join("out", rel.replace(/^\//, ""));
+      if (!existsSync(target) || readFileSync(target).length < 1000) {
+        fail(`seasonal variant ${variant.id} is missing plate ${target}`);
+      }
+    }
+  }
+}
+const cutoutManifest = JSON.parse(readFileSync(join("data", "drink-cutouts.json"), "utf8"));
+for (const [slug, info] of Object.entries(cutoutManifest.drinks)) {
+  for (const width of ["480", "800"]) {
+    const target = join("out", "drinks", "cutouts", width, `${slug}.webp`);
+    if (!existsSync(target) || readFileSync(target).length < 500) {
+      fail(`drink cutout ${slug} is missing ${width}w file ${target}`);
+    }
+  }
+  if (!Number.isFinite(info.width) || !Number.isFinite(info.height)) {
+    fail(`drink cutout ${slug} has invalid dimensions`);
+  }
+}
 const seasonDir = join("out", "drinks", "season");
 if (existsSync(seasonDir)) {
   for (const file of readdirSync(seasonDir)) {
-    if (file === "480" || file === "800") {
+    if (file === "480" || file === "800" || seasonalDirIds.has(file)) {
       continue;
     }
     const match = file.match(/^(.+)_(spring|summer|autumn|winter)\.webp$/);
