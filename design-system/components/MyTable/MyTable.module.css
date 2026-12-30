@@ -149,17 +149,32 @@
 
 @media (max-width: 767px) {
   .item {
-    width: min(64vw, 220px);
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 360px;
+    margin-inline: auto;
   }
 
   .row {
+    gap: calc(var(--layout-gutter) + 4px);
     width: calc(100% + 2 * var(--layout-gutter));
     margin-inline: calc(-1 * var(--layout-gutter));
-    padding-inline: var(--layout-gutter);
+    padding: 2px var(--layout-gutter) 4px;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--layout-gutter);
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
   }
 
   .name {

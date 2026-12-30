@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
+import { MobileCarouselControls } from "../Carousel/MobileCarouselControls";
+import { useMobileCarousel } from "../Carousel/useMobileCarousel";
 import type { ArrivalStand, ArrivalToast } from "./cast";
 import styles from "./TableArrival.module.css";
 
@@ -55,6 +57,7 @@ function readMotion(el: HTMLElement): { x: string; y: string; rotation: number }
 /** Bottles and cans set down on the office table, then a short toast. Settles; reduced motion shows the settled frame. */
 export function TableArrival({ pieces, onStillError }: TableArrivalProps) {
   const root = useRef<HTMLDivElement>(null);
+  const { trackRef, index, canPrev, canNext, goPrev, goNext, onKeyDown } = useMobileCarousel<HTMLUListElement>(pieces.length);
 
   useEffect(() => {
     const scope = root.current;
@@ -171,9 +174,9 @@ export function TableArrival({ pieces, onStillError }: TableArrivalProps) {
     <div ref={root} className={styles.scene}>
       <div className={styles.wall} aria-hidden="true" />
       <div className={styles.table} aria-hidden="true" />
-      <div className={styles.set} data-count={pieces.length}>
+      <div className={styles.set} data-count={pieces.length} onKeyDown={onKeyDown}>
         <div className={styles.clink} data-clink aria-hidden="true" />
-        <ul className={styles.lineup} aria-label="テーブルに並ぶノンアルコール">
+        <ul ref={trackRef} className={styles.lineup} aria-label="テーブルに並ぶノンアルコール">
           {pieces.map((piece, index) => (
             <li
               key={index}
@@ -201,7 +204,7 @@ export function TableArrival({ pieces, onStillError }: TableArrivalProps) {
                     className={styles.still}
                     src={piece.src}
                     srcSet={/^\/drinks\/[a-z0-9-]+\.webp$/.test(piece.src) ? `/drinks/320/${piece.slug}.webp 320w, ${piece.src} 1000w` : undefined}
-                    sizes="(max-width: 767px) 74vw, 220px"
+                    sizes="(max-width: 767px) calc(100vw - 40px), 220px"
                     alt=""
                     width={piece.nw}
                     height={piece.nh}
@@ -218,6 +221,15 @@ export function TableArrival({ pieces, onStillError }: TableArrivalProps) {
             </li>
           ))}
         </ul>
+        <MobileCarouselControls
+          index={index}
+          count={pieces.length}
+          canPrev={canPrev}
+          canNext={canNext}
+          onPrev={goPrev}
+          onNext={goNext}
+          className={styles.controls}
+        />
       </div>
       <div className={styles.daylight} data-daylight aria-hidden="true" />
     </div>

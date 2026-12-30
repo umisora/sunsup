@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { cx } from "../../cx";
+import { MobileCarouselControls } from "../Carousel/MobileCarouselControls";
+import carouselStyles from "../Carousel/MobileCarouselControls.module.css";
+import { useMobileCarousel } from "../Carousel/useMobileCarousel";
 import { ExternalPhoto, StillLife } from "../StillLife/StillLife";
 import { SoftBreak } from "../Text/Text";
 import defaultSlugs from "@/data/drink-slugs.json";
@@ -90,6 +93,8 @@ export function TableToggle({ drink }: { drink: TableDrink }) {
 }
 
 function Strip({ title, drinks, note }: { title: string; drinks: readonly TableDrink[]; note?: string }) {
+  const { trackRef, index, canPrev, canNext, goPrev, goNext, onKeyDown } = useMobileCarousel<HTMLUListElement>(drinks.length);
+
   return (
     <section className={styles.strip} aria-label={title}>
       <header className={styles.head}>
@@ -97,25 +102,35 @@ function Strip({ title, drinks, note }: { title: string; drinks: readonly TableD
         <span className={styles.count}>{drinks.length}</span>
         {note ? <p className={styles.note}>{note}</p> : null}
       </header>
-      <ul className={styles.row}>
-        {drinks.map((drink) => (
-          <li key={drink.slug} className={styles.item}>
-            <Link href={`/drink/${drink.slug}/`} className={styles.card}>
-              {drink.stillUrl ? (
-                <span className={styles.thumb}>
-                  <StillLife ratio="fill" radius="sm" fit="plinth">
-                    <ExternalPhoto src={drink.stillUrl} alt={drink.name} sizes="72px" />
-                  </StillLife>
+      <div className={carouselStyles.carousel} onKeyDown={onKeyDown}>
+        <ul ref={trackRef} className={styles.row}>
+          {drinks.map((drink) => (
+            <li key={drink.slug} className={styles.item}>
+              <Link href={`/drink/${drink.slug}/`} className={styles.card}>
+                {drink.stillUrl ? (
+                  <span className={styles.thumb}>
+                    <StillLife ratio="fill" radius="sm" fit="plinth">
+                      <ExternalPhoto src={drink.stillUrl} alt={drink.name} sizes="(max-width: 767px) calc(100vw - 40px), 148px" />
+                    </StillLife>
+                  </span>
+                ) : null}
+                <span className={styles.category}>{drink.category}</span>
+                <span className={styles.name}>
+                  <SoftBreak text={drink.name} />
                 </span>
-              ) : null}
-              <span className={styles.category}>{drink.category}</span>
-              <span className={styles.name}>
-                <SoftBreak text={drink.name} />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <MobileCarouselControls
+          index={index}
+          count={drinks.length}
+          canPrev={canPrev}
+          canNext={canNext}
+          onPrev={goPrev}
+          onNext={goNext}
+        />
+      </div>
     </section>
   );
 }

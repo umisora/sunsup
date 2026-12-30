@@ -78,11 +78,10 @@
   .four {
     display: flex;
     grid-template-columns: none;
-    gap: 14px;
+    gap: calc(var(--layout-gutter) + 4px);
     width: calc(100% + 2 * var(--layout-gutter));
     margin-inline: calc(-1 * var(--layout-gutter));
-    padding-inline: var(--layout-gutter);
-    padding-bottom: 4px;
+    padding: 2px var(--layout-gutter) 4px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--layout-gutter);
@@ -96,9 +95,11 @@
   }
 
   .item {
-    flex: 0 0 min(74vw, 280px);
-    width: min(74vw, 280px);
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
     scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   .name {
@@ -107,6 +108,9 @@
   }
 
   .card {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
     gap: 12px;
   }
 }
