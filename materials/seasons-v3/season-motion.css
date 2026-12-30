@@ -1,0 +1,10 @@
+body[data-direction="e"] .seasonal-front,body[data-direction="e"] .de-glow{display:none!important;}
+.season-motion{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;container-type:size;contain:strict;}
+.season-motion *{pointer-events:none!important;}
+.sm-item{position:absolute;display:block;opacity:0;pointer-events:none;}
+.season-motion[data-active] .sm-item{will-change:transform,opacity;}
+.sm-item svg{display:block;width:100%;height:100%;overflow:visible;}
+@media(prefers-reduced-motion:reduce){
+ .season-motion,.season-motion *{display:none!important;animation:none!important;}
+ .season-motion[data-season-motion="5c-festival"],.season-motion .sm-static{display:block!important;animation:none!important;}
+}
