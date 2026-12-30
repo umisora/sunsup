@@ -1,0 +1,98 @@
+{
+  "timeZone": "Asia/Tokyo",
+  "seasons": [
+    {
+      "id": "newyear",
+      "label": "お正月",
+      "enabled": true,
+      "start": "12-31",
+      "end": "01-07",
+      "variants": [
+        {
+          "id": "newyear-e",
+          "label": "初日の出と富士",
+          "plate": "/drinks/season/newyear/bg-e.webp",
+          "plate400": "/drinks/season/newyear/bg-e-400.webp",
+          "art": {
+            "position": "50% 50%",
+            "widePosition": "44% 50%",
+            "safeZone": {
+              "sunLeft": true,
+              "cranesRight": true
+            },
+            "glow": {
+              "left": "-4.3%",
+              "top": "-2.2%",
+              "width": "44%",
+              "height": "35.2%",
+              "color": "rgba(255, 232, 168, 0.50)",
+              "midColor": "rgba(240, 164, 92, 0.18)"
+            },
+            "flakes": "gold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "label": "冬",
+      "enabled": false,
+      "start": "01-08",
+      "end": "02-10",
+      "extraRanges": [
+        { "start": "12-26", "end": "12-30" }
+      ],
+      "variants": []
+    },
+    {
+      "id": "ume",
+      "label": "梅",
+      "enabled": false,
+      "start": "02-11",
+      "end": "03-15",
+      "variants": []
+    },
+    {
+      "id": "sakura",
+      "label": "桜",
+      "enabled": false,
+      "start": "03-16",
+      "end": "04-15",
+      "variants": []
+    },
+    {
+      "id": "shinryoku",
+      "label": "新緑",
+      "enabled": false,
+      "start": "04-16",
+      "end": "05-31",
+      "variants": []
+    },
+    {
+      "id": "summer",
+      "label": "夏",
+      "enabled": false,
+      "start": "07-01",
+      "end": "08-31",
+      "plannedVariants": ["natsuyasumi", "hanabi", "matsuri", "beach"],
+      "variants": []
+    },
+    {
+      "id": "autumn",
+      "label": "秋",
+      "enabled": false,
+      "start": "10-01",
+      "end": "11-30",
+      "plannedVariants": ["koyo", "otera"],
+      "variants": []
+    },
+    {
+      "id": "christmas",
+      "label": "クリスマス",
+      "enabled": false,
+      "start": "12-01",
+      "end": "12-25",
+      "variants": []
+    }
+  ]
+}
