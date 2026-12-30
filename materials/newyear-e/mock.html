@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>STYLISH! — New Year pilot</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+html,body{margin:0;background:var(--surface-page);}
+.pilot{width:1280px;max-width:100%;margin:0 auto;}
+body{padding:48px 0;}
+.pilot-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;padding:5px;background:rgba(255,248,238,.96);border:1px solid var(--border-default);border-radius:999px;box-shadow:0 4px 18px rgba(44,40,31,.12);}
+.pilot-nav a{font:500 12px/1 var(--font-text);color:var(--text-primary);padding:9px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;}
+.pilot-nav a[aria-current]{background:var(--text-primary);color:var(--text-inverse);}
+body.capture .pilot-nav{display:none;}
+.seasonal,.pilot-controls{display:none;}
+body[data-direction="a"]{--seasonal-image:url("assets/bg-a.webp");}
+body[data-direction="b"]{--seasonal-image:url("assets/bg-b.webp");}
+body[data-direction="a"] .seasonal,body[data-direction="b"] .seasonal{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+body[data-direction="a"] .StillLife_plinth__Clj6g,body[data-direction="b"] .StillLife_plinth__Clj6g{isolation:isolate;}
+.seasonal-bg{position:absolute;inset:0;background-image:var(--seasonal-image);background-size:cover;background-position:center;}
+.seasonal-light{position:absolute;inset:-15%;background:radial-gradient(ellipse 38% 48% at 35% 28%,rgba(255,250,235,.65),rgba(255,244,218,.22) 48%,transparent 75%);transform:translate3d(-6%,0,0);opacity:.35;pointer-events:none;}
+.seasonal-floor{position:absolute;inset:0;background:radial-gradient(ellipse 46% 9% at 50% 89%,color-mix(in srgb,var(--surface-plinth-floor) 80%,transparent),transparent 72%);mix-blend-mode:multiply;}
+body[data-direction="a"] .product,body[data-direction="b"] .product{position:absolute;z-index:2;mix-blend-mode:multiply;}
+body[data-direction="a"] .product.alpha,body[data-direction="b"] .product.alpha{mix-blend-mode:normal;}
+@keyframes seasonal-drift{
+ from{transform:translate3d(-6%,0,0);opacity:.35;}
+ to{transform:translate3d(8%,3%,0);opacity:.9;}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.motion-ready[data-direction="a"] .seasonal-light,
+ body.motion-ready[data-direction="b"] .seasonal-light{animation:seasonal-drift 8s ease-in-out infinite;}
+}
+@keyframes seasonal-drift{
+ 0%,100%{transform:translate3d(-6%,0,0);opacity:.35;}
+ 50%{transform:translate3d(8%,3%,0);opacity:.9;}
+}
+@media(prefers-reduced-motion:reduce){
+ body .seasonal-light{animation:none!important;transform:none!important;opacity:.35!important;}
+}
+@media(max-width:1350px){.pilot{padding-inline:var(--layout-gutter);}}
+@media(max-width:767px){
+ body{padding:24px 0;}
+ .pilot-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--text-primary);font:500 13px var(--font-text);}
+ .pilot-controls button{width:44px;height:44px;border:1px solid var(--border-default);border-radius:50%;background:var(--surface-raised);color:var(--text-primary);font-size:20px;cursor:pointer;}
+}
+
+.seasonal-front{display:none;}
+body[data-direction="c"] .StillLife_plinth__Clj6g{isolation:isolate;}
+body[data-direction="c"] .seasonal-front{display:block;position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;}
+.seasonal-front span{position:absolute;display:block;width:12px;height:12px;pointer-events:none;opacity:.4;
+ background:radial-gradient(circle,rgba(157,111,35,.95) 0 12%,rgba(184,139,55,.55) 22%,rgba(201,160,83,.15) 42%,transparent 70%);}
+.seasonal-front .glint{width:16px;height:16px;background:
+ linear-gradient(90deg,transparent 0,rgba(177,130,47,.8) 50%,transparent 100%) center/100% 12% no-repeat,
+ linear-gradient(0deg,transparent 0,rgba(177,130,47,.8) 50%,transparent 100%) center/12% 100% no-repeat,
+ radial-gradient(circle,rgba(190,145,65,.5),transparent 45%);}
+@keyframes front-up{
+ 0%{transform:translate3d(0,10px,0);opacity:0;}
+ 20%{opacity:.65;}
+ 75%{opacity:.55;}
+ 100%{transform:translate3d(5px,-22px,0);opacity:0;}
+}
+@keyframes front-left{
+ 0%{transform:translate3d(0,10px,0);opacity:0;}
+ 20%{opacity:.65;}
+ 75%{opacity:.55;}
+ 100%{transform:translate3d(-5px,-22px,0);opacity:0;}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.motion-ready[data-direction="c"] .seasonal-front span{animation:front-up 8s ease-in-out infinite;animation-delay:var(--delay);}
+ body.motion-ready[data-direction="c"] .seasonal-front span.right{animation-name:front-left;}
+}
+@media(prefers-reduced-motion:reduce){
+ body .seasonal-front span{animation:none!important;transform:none!important;opacity:.45!important;}
+}
+/* D and E: local New Year variants with alpha cutouts. */
+body[data-direction="d"]{--seasonal-image:url("assets/bg-d.webp");}
+body[data-direction="e"]{--seasonal-image:url("assets/bg-e.webp");}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+body:is([data-direction="d"],[data-direction="e"]) .StillLife_plinth__Clj6g{isolation:isolate;}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-light{display:none;}
+body:is([data-direction="d"],[data-direction="e"]) img.product{position:absolute;z-index:2;mix-blend-mode:normal;}
+.product-shadow,.de-glow{display:none;}
+body:is([data-direction="d"],[data-direction="e"]) .product-shadow{display:block;z-index:1;mix-blend-mode:multiply;pointer-events:none;}
+body:is([data-direction="d"],[data-direction="e"]) .de-glow{display:block;position:absolute;pointer-events:none;}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-floor{z-index:1;}
+body[data-direction="d"] .de-glow{top:0;left:0;width:100%;height:13%;background:radial-gradient(ellipse 30% 80% at 20% 40%,rgba(255,225,150,.55),transparent 75%);mix-blend-mode:screen;}
+body[data-direction="e"] .de-glow{left:-12%;top:1%;width:60%;height:35%;background:radial-gradient(ellipse at center,rgba(255,239,190,.65),rgba(255,225,160,.25) 45%,transparent 72%);mix-blend-mode:screen;}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-front{display:block;position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-front span{width:6px;height:9px;border-radius:1px;background:linear-gradient(135deg,#a77a29,#e6c675 45%,#b58a36);box-shadow:0 0 2px rgba(255,248,225,.65);opacity:.5;}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-front .glint{width:5px;height:7px;}
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-front span:nth-child(3),
+body:is([data-direction="d"],[data-direction="e"]) .seasonal-front span:nth-child(5){display:none;}
+@keyframes de-gold-left{
+ 0%,100%{transform:translate3d(0,8px,0) rotate(-18deg);opacity:.15;}
+ 30%{opacity:.85;}
+ 50%{transform:translate3d(2px,-16px,0) rotate(20deg);opacity:.75;}
+ 75%{opacity:.6;}
+}
+@keyframes de-gold-right{
+ 0%,100%{transform:translate3d(0,8px,0) rotate(18deg);opacity:.15;}
+ 30%{opacity:.85;}
+ 50%{transform:translate3d(-2px,-16px,0) rotate(-20deg);opacity:.75;}
+ 75%{opacity:.6;}
+}
+@keyframes de-glow{
+ 0%,100%{transform:translate3d(-4%,0,0);opacity:.15;}
+ 50%{transform:translate3d(8%,2%,0);opacity:.9;}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.motion-ready:is([data-direction="d"],[data-direction="e"]) .seasonal-front span{animation:de-gold-left 8s ease-in-out infinite;animation-delay:var(--delay);}
+ body.motion-ready:is([data-direction="d"],[data-direction="e"]) .seasonal-front span.right{animation-name:de-gold-right;}
+ body.motion-ready:is([data-direction="d"],[data-direction="e"]) .de-glow{animation:de-glow 8s ease-in-out infinite;}
+}
+@media(prefers-reduced-motion:reduce){
+ body:is([data-direction="d"],[data-direction="e"]) .seasonal-front span,
+ body:is([data-direction="d"],[data-direction="e"]) .de-glow{animation:none!important;transform:none!important;}
+ body:is([data-direction="d"],[data-direction="e"]) .seasonal-front span{opacity:.6!important;}
+ body:is([data-direction="d"],[data-direction="e"]) .de-glow{opacity:.4!important;}
+}
+@media(max-width:767px){
+ .pilot-nav{max-width:calc(100% - 16px);padding:4px;gap:1px;}
+ .pilot-nav a{padding:10px 10px;}
+}
+</style>
+</head>
+<body>
+<!-- Local review mock only. Intended New Year display: 12/31–1/7 JST. -->
+<main class="pilot">
+<ul class="DrinkShowcase_grid__9ru_r"><li class="DrinkShowcase_item__Rnnu_" data-slug="kimino-mikan-water"><a class="DrinkShowcase_card__GViLr" href="/drink/kimino-mikan-water/"><div class="StillLife_frame__nioq_ StillLife_r4x5__r7dg1 StillLife_radiusMd__6dyDR StillLife_plinth__Clj6g"><div class="seasonal" aria-hidden="true"><div class="seasonal-bg"></div><div class="de-glow"></div><div class="seasonal-light"></div><div class="seasonal-floor"></div></div><img class="product-shadow" width="1400" height="1400" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/cutouts/kimino-mikan-water-shadow.webp"><img data-cutout="assets/cutouts/kimino-mikan-water.webp" class="product" width="1400" height="1400" alt="MIKANスパークリングウォーター" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/drinks/kimino-mikan-water.webp"><div class="seasonal-front" aria-hidden="true"><span class="glint" style="left:7%;top:17%;--delay:-2s"></span><span class="" style="left:15%;top:48%;--delay:-4.5s"></span><span class="" style="left:6%;top:77%;--delay:-6s"></span><span class="" style="right:8%;top:12%;--delay:-5s"></span><span class="glint right" style="right:12%;top:39%;--delay:-2.8s"></span><span class="right" style="right:6%;top:70%;--delay:-1.5s"></span></div></div><span class="DrinkShowcase_copy__Nth5y"><span class="DrinkShowcase_label__0yxFJ">柑橘・炭酸</span><span class="DrinkShowcase_name__y95_a">MIKAN<wbr>スパークリングウォーター</span><span class="DrinkShowcase_size__xawlK">350mlの缶です</span></span></a></li><li class="DrinkShowcase_item__Rnnu_" data-slug="cheerio-cocoa-185"><a class="DrinkShowcase_card__GViLr" href="/drink/cheerio-cocoa-185/"><div class="StillLife_frame__nioq_ StillLife_r4x5__r7dg1 StillLife_radiusMd__6dyDR StillLife_plinth__Clj6g"><div class="seasonal" aria-hidden="true"><div class="seasonal-bg"></div><div class="de-glow"></div><div class="seasonal-light"></div><div class="seasonal-floor"></div></div><img class="product alpha" width="190" height="480" alt="チェリオ 手作り風ココア 185g" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/drinks/cheerio-cocoa-185.webp"><div class="seasonal-front" aria-hidden="true"><span class="glint" style="left:7%;top:17%;--delay:-2s"></span><span class="" style="left:15%;top:48%;--delay:-4.5s"></span><span class="" style="left:6%;top:77%;--delay:-6s"></span><span class="" style="right:8%;top:12%;--delay:-5s"></span><span class="glint right" style="right:12%;top:39%;--delay:-2.8s"></span><span class="right" style="right:6%;top:70%;--delay:-1.5s"></span></div></div><span class="DrinkShowcase_copy__Nth5y"><span class="DrinkShowcase_label__0yxFJ">缶・パーティー向き</span><span class="DrinkShowcase_name__y95_a">チェリオ <wbr>手作り風ココア <wbr>185g</span><span class="DrinkShowcase_size__xawlK">185gの小さな缶です</span></span></a></li><li class="DrinkShowcase_item__Rnnu_" data-slug="fentimans-ginger-beer-275"><a class="DrinkShowcase_card__GViLr" href="/drink/fentimans-ginger-beer-275/"><div class="StillLife_frame__nioq_ StillLife_r4x5__r7dg1 StillLife_radiusMd__6dyDR StillLife_plinth__Clj6g"><div class="seasonal" aria-hidden="true"><div class="seasonal-bg"></div><div class="de-glow"></div><div class="seasonal-light"></div><div class="seasonal-floor"></div></div><img class="product-shadow" width="640" height="482" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/cutouts/fentimans-ginger-beer-275-shadow.webp"><img data-cutout="assets/cutouts/fentimans-ginger-beer-275.webp" class="product" width="640" height="482" alt="フェンティマンス ジンジャービアー 275ml" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/drinks/fentimans-ginger-beer-275.webp"><div class="seasonal-front" aria-hidden="true"><span class="glint" style="left:7%;top:17%;--delay:-2s"></span><span class="" style="left:15%;top:48%;--delay:-4.5s"></span><span class="" style="left:6%;top:77%;--delay:-6s"></span><span class="" style="right:8%;top:12%;--delay:-5s"></span><span class="glint right" style="right:12%;top:39%;--delay:-2.8s"></span><span class="right" style="right:6%;top:70%;--delay:-1.5s"></span></div></div><span class="DrinkShowcase_copy__Nth5y"><span class="DrinkShowcase_label__0yxFJ">クラフト・瓶もの</span><span class="DrinkShowcase_name__y95_a">フェンティマンス <wbr>ジンジャービアー <wbr>275ml</span><span class="DrinkShowcase_size__xawlK">275mlの瓶です</span></span></a></li><li class="DrinkShowcase_item__Rnnu_" data-slug="fever-tree-ginger-beer-200"><a class="DrinkShowcase_card__GViLr" href="/drink/fever-tree-ginger-beer-200/"><div class="StillLife_frame__nioq_ StillLife_r4x5__r7dg1 StillLife_radiusMd__6dyDR StillLife_plinth__Clj6g"><div class="seasonal" aria-hidden="true"><div class="seasonal-bg"></div><div class="de-glow"></div><div class="seasonal-light"></div><div class="seasonal-floor"></div></div><img class="product-shadow" width="1024" height="1024" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/cutouts/fever-tree-ginger-beer-200-shadow.webp"><img data-cutout="assets/cutouts/fever-tree-ginger-beer-200.webp" class="product" width="1024" height="1024" alt="フィーバーツリー ジンジャービア 200ml" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/drinks/fever-tree-ginger-beer-200.webp"><div class="seasonal-front" aria-hidden="true"><span class="glint" style="left:7%;top:17%;--delay:-2s"></span><span class="" style="left:15%;top:48%;--delay:-4.5s"></span><span class="" style="left:6%;top:77%;--delay:-6s"></span><span class="" style="right:8%;top:12%;--delay:-5s"></span><span class="glint right" style="right:12%;top:39%;--delay:-2.8s"></span><span class="right" style="right:6%;top:70%;--delay:-1.5s"></span></div></div><span class="DrinkShowcase_copy__Nth5y"><span class="DrinkShowcase_label__0yxFJ">クラフト・瓶もの</span><span class="DrinkShowcase_name__y95_a">フィーバーツリー <wbr>ジンジャービア <wbr>200ml</span><span class="DrinkShowcase_size__xawlK">200mlの瓶です</span></span></a></li><li class="DrinkShowcase_item__Rnnu_" data-slug="pom-gyutto-mikan"><a class="DrinkShowcase_card__GViLr" href="/drink/pom-gyutto-mikan/"><div class="StillLife_frame__nioq_ StillLife_r4x5__r7dg1 StillLife_radiusMd__6dyDR StillLife_plinth__Clj6g"><div class="seasonal" aria-hidden="true"><div class="seasonal-bg"></div><div class="de-glow"></div><div class="seasonal-light"></div><div class="seasonal-floor"></div></div><img class="product-shadow" width="88" height="245" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/cutouts/pom-gyutto-mikan-shadow.webp"><img data-cutout="assets/cutouts/pom-gyutto-mikan.webp" class="product" width="88" height="245" alt="POM ギュっと丸搾りみかん 800ml" loading="eager" decoding="async" referrerpolicy="no-referrer" src="assets/drinks/pom-gyutto-mikan.webp"><div class="seasonal-front" aria-hidden="true"><span class="glint" style="left:7%;top:17%;--delay:-2s"></span><span class="" style="left:15%;top:48%;--delay:-4.5s"></span><span class="" style="left:6%;top:77%;--delay:-6s"></span><span class="" style="right:8%;top:12%;--delay:-5s"></span><span class="glint right" style="right:12%;top:39%;--delay:-2.8s"></span><span class="right" style="right:6%;top:70%;--delay:-1.5s"></span></div></div><span class="DrinkShowcase_copy__Nth5y"><span class="DrinkShowcase_label__0yxFJ">果汁・ネクター</span><span class="DrinkShowcase_name__y95_a">POM <wbr>ギュっと丸搾りみかん <wbr>800ml</span><span class="DrinkShowcase_size__xawlK">800mlのペットボトルです</span></span></a></li><li class="DrinkShowcase_item__Rnnu_" data-slug="pokka-chiran-tea"><a class="DrinkShowcase_card__GViLr" href="/drink/pokka-chiran-tea/"><div class="StillLife_frame__nioq_ StillLife_r4x5__r7dg1 StillLife_radiusMd__6dyDR StillLife_plinth__Clj6g"><div class="seasonal" aria-hidden="true"><div class="seasonal-bg"></div><div class="de-glow"></div><div class="seasonal-light"></div><div class="seasonal-floor"></div></div><img class="product-shadow" src="assets/cutouts/pokka-chiran-tea-shadow.webp" width="596" height="596" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer"><img data-cutout="assets/cutouts/pokka-chiran-tea.webp" class="product" src="assets/drinks/pokka-chiran-tea.webp" width="596" height="596" alt="かごしま知覧紅茶無糖 500ml" loading="eager" decoding="async" referrerpolicy="no-referrer"><div class="seasonal-front" aria-hidden="true"><span class="glint" style="left:7%;top:17%;--delay:-2s"></span><span class="" style="left:15%;top:48%;--delay:-4.5s"></span><span class="" style="left:6%;top:77%;--delay:-6s"></span><span class="" style="right:8%;top:12%;--delay:-5s"></span><span class="glint right" style="right:12%;top:39%;--delay:-2.8s"></span><span class="right" style="right:6%;top:70%;--delay:-1.5s"></span></div></div><span class="DrinkShowcase_copy__Nth5y"><span class="DrinkShowcase_label__0yxFJ">茶・ハーブ</span><span class="DrinkShowcase_name__y95_a">かごしま知覧紅茶無糖<!-- --> <wbr>500ml</span><span class="DrinkShowcase_size__xawlK">500mlのペットボトルです。砂糖を足さない紅茶です。</span></span></a></li></ul>
+<div class="pilot-controls"><button class="prev" aria-label="Previous">←</button><span class="pilot-count">1 / 6</span><button class="next" aria-label="Next">→</button></div>
+</main>
+<nav class="pilot-nav" aria-label="Mock preview"><a data-dir="before">Before</a><a data-dir="a">A · Washi</a><a data-dir="b">B · Mist</a><a data-dir="c">C · Gold overlay</a><a data-dir="d">D · Red &amp; gold</a><a data-dir="e">E · Fuji sunrise</a></nav>
+<script>
+const params=new URLSearchParams(location.search);
+let direction=params.get('direction')||location.hash.slice(1)||'a';
+if(!['before','a','b','c','d','e'].includes(direction))direction='a';
+document.body.dataset.direction=direction;
+
+if(['d','e'].includes(direction)){
+ document.querySelectorAll('img.product[data-cutout]').forEach(im=>im.setAttribute('src',im.dataset.cutout));
+}
+if(innerWidth<=767){
+ const short={a:'A',b:'B',c:'C',d:'D',e:'E'};
+ document.querySelectorAll('.pilot-nav a').forEach(a=>{if(short[a.dataset.dir])a.textContent=short[a.dataset.dir];});
+}
+if(params.has('capture'))document.body.classList.add('capture');
+document.querySelectorAll('.pilot-nav a').forEach(a=>{
+ if(a.dataset.dir===direction)a.setAttribute('aria-current','page');
+ a.href='?direction='+a.dataset.dir;
+});
+const grid=document.querySelector('.DrinkShowcase_grid__9ru_r');
+const items=[...grid.children];
+const count=document.querySelector('.pilot-count');
+function step(){return items[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(grid).columnGap)||0);}
+function current(){return Math.max(0,Math.min(items.length-1,Math.round(grid.scrollLeft/step())));}
+function update(){count.textContent=(current()+1)+' / '+items.length;}
+function go(i,instant=false){
+ i=Math.max(0,Math.min(items.length-1,i));
+ grid.scrollTo({left:i*step(),behavior:instant||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+document.querySelector('.prev').onclick=()=>go(current()-1);
+document.querySelector('.next').onclick=()=>go(current()+1);
+grid.addEventListener('scroll',update,{passive:true});
+if(params.has('card'))go(Number(params.get('card')),true);
+update();
+window.pilotGo=i=>go(i,true);
+Promise.all([...document.querySelectorAll('.product')].map(im=>im.decode().catch(()=>{}))).then(()=>document.body.classList.add('motion-ready'));
+</script>
+</body>
+</html>
