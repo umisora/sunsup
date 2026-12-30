@@ -57,6 +57,22 @@ const AXES = [
   { no: "04", title: "味", line: "果汁と炭酸に、苦みのある一本を混ぜるのがおすすめです。", photo: "detail", position: "28% 62%" },
 ] as const;
 
+/** Top-page copy for 「迷ったら、カテゴリごとにこの一本。」 only. Drink pages keep catalog size text. */
+const OFFICE_PICK_DESCRIPTIONS: Readonly<Record<string, string>> = {
+  "kimino-yuzu":
+    "250mlの瓶入り。手摘みのゆず果汁に有機きび砂糖を加えた炭酸飲料です。ゆずの香りと酸味を楽しみたい人に。",
+  "kagome-grape-100":
+    "160gの缶入り。数種類のぶどうを合わせた100％ジュースで、甘い香りとまろやかな味わいが特徴です。果汁をしっかり味わいたい人に。",
+  "fujiya-nectar-peach":
+    "350gの缶入り。白桃を丸ごと裏ごししたピューレを使っています。とろっとした食感なので、デザートにも出せます。",
+  "suntory-oolong-340":
+    "340gの缶入り。中国福建省の烏龍茶で、カロリーは0kcalです。甘くない飲みものを選ぶ人のために、ジュースと一緒にどうぞ。",
+  "kitayama-jabarush":
+    "250mlの瓶入り。和歌山県北山村の柑橘、じゃばらの果汁と皮のエキスを使ったサイダーです。甘さが控えめなので、すっきりした味が好きな人に。",
+  "sanpellegrino-aranciata":
+    "330mlの缶入り。シチリアとカラブリアのオレンジを使ったイタリアの炭酸飲料です。甘さにほのかな苦味が加わり、細かい泡を楽しめるので、乾杯にも向いています。",
+};
+
 const SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
 const DAYPARTS: readonly Daypart[] = ["morning", "afternoon", "evening"];
 
@@ -161,7 +177,13 @@ export default function HomePage() {
         <DrinkShowcase
           label="おすすめ6本"
           seasonalCards
-          drinks={officeEntries().map((drink) => ({ ...drink, label: drink.category }))}
+          drinks={officeEntries().map((drink) => {
+            const description = OFFICE_PICK_DESCRIPTIONS[drink.slug];
+            if (!description) {
+              throw new Error(`office pick description missing: ${drink.slug}`);
+            }
+            return { ...drink, size: description, label: drink.category };
+          })}
         />
       </Section>
 
