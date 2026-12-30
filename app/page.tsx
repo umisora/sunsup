@@ -240,7 +240,7 @@ export default function HomePage() {
               title={axis.title}
               titleAs="p"
               lines={[axis.line]}
-              media={<Photo name={axis.photo} sizes="(min-width: 960px) 300px, 45vw" position={axis.position} decorative />}
+              media={<Photo name={axis.photo} sizes="(min-width: 960px) 300px, (min-width: 768px) 45vw, calc(100vw - 40px)" position={axis.position} decorative />}
             />
           ))}
         </Grid>

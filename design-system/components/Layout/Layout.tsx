@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
+import { MobileCarouselTrack } from "../Carousel/MobileCarouselTrack";
 import styles from "./Layout.module.css";
 
 type SectionWidth = "wrap" | "bleed" | "full";
@@ -75,11 +76,16 @@ type GridProps = {
 };
 
 export function Grid({ columns, align = "stretch", gap = "grid", offset = false, as: Tag = "div", label, children }: GridProps) {
+  const className = cx(styles.grid, styles[columns], ALIGN[align], gap === "wide" && styles.gapWide, offset && styles.offset);
+  if (columns === "quarters") {
+    return (
+      <MobileCarouselTrack as={Tag} className={className} label={label}>
+        {children}
+      </MobileCarouselTrack>
+    );
+  }
   return (
-    <Tag
-      className={cx(styles.grid, styles[columns], ALIGN[align], gap === "wide" && styles.gapWide, offset && styles.offset)}
-      aria-label={label}
-    >
+    <Tag className={className} aria-label={label}>
       {children}
     </Tag>
   );

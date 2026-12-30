@@ -141,11 +141,10 @@
 @media (max-width: 767px) {
   .quarters {
     display: flex;
-    gap: 12px;
+    gap: calc(var(--layout-gutter) + 4px);
     width: calc(100% + 2 * var(--layout-gutter));
     margin-inline: calc(-1 * var(--layout-gutter));
-    padding-inline: var(--layout-gutter);
-    padding-bottom: 4px;
+    padding: 2px var(--layout-gutter) 4px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--layout-gutter);
@@ -158,8 +157,11 @@
   }
 
   .quarters > * {
-    flex: 0 0 min(78vw, 300px);
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
     scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   .offset > :nth-child(even) {

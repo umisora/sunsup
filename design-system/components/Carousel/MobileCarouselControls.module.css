@@ -1,0 +1,105 @@
+.carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.controls {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-default);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .button svg {
+    width: 16px;
+    height: 8px;
+  }
+
+  .prev svg {
+    transform: scaleX(-1);
+  }
+
+  .button:hover:not(:disabled) {
+    border-color: var(--action-accent);
+    color: var(--text-link);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--action-focus);
+    outline-offset: 2px;
+  }
+
+  .button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .status {
+    display: inline-block;
+    min-width: 60px;
+    margin: 0;
+    color: var(--text-muted);
+    font-family: var(--font-mark);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .current {
+    color: var(--text-primary);
+  }
+
+  .total {
+    color: var(--text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+  }
+
+  .button:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
