@@ -11,6 +11,7 @@
         {
           "id": "newyear-e",
           "label": "初日の出と富士",
+          "motion": "newyear-e",
           "plate": "/drinks/season/newyear/bg-e.webp",
           "plate400": "/drinks/season/newyear/bg-e-400.webp",
           "art": {
@@ -19,16 +20,7 @@
             "safeZone": {
               "sunLeft": true,
               "cranesRight": true
-            },
-            "glow": {
-              "left": "-4.3%",
-              "top": "-2.2%",
-              "width": "44%",
-              "height": "35.2%",
-              "color": "rgba(255, 232, 168, 0.50)",
-              "midColor": "rgba(240, 164, 92, 0.18)"
-            },
-            "flakes": "gold"
+            }
           }
         }
       ]
@@ -36,63 +28,145 @@
     {
       "id": "winter",
       "label": "冬",
-      "enabled": false,
+      "enabled": true,
       "start": "01-08",
       "end": "02-10",
       "extraRanges": [
         { "start": "12-26", "end": "12-30" }
       ],
-      "variants": []
+      "variants": [
+        {
+          "id": "winter",
+          "label": "雪・冬",
+          "motion": "winter",
+          "plate": "/drinks/season/winter/snow.webp",
+          "plate400": "/drinks/season/winter/snow-400.webp"
+        }
+      ]
     },
     {
       "id": "ume",
       "label": "梅",
-      "enabled": false,
+      "enabled": true,
       "start": "02-11",
       "end": "03-15",
-      "variants": []
+      "variants": [
+        {
+          "id": "ume",
+          "label": "梅",
+          "motion": "ume",
+          "plate": "/drinks/season/ume/plum.webp",
+          "plate400": "/drinks/season/ume/plum-400.webp"
+        }
+      ]
     },
     {
       "id": "sakura",
       "label": "桜",
-      "enabled": false,
+      "enabled": true,
       "start": "03-16",
       "end": "04-15",
-      "variants": []
+      "variants": [
+        {
+          "id": "sakura",
+          "label": "桜",
+          "motion": "sakura",
+          "plate": "/drinks/season/sakura/sakura.webp",
+          "plate400": "/drinks/season/sakura/sakura-400.webp"
+        }
+      ]
     },
     {
       "id": "shinryoku",
       "label": "新緑",
-      "enabled": false,
+      "enabled": true,
       "start": "04-16",
       "end": "05-31",
-      "variants": []
+      "variants": [
+        {
+          "id": "shinryoku",
+          "label": "新緑",
+          "motion": "shinryoku",
+          "plate": "/drinks/season/shinryoku/green.webp",
+          "plate400": "/drinks/season/shinryoku/green-400.webp"
+        }
+      ]
     },
     {
       "id": "summer",
       "label": "夏",
-      "enabled": false,
+      "enabled": true,
       "start": "07-01",
       "end": "08-31",
-      "plannedVariants": ["natsuyasumi", "hanabi", "matsuri", "beach"],
-      "variants": []
+      "variants": [
+        {
+          "id": "natsuyasumi",
+          "label": "夏休み",
+          "motion": "natsuyasumi",
+          "plate": "/drinks/season/summer/natsuyasumi.webp",
+          "plate400": "/drinks/season/summer/natsuyasumi-400.webp"
+        },
+        {
+          "id": "hanabi",
+          "label": "花火",
+          "motion": "hanabi",
+          "plate": "/drinks/season/summer/hanabi.webp",
+          "plate400": "/drinks/season/summer/hanabi-400.webp"
+        },
+        {
+          "id": "matsuri",
+          "label": "夏祭り",
+          "motion": "matsuri",
+          "plate": "/drinks/season/summer/matsuri.webp",
+          "plate400": "/drinks/season/summer/matsuri-400.webp"
+        },
+        {
+          "id": "beach",
+          "label": "ビーチ",
+          "motion": "beach",
+          "plate": "/drinks/season/summer/beach.webp",
+          "plate400": "/drinks/season/summer/beach-400.webp"
+        }
+      ]
     },
     {
       "id": "autumn",
       "label": "秋",
-      "enabled": false,
+      "enabled": true,
       "start": "10-01",
       "end": "11-30",
-      "plannedVariants": ["koyo", "otera"],
-      "variants": []
+      "variants": [
+        {
+          "id": "koyo",
+          "label": "紅葉",
+          "motion": "koyo",
+          "plate": "/drinks/season/autumn/koyo.webp",
+          "plate400": "/drinks/season/autumn/koyo-400.webp"
+        },
+        {
+          "id": "otera",
+          "label": "お寺",
+          "motion": "otera",
+          "plate": "/drinks/season/autumn/otera.webp",
+          "plate400": "/drinks/season/autumn/otera-400.webp"
+        }
+      ]
     },
     {
       "id": "christmas",
       "label": "クリスマス",
-      "enabled": false,
+      "enabled": true,
       "start": "12-01",
       "end": "12-25",
-      "variants": []
+      "variants": [
+        {
+          "id": "christmas",
+          "label": "クリスマス",
+          "motion": "christmas",
+          "plate": "/drinks/season/christmas/christmas.webp",
+          "plate400": "/drinks/season/christmas/christmas-400.webp"
+        }
+      ]
     }
   ]
 }

@@ -230,7 +230,7 @@ expect(
   "pageview drops an unknown seasonal_variant",
 );
 
-// Seasonal calendar rules (Asia/Tokyo, year wrap, disabled ranges, gaps, query overrides, random pick)
+// Seasonal calendar rules (Asia/Tokyo, year wrap, all enabled seasons, gaps, query overrides, random pick)
 expect(tokyoMonthDay(new Date("2026-12-30T14:59:59Z")) === "12-30", "23:59 JST on Dec 30 is 12-30");
 expect(tokyoMonthDay(new Date("2026-12-30T15:00:00Z")) === "12-31", "00:00 JST on Dec 31 is 12-31");
 expect(isDateInRange("12-31", "12-31", "01-07"), "12-31 starts year-wrapping newyear");
@@ -239,8 +239,16 @@ expect(isDateInRange("01-07", "12-31", "01-07"), "01-07 ends year-wrapping newye
 expect(!isDateInRange("12-30", "12-31", "01-07"), "12-30 is before newyear");
 expect(!isDateInRange("01-08", "12-31", "01-07"), "01-08 is after newyear");
 expect(
-  pickSeasonalVariant({ now: new Date("2026-12-30T14:59:59Z") }) === null,
-  "Dec 30 JST stays off (winter disabled)",
+  pickSeasonalVariant({ now: new Date("2026-12-25T14:59:59Z") })?.variant.id === "christmas",
+  "Dec 25 23:59 JST keeps christmas active",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-12-25T15:00:00Z") })?.variant.id === "winter",
+  "Dec 26 00:00 JST activates winter",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-12-30T14:59:59Z") })?.variant.id === "winter",
+  "Dec 30 23:59 JST keeps winter active",
 );
 expect(
   pickSeasonalVariant({ now: new Date("2026-12-30T15:00:00Z") })?.variant.id === "newyear-e",
@@ -251,16 +259,68 @@ expect(
   "Jan 07 23:59 JST keeps newyear-e active",
 );
 expect(
-  pickSeasonalVariant({ now: new Date("2027-01-07T15:00:00Z") }) === null,
-  "Jan 08 00:00 JST returns to normal cards",
+  pickSeasonalVariant({ now: new Date("2027-01-07T15:00:00Z") })?.variant.id === "winter",
+  "Jan 08 00:00 JST transitions to winter",
 );
 expect(
-  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z") }) === null,
+  pickSeasonalVariant({ now: new Date("2027-02-10T14:59:59Z") })?.variant.id === "winter",
+  "Feb 10 23:59 JST keeps winter active",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2027-02-10T15:00:00Z") })?.variant.id === "ume",
+  "Feb 11 00:00 JST activates ume",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-03-16T03:00:00Z") })?.variant.id === "sakura",
+  "Mar 16 JST activates sakura",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-04-16T03:00:00Z") })?.variant.id === "shinryoku",
+  "Apr 16 JST activates shinryoku",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-05-31T14:59:59Z") })?.variant.id === "shinryoku",
+  "May 31 23:59 JST keeps shinryoku active",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-06-01T03:00:00Z") }) === null,
   "June gap has no active season",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-06-30T14:59:59Z") }) === null,
+  "June 30 23:59 JST has no active season",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-07-01T03:00:00Z"), random: () => 0.0 })?.variant.id === "natsuyasumi",
+  "July 1 JST summer picks natsuyasumi on roll 0",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-07-15T03:00:00Z"), random: () => 0.3 })?.variant.id === "hanabi",
+  "summer picks hanabi on roll 0.3",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-08-01T03:00:00Z"), random: () => 0.6 })?.variant.id === "matsuri",
+  "summer picks matsuri on roll 0.6",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-08-31T14:59:59Z"), random: () => 0.9 })?.variant.id === "beach",
+  "Aug 31 23:59 JST summer picks beach on roll 0.9",
 );
 expect(
   pickSeasonalVariant({ now: new Date("2026-09-15T03:00:00Z") }) === null,
   "September gap has no active season",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-10-01T03:00:00Z"), random: () => 0.1 })?.variant.id === "koyo",
+  "Oct 1 JST autumn picks koyo on low roll",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-11-30T14:59:59Z"), random: () => 0.9 })?.variant.id === "otera",
+  "Nov 30 23:59 JST autumn picks otera on high roll",
+);
+expect(
+  pickSeasonalVariant({ now: new Date("2026-12-01T03:00:00Z") })?.variant.id === "christmas",
+  "Dec 1 JST activates christmas",
 );
 expect(
   pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: "?season=newyear" })?.variant.id === "newyear-e",
@@ -274,9 +334,35 @@ expect(
   pickSeasonalVariant({ now: new Date("2027-01-01T03:00:00Z"), search: "?season=none" }) === null,
   "?season=none disables even during newyear window",
 );
+for (const variantId of [
+  "newyear-e",
+  "winter",
+  "ume",
+  "sakura",
+  "shinryoku",
+  "natsuyasumi",
+  "hanabi",
+  "matsuri",
+  "beach",
+  "koyo",
+  "otera",
+  "christmas",
+]) {
+  expect(
+    pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: `?season=${variantId}` })?.variant.id === variantId,
+    `?season=${variantId} forces ${variantId}`,
+  );
+  expect(
+    sanitizeCapturedPageview(
+      { ...dirty, properties: { ...dirty.properties, seasonal_variant: variantId } },
+      { search: "", storage: memoryStorage() },
+    )?.properties.seasonal_variant === variantId,
+    `pageview keeps allowlisted seasonal_variant ${variantId}`,
+  );
+}
 expect(
-  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: "?season=sakura" }) === null,
-  "?season=sakura with no variants falls back cleanly",
+  pickSeasonalVariant({ now: new Date("2026-06-15T03:00:00Z"), search: "?season=unknown-season" }) === null,
+  "?season=unknown-season falls back cleanly",
 );
 const winterEntry = SEASONAL_CALENDAR.seasons.find((entry) => entry.id === "winter");
 expect(
@@ -295,8 +381,8 @@ const multiCal = {
       start: "07-01",
       end: "08-31",
       variants: [
-        { id: "summer-a", label: "A", plate: "/a.webp", plate400: "/a4.webp" },
-        { id: "summer-b", label: "B", plate: "/b.webp", plate400: "/b4.webp" },
+        { id: "summer-a", label: "A", motion: "natsuyasumi" as const, plate: "/a.webp", plate400: "/a4.webp" },
+        { id: "summer-b", label: "B", motion: "hanabi" as const, plate: "/b.webp", plate400: "/b4.webp" },
       ],
     },
   ],

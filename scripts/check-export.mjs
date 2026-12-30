@@ -765,6 +765,12 @@ for (const entry of seasonalCalendar.seasons) {
     }
   }
 }
+for (const lantern of ["festival-red.webp", "festival-red2.webp", "festival-white.webp"]) {
+  const target = join("out", "drinks", "season", "summer", lantern);
+  if (!existsSync(target) || readFileSync(target).length < 1000) {
+    fail(`missing festival lantern asset ${target}`);
+  }
+}
 const cutoutManifest = JSON.parse(readFileSync(join("data", "drink-cutouts.json"), "utf8"));
 for (const [slug, info] of Object.entries(cutoutManifest.drinks)) {
   for (const width of ["480", "800"]) {

@@ -7,14 +7,19 @@ export type SeasonalDateRange = {
   end: string;
 };
 
-export type SeasonalGlow = {
-  left: string;
-  top: string;
-  width: string;
-  height: string;
-  color: string;
-  midColor: string;
-};
+export type SeasonalMotionKind =
+  | "newyear-e"
+  | "winter"
+  | "ume"
+  | "sakura"
+  | "shinryoku"
+  | "natsuyasumi"
+  | "hanabi"
+  | "matsuri"
+  | "beach"
+  | "koyo"
+  | "otera"
+  | "christmas";
 
 export type SeasonalVariantArt = {
   /** CSS object-position for standard vertical bottles/cans. */
@@ -25,13 +30,12 @@ export type SeasonalVariantArt = {
     sunLeft?: boolean;
     cranesRight?: boolean;
   };
-  glow?: SeasonalGlow;
-  flakes?: "gold" | "none";
 };
 
 export type SeasonalVariant = {
   id: string;
   label: string;
+  motion: SeasonalMotionKind;
   plate: string;
   plate400: string;
   art?: SeasonalVariantArt;
