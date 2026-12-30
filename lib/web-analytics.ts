@@ -1,4 +1,5 @@
 import type { CaptureResult, PostHogConfig } from "posthog-js";
+import { ALLOWED_SEASONAL_VARIANTS, NONE_SEASONAL_VARIANT, seasonalVariantForPageview } from "./seasonal-cards";
 import { MAX_HEADCOUNT, MIN_HEADCOUNT, SET_ROLES } from "./shopping-list";
 
 /**
@@ -46,6 +47,7 @@ export const ESSENTIAL_EVENT_PROPERTIES = [
   "token",
   "distinct_id",
   "analytics_qa",
+  "seasonal_variant",
   "$current_url",
   "$pathname",
   "$host",
@@ -227,6 +229,11 @@ export function sanitizeCapturedPageview(
       return null;
     }
     const referrer = sanitizeReferrer(properties.$referrer);
+    const rawVariant = properties.seasonal_variant;
+    if (rawVariant !== undefined && (typeof rawVariant !== "string" || !ALLOWED_SEASONAL_VARIANTS.has(rawVariant))) {
+      return null;
+    }
+    const seasonalVariant = typeof rawVariant === "string" ? rawVariant : NONE_SEASONAL_VARIANT;
     const next: Record<string, unknown> = {
       $current_url: current.href,
       $pathname: current.pathname,
@@ -234,6 +241,7 @@ export function sanitizeCapturedPageview(
       $referrer: referrer.href,
       $referring_domain: referrer.domain,
       analytics_qa: qa,
+      seasonal_variant: seasonalVariant,
       $process_person_profile: false,
       $is_identified: false,
     };
@@ -593,7 +601,14 @@ export function beginWebAnalytics(
         });
         trail.start((href) => {
           try {
-            client.capture(PAGEVIEW_EVENT, { $current_url: href });
+            let seasonalVariant = NONE_SEASONAL_VARIANT;
+            try {
+              const parsed = new URL(href);
+              seasonalVariant = seasonalVariantForPageview({ pathname: parsed.pathname, search: parsed.search });
+            } catch {
+              seasonalVariant = NONE_SEASONAL_VARIANT;
+            }
+            client.capture(PAGEVIEW_EVENT, { $current_url: href, seasonal_variant: seasonalVariant });
           } catch {
             // A failed send must not affect navigation.
           }

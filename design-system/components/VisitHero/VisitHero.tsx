@@ -267,6 +267,7 @@ export function VisitHero({ labelledBy, initialId, aside, title, actions, afterH
                 <DrinkShowcase
                   label={extra.kicker}
                   stagger={false}
+                  seasonalCards
                   drinks={item.drinks.map((drink) => ({
                     slug: drink.slug,
                     name: drink.name,
