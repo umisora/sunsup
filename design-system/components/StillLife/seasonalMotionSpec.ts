@@ -639,48 +639,47 @@ function buildMotionItems(kind: SeasonalMotionKind): MotionItemSpec[] {
         phase: 0.25,
         mixBlendMode: "screen",
       });
-      const paths: readonly (readonly [number, number, number][])[] = [
-        [
-          [-15, 5, 90],
-          [0, 0, 95],
-          [12, -5, 80],
-          [25, -3, 100],
-          [39, 3, 115],
-          [53, 0, 85],
-          [68, -6, 80],
-          [82, -4, 95],
-          [110, 4, 105],
-        ],
-        [
-          [15, 5, -90],
-          [0, 0, -95],
-          [-12, -5, -80],
-          [-25, -2, -100],
-          [-39, 3, -110],
-          [-53, -1, -85],
-          [-68, -6, -80],
-          [-82, -3, -95],
-          [-110, 3, -90],
-        ],
+      const dragonflies: readonly {
+        x: number;
+        y: number;
+        w: number;
+        dir: 1 | -1;
+        duration: number;
+        phase: number;
+      }[] = [
+        { x: 13, y: 18, w: 30, dir: 1, duration: 8200, phase: 0.06 },
+        { x: 87, y: 15, w: 28, dir: -1, duration: 7600, phase: 0.38 },
+        { x: 14, y: 32, w: 24, dir: 1, duration: 9000, phase: 0.71 },
       ];
-      paths.forEach((pts, i) => {
-        const last = pts.length - 1;
-        const keyframes = pts.map(([dx, dy, rot], j) => {
-          const scale = j % 2 ? 0.92 : 1;
-          const opacity = j === 0 || j === last ? 0 : 0.98;
-          return keyframe(15, 15, j / last, opacity, dx, dy, rot, scale, scale);
-        });
+      dragonflies.forEach((fly, i) => {
+        const h = fly.w * 0.5;
+        const hover = fly.dir * 0.7;
+        const dart = fly.dir * 7.2;
+        const face = fly.dir > 0 ? -6 : 6;
+        const sx = fly.dir;
+        const keyframes: Keyframe[] = [
+          keyframe(fly.w, h, 0, 0.94, 0, 0, face, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 0.1, 0.96, hover, -1.1, face - fly.dir * 2, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 0.22, 0.95, hover * 0.3, 0.35, face, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 0.28, 0.97, dart, -2.2, face + fly.dir * 8, sx * 1.02, 1.02, "cubic-bezier(.2,.8,.2,1)"),
+          keyframe(fly.w, h, 0.36, 0.96, dart + hover, -1.4, face + fly.dir * 3, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 0.5, 0.94, dart + hover * 0.4, -0.4, face, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 0.58, 0.96, dart * 0.35, 0.8, face - fly.dir * 4, sx, 1, "cubic-bezier(.2,.8,.2,1)"),
+          keyframe(fly.w, h, 0.66, 0.95, hover * 0.2, 0.2, face, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 0.8, 0.96, -hover, -0.9, face + fly.dir * 2, sx, 1, "ease-in-out"),
+          keyframe(fly.w, h, 1, 0.94, 0, 0, face, sx, 1),
+        ];
         items.push({
           id: `summer-dragonfly-${i}`,
           visual: { type: "svg", kind: "dragonfly" },
-          x: i === 0 ? 0 : 100,
-          y: i === 0 ? 28 : 40,
-          w: 15,
-          h: 15,
+          x: fly.x,
+          y: fly.y,
+          w: fly.w,
+          h,
           keyframes,
-          duration: 4000,
-          phase: i * 0.5,
-          filter: DROP_SHADOW,
+          duration: fly.duration,
+          phase: fly.phase,
+          filter: "drop-shadow(0 0.7px 0.9px rgba(42, 28, 16, 0.28))",
         });
       });
       return items;
