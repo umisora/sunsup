@@ -70,11 +70,22 @@ export type Scene = {
 };
 
 /**
- * Temporary New Year wording for /ba/bonenkai/ (title, H1, meta description).
- * Feb 1 revert: set BONENKAI_NEW_YEAR_COPY to false.
+ * Temporary New Year wording for /ba/bonenkai/ (title, H1, meta description) and the top-page hero.
+ * Feb 1, 2027 revert: set BONENKAI_NEW_YEAR_COPY to false.
  * URL, body, and every other scene field stay as they are.
  */
 export const BONENKAI_NEW_YEAR_COPY = true;
+
+/** Top-page hero copy. null restores the original hero and mobile layout. */
+export const TOP_NEW_YEAR_HERO = BONENKAI_NEW_YEAR_COPY
+  ? {
+      kicker: "新年会",
+      lead: [
+        "新年会の飲み物、何本買うか迷っていませんか？",
+        "乾杯用から食事用まで、人数に合わせて選べます。",
+      ] as const,
+    }
+  : null;
 
 const BONENKAI_COPY = {
   yearEnd: {

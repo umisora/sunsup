@@ -26,7 +26,7 @@ import {
 import { VisitHero } from "@/design-system/components/VisitHero/VisitHero";
 import { TABLE_CAST } from "@/design-system/components/TableArrival/cast";
 import { categorySummaries, getDrink, loadDrinks, officeEntries, seasonalPicks, seasonOf } from "@/lib/drinks";
-import { SCENES, scenePath } from "@/lib/scenes";
+import { SCENES, scenePath, TOP_NEW_YEAR_HERO } from "@/lib/scenes";
 import { topStoryShowcase } from "@/lib/stories";
 import { DEFAULT_STORY_ID, STORIES, storyById, type Daypart, type Season } from "@/lib/visit";
 import { HOME_TITLE, SITE_DESCRIPTION } from "@/design-system/brand";
@@ -139,10 +139,17 @@ export default function HomePage() {
         initialId={DEFAULT_STORY_ID}
         aside={<ChipList tone="frost" label="選び方" items={AXES.map((axis) => axis.title)} intro />}
         title={<DisplayLines id="home-title" variant="tate" lines={["飲み会向けの", "ノンアルコール飲料"]} />}
+        newYear={TOP_NEW_YEAR_HERO ?? undefined}
         actions={
-          <JourneyCta to="ba" intro>
-            オフィスの飲み会を見る
-          </JourneyCta>
+          TOP_NEW_YEAR_HERO ? (
+            <Button variant="primary" href="/ba/bonenkai/" intro>
+              新年会の飲み物を見る
+            </Button>
+          ) : (
+            <JourneyCta to="ba" intro>
+              オフィスの飲み会を見る
+            </JourneyCta>
+          )
         }
         afterHero={<TopStories featured={stories.featured} others={stories.others} />}
       />
