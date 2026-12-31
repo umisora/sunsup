@@ -69,18 +69,43 @@ export type Scene = {
   countTable?: SceneCountTable;
 };
 
+/**
+ * Temporary New Year wording for /ba/bonenkai/ (title, H1, meta description).
+ * Feb 1 revert: set BONENKAI_NEW_YEAR_COPY to false.
+ * URL, body, and every other scene field stay as they are.
+ */
+export const BONENKAI_NEW_YEAR_COPY = true;
+
+const BONENKAI_COPY = {
+  yearEnd: {
+    title: "忘年会のノンアル、乾杯の一本から",
+    metaTitle: "忘年会のノンアルコール、何を何本？ 乾杯から料理まで",
+    titleLines: ["忘年会のノンアル、", "乾杯の一本から"],
+    description:
+      "忘年会のノンアルコールは、10人なら13本が目安です。乾杯用に小さな瓶をひとり1本、あとはテーブルで注ぎ分ける大きな瓶と、料理に合う甘さ控えめの瓶をそろえます。人数ごとの本数表つきで、買い出しリストはそのままLINEで送れます。",
+  },
+  newYear: {
+    title: "新年会のノンアル、今年最初の乾杯に",
+    metaTitle: "新年会のノンアルコール、何を何本？ 乾杯から料理まで",
+    titleLines: ["新年会のノンアル、", "今年最初の乾杯に"],
+    description:
+      "新年会のノンアルコールは、10人なら13本が目安です。乾杯用に小さな瓶をひとり1本、あとはテーブルで注ぎ分ける大きな瓶と、料理に合う甘さ控えめの瓶をそろえます。人数ごとの本数表つきで、買い出しリストはそのままLINEで送れます。",
+  },
+} as const;
+
+const bonenkaiCopy = BONENKAI_NEW_YEAR_COPY ? BONENKAI_COPY.newYear : BONENKAI_COPY.yearEnd;
+
 export const SCENES: readonly Scene[] = [
   {
     slug: "bonenkai",
     hero: "scene-bonenkai",
     eyebrow: "飲み会",
     proseLabel: "この飲み会",
-    title: "忘年会のノンアル、乾杯の一本から",
-    metaTitle: "忘年会のノンアルコール、何を何本？ 乾杯から料理まで",
-    titleLines: ["忘年会のノンアル、", "乾杯の一本から"],
+    title: bonenkaiCopy.title,
+    metaTitle: bonenkaiCopy.metaTitle,
+    titleLines: bonenkaiCopy.titleLines,
     short: "忘年会・新年会",
-    description:
-      "忘年会のノンアルコールは、10人なら13本が目安です。乾杯用に小さな瓶をひとり1本、あとはテーブルで注ぎ分ける大きな瓶と、料理に合う甘さ控えめの瓶をそろえます。人数ごとの本数表つきで、買い出しリストはそのままLINEで送れます。",
+    description: bonenkaiCopy.description,
     lead: "乾杯は小さな瓶でひとり1本。テーブルには大きな瓶を置いて注ぎ分け、料理が進んだら甘さ控えめの瓶を開けます。ソフトドリンクで乾杯する人が10人なら、あわせて13本が目安です。",
     listHeading: { lines: ["人数を入れて、飲み物の量と買うものを決める"] },
     countTable: {

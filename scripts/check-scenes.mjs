@@ -3,6 +3,7 @@
 // the breadcrumbs must end at the page, the page must be in the sitemap, and each drink must link back.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { BONENKAI_NEW_YEAR_COPY } from "../lib/scenes.ts";
 
 const failures = [];
 const fail = (message) => failures.push(message);
@@ -131,10 +132,19 @@ function checkBonenkaiCopy(html, path) {
       fail(`${path} ${label} occurs ${count} times outside scripts`);
     }
   };
-  const metaTitle = "忘年会のノンアルコール、何を何本？ 乾杯から料理まで";
-  const description =
+  // Temporary New Year wording. Feb 1 revert: set BONENKAI_NEW_YEAR_COPY to false
+  // in lib/scenes.ts. Year-end strings stay here for that revert.
+  const yearEndMetaTitle = "忘年会のノンアルコール、何を何本？ 乾杯から料理まで";
+  const yearEndDescription =
     "忘年会のノンアルコールは、10人なら13本が目安です。乾杯用に小さな瓶をひとり1本、あとはテーブルで注ぎ分ける大きな瓶と、料理に合う甘さ控えめの瓶をそろえます。人数ごとの本数表つきで、買い出しリストはそのままLINEで送れます。";
-  const h1Text = "忘年会のノンアル、乾杯の一本から";
+  const yearEndH1 = "忘年会のノンアル、乾杯の一本から";
+  const metaTitle = BONENKAI_NEW_YEAR_COPY
+    ? "新年会のノンアルコール、何を何本？ 乾杯から料理まで"
+    : yearEndMetaTitle;
+  const description = BONENKAI_NEW_YEAR_COPY
+    ? "新年会のノンアルコールは、10人なら13本が目安です。乾杯用に小さな瓶をひとり1本、あとはテーブルで注ぎ分ける大きな瓶と、料理に合う甘さ控えめの瓶をそろえます。人数ごとの本数表つきで、買い出しリストはそのままLINEで送れます。"
+    : yearEndDescription;
+  const h1Text = BONENKAI_NEW_YEAR_COPY ? "新年会のノンアル、今年最初の乾杯に" : yearEndH1;
   const lead =
     "乾杯は小さな瓶でひとり1本。テーブルには大きな瓶を置いて注ぎ分け、料理が進んだら甘さ控えめの瓶を開けます。ソフトドリンクで乾杯する人が10人なら、あわせて13本が目安です。";
   const smallHeading = "乾杯の飲み物は、ひとり1本の小さな瓶で";
