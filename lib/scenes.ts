@@ -80,9 +80,10 @@ export const BONENKAI_NEW_YEAR_COPY = true;
 export const TOP_NEW_YEAR_HERO = BONENKAI_NEW_YEAR_COPY
   ? {
       kicker: "新年会",
+      // Lines break only between these phrases.
       lead: [
-        "新年会の飲み物、何本買うか迷っていませんか？",
-        "乾杯用から食事用まで、人数に合わせて選べます。",
+        ["冷えたサイダーを注ぐと、", "泡がシュワッと立った。"],
+        ["「今年もよろしく」。", "みんなで、", "今年最初の乾杯。"],
       ] as const,
     }
   : null;
