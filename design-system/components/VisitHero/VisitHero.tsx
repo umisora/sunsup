@@ -19,7 +19,7 @@ type VisitHeroProps = {
   actions?: ReactNode;
   afterHero?: ReactNode;
   /** Temporary New Year copy for the hero only. Absent: the original story and layout. */
-  newYear?: { kicker: string; lead: readonly [string, string] };
+  newYear?: { kicker: string; lead: readonly [readonly string[], readonly string[]] };
 };
 
 function requireStory(id: string): VisitStory {
@@ -118,6 +118,15 @@ function heroDrinks(drinks: readonly PickedDrink[]): HeroTableDrink[] {
     stand: drink.stand,
     frame: drink.frame,
   }));
+}
+
+function renderPhrases(phrases: readonly string[]): ReactNode {
+  return phrases.map((phrase, index) => (
+    <Fragment key={phrase}>
+      {index > 0 ? <wbr /> : null}
+      <span style={{ display: "inline-block", maxWidth: "100%", whiteSpace: "nowrap" }}>{phrase}</span>
+    </Fragment>
+  ));
 }
 
 /** Home hero whose story and stills can change after the static default has painted. */
@@ -244,9 +253,9 @@ export function VisitHero({ labelledBy, initialId, aside, title, actions, afterH
         <Text variant="lead" intro>
           {/* Keyed so a story swap replaces the lines in place. CSS reserves 4 lines; short leads sit at the bottom. */}
           <Fragment key={story.id}>
-            <Phrase>{newYear ? newYear.lead[0] : story.lead[0]}</Phrase>
+            <Phrase>{newYear ? renderPhrases(newYear.lead[0]) : story.lead[0]}</Phrase>
             <br />
-            <Phrase>{newYear ? newYear.lead[1] : story.lead[1]}</Phrase>
+            <Phrase>{newYear ? renderPhrases(newYear.lead[1]) : story.lead[1]}</Phrase>
           </Fragment>
         </Text>
       </HeroStage>
