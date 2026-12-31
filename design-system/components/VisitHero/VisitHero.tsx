@@ -18,6 +18,8 @@ type VisitHeroProps = {
   title: ReactNode;
   actions?: ReactNode;
   afterHero?: ReactNode;
+  /** Temporary New Year copy for the hero only. Absent: the original story and layout. */
+  newYear?: { kicker: string; lead: readonly [string, string] };
 };
 
 function requireStory(id: string): VisitStory {
@@ -119,7 +121,7 @@ function heroDrinks(drinks: readonly PickedDrink[]): HeroTableDrink[] {
 }
 
 /** Home hero whose story and stills can change after the static default has painted. */
-export function VisitHero({ labelledBy, initialId, aside, title, actions, afterHero }: VisitHeroProps) {
+export function VisitHero({ labelledBy, initialId, aside, title, actions, afterHero, newYear }: VisitHeroProps) {
   const [page, setPage] = useState<PickedStory[] | null>(null);
   const [broken, setBroken] = useState<readonly string[]>([]);
   const [extras, setExtras] = useState<readonly PickedDrink[]>([]);
@@ -228,6 +230,7 @@ export function VisitHero({ labelledBy, initialId, aside, title, actions, afterH
     <div data-visit-ready={page ? "1" : "0"}>
       <HeroStage
         labelledBy={labelledBy}
+        {...(newYear ? { mobileActionBeforeStage: true } : {})}
         drinks={drinks}
         castKey={`${story.id}:${drinkIds}`}
         visitId={story.id}
@@ -237,13 +240,13 @@ export function VisitHero({ labelledBy, initialId, aside, title, actions, afterH
         actions={actions}
         onStillError={onStillError}
       >
-        <Chip intro>{story.kicker}</Chip>
+        <Chip intro>{newYear ? newYear.kicker : story.kicker}</Chip>
         <Text variant="lead" intro>
           {/* Keyed so a story swap replaces the lines in place. CSS reserves 4 lines; short leads sit at the bottom. */}
           <Fragment key={story.id}>
-            <Phrase>{story.lead[0]}</Phrase>
+            <Phrase>{newYear ? newYear.lead[0] : story.lead[0]}</Phrase>
             <br />
-            <Phrase>{story.lead[1]}</Phrase>
+            <Phrase>{newYear ? newYear.lead[1] : story.lead[1]}</Phrase>
           </Fragment>
         </Text>
       </HeroStage>

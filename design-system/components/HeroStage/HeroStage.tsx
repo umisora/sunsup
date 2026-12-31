@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { TABLE_CAST, type ArrivalStand, type ArrivalToast } from "../TableArrival/cast";
 import { TableArrival, type TablePiece } from "../TableArrival/TableArrival";
+import { cx } from "../../cx";
 import styles from "./HeroStage.module.css";
 
 export type HeroFrame = {
@@ -38,6 +39,8 @@ type HeroStageProps = {
   actions?: ReactNode;
   /** Lead, lower left of the copy column. */
   children: ReactNode;
+  /** Phone layout: put the action under the lead and above the stills. */
+  mobileActionBeforeStage?: boolean;
   /** A still failed to decode. */
   onStillError?: (slug: string) => void;
 };
@@ -107,9 +110,9 @@ function tablePieces(drinks: readonly HeroTableDrink[]): TablePiece[] {
 }
 
 /** Home hero: a vertical headline on the paper beside the table, where the drinks arrive. */
-export function HeroStage({ labelledBy, drinks, castKey, visitId, drinkIds, aside, title, actions, children, onStillError }: HeroStageProps) {
+export function HeroStage({ labelledBy, drinks, castKey, visitId, drinkIds, aside, title, actions, children, onStillError, mobileActionBeforeStage }: HeroStageProps) {
   return (
-    <section className={styles.hero} aria-labelledby={labelledBy} data-visit={visitId} data-drinks={drinkIds} data-cast={castKey}>
+    <section className={mobileActionBeforeStage ? cx(styles.hero, styles.actionBeforeStage) : styles.hero} aria-labelledby={labelledBy} data-visit={visitId} data-drinks={drinkIds} data-cast={castKey}>
       <div className={styles.copy}>
         <div className={styles.title}>{title}</div>
         <div className={styles.side}>{children}</div>
