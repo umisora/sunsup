@@ -58,3 +58,9 @@ for (const group of drinkGroups()) {
 }
 writeFileSync("data/drink-order.json", JSON.stringify(order));
 console.log(`[drink-order] ${Object.keys(order).length} drinks`);
+
+// Compact pool for the daily 「02 ドリンク」 journey link: real stills, not demoted.
+const journeyPool = Object.entries(order)
+  .filter(([, info]) => info.tier <= 1)
+  .map(([slug, info]) => ({ slug, seasons: info.seasons }));
+writeFileSync("data/journey-drinks.json", JSON.stringify(journeyPool));

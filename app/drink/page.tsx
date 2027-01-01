@@ -5,7 +5,6 @@ import { SCENES, scenePath } from "@/lib/scenes";
 import { publishedTags } from "@/lib/tags";
 import { drinkItemList, jsonLdText, pageJsonLd } from "@/lib/jsonld";
 import { DrinkIndexShelf } from "./DrinkIndexShelf";
-import { RecentDrinksRow } from "./RecentDrinksRow";
 import { DrinkListTracker } from "./DrinkListTracker";
 
 export const metadata: Metadata = {
@@ -73,8 +72,7 @@ export default function DrinkIndexPage() {
           ))}
         </Stack>
       </Section>
-      <TableShelf />
-      <RecentDrinksRow />
+      <TableShelf byDwell />
       <DrinkListTracker listPage="/drink/" />
       {groups.map((group, index) => (
         <Section key={group.id} id={group.id} space={index === 0 ? "sm" : "md"} labelledBy={`cat-${group.id}`}>
