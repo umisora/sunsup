@@ -9,6 +9,9 @@ export type DrinkShelfItem = {
   name: string;
   size: string;
   stillUrl: string;
+  /** Client-side list ordering: shown position (1-based) and why the drink is there. */
+  listPosition?: number;
+  listSource?: string;
 };
 
 type DrinkShelfProps = {
@@ -46,7 +49,13 @@ export function DrinkShelf({ drinks, opening = false, defer = false, lite = fals
         <ul className={cx(styles.ledger, styles.ledgerOnly)}>
           {drinks.map((drink, index) => (
             <li key={drink.slug}>
-              <Link href={`/drink/${drink.slug}/`} className={styles.plain}>
+              <Link
+                href={`/drink/${drink.slug}/`}
+                className={styles.plain}
+                data-list-slug={drink.listSource ? drink.slug : undefined}
+                data-list-position={drink.listPosition}
+                data-list-source={drink.listSource}
+              >
                 <span className={styles.no} aria-hidden="true">
                   {folio(index)}
                 </span>
@@ -74,7 +83,13 @@ export function DrinkShelf({ drinks, opening = false, defer = false, lite = fals
           <ul className={styles.shelf}>
             {pictured.map((drink, index) => (
               <li key={drink.slug}>
-                <Link href={`/drink/${drink.slug}/`} className={styles.entry}>
+                <Link
+                  href={`/drink/${drink.slug}/`}
+                  className={styles.entry}
+                  data-list-slug={drink.listSource ? drink.slug : undefined}
+                  data-list-position={drink.listPosition}
+                  data-list-source={drink.listSource}
+                >
                   <span className={styles.well}>
                     <StillLife ratio="fill" radius="sm" fit="plinth">
                       <ExternalPhoto
@@ -107,7 +122,13 @@ export function DrinkShelf({ drinks, opening = false, defer = false, lite = fals
           <ul className={cx(styles.ledger, pictured.length === 0 && styles.ledgerOnly)}>
             {plain.map((drink, index) => (
               <li key={drink.slug}>
-                <Link href={`/drink/${drink.slug}/`} className={styles.plain}>
+                <Link
+                href={`/drink/${drink.slug}/`}
+                className={styles.plain}
+                data-list-slug={drink.listSource ? drink.slug : undefined}
+                data-list-position={drink.listPosition}
+                data-list-source={drink.listSource}
+              >
                   <span className={styles.no} aria-hidden="true">
                     {folio(pictured.length + index)}
                   </span>

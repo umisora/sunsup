@@ -36,6 +36,9 @@ export type DrinkShowcaseItem = {
   seasonUrl?: string;
   /** Small label over the name, e.g. the category. */
   label?: string;
+  /** Client-side list ordering: shown position (1-based) and why the drink is there. */
+  listPosition?: number;
+  listSource?: string;
 };
 
 type DrinkShowcaseProps = {
@@ -71,7 +74,13 @@ export function DrinkShowcase({ drinks, columns = 3, label, stagger = true, seas
           const cutout = seasonal ? drinkCutout(drink.slug) : undefined;
           return (
             <li key={drink.slug} className={styles.item} data-stagger-item={stagger || undefined}>
-              <Link href={`/drink/${drink.slug}/`} className={styles.card}>
+              <Link
+                href={`/drink/${drink.slug}/`}
+                className={styles.card}
+                data-list-slug={drink.listSource ? drink.slug : undefined}
+                data-list-position={drink.listPosition}
+                data-list-source={drink.listSource}
+              >
                 {seasonal && cutout ? (
                   <SeasonalStillLife
                     slug={drink.slug}

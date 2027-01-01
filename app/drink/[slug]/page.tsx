@@ -50,6 +50,7 @@ import { isShopRow, OUT_LINKS_ID, outLinkMap } from "@/lib/out-links";
 import { drinkFacts } from "@/lib/drink-facts";
 import { drinkCompare, servingGuide } from "@/lib/drink-guide";
 import { CompareTableBlock, ServingGuideBlock } from "@/components/DrinkGuide";
+import { DrinkDwell } from "./DrinkDwell";
 import { producerForDrink } from "@/lib/producers";
 import { storyForProducer } from "@/lib/stories";
 import { ProducerNote } from "@/components/ProducerNote";
@@ -295,6 +296,7 @@ export default async function DrinkPage({ params }: DrinkPageProps) {
         />
       </Section>
 
+      <DrinkDwell slug={drink.slug} />
       <TableShelf exclude={drink.slug} />
 
       {primary ? (

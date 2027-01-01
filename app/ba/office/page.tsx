@@ -23,6 +23,9 @@ import {
 import { officeEntries, seasonalPicks, seasonOf, SITE_ORIGIN } from "@/lib/drinks";
 import { drinkItemList, jsonLdText, pageJsonLd } from "@/lib/jsonld";
 import { OFFICE_PAGE } from "@/lib/office-page";
+import { RecentDrinksRow } from "@/app/drink/RecentDrinksRow";
+import { OfficeDrinkList } from "./OfficeDrinkList";
+import { DrinkListTracker } from "@/app/drink/DrinkListTracker";
 
 const title = OFFICE_PAGE.title;
 const description = OFFICE_PAGE.description;
@@ -107,7 +110,9 @@ export default function OfficePage() {
       <Section labelledBy="entries-title">
         <SectionHead id="entries-title" eyebrow="ドリンク" title={<Phrase>この飲み会のドリンク</Phrase>} />
         <Stack gap={7} align="stretch">
-          <DrinkShowcase label="この飲み会のドリンク" drinks={entries.map((drink) => ({ ...drink, label: drink.category }))} />
+          <RecentDrinksRow />
+          <DrinkListTracker listPage="/ba/office/" />
+          <OfficeDrinkList label="この飲み会のドリンク" drinks={entries.map((drink) => ({ ...drink, label: drink.category }))} />
           <Text variant="body">
             同じカテゴリの他の商品は、<TextLink href="/drink/">ドリンク一覧</TextLink>にあります。
           </Text>
