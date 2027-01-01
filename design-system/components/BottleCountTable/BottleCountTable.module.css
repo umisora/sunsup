@@ -1,7 +1,8 @@
 /*
   Early bottle table. Ink and hairline rules only: no fill, no accent bar.
   Five columns stay in the wrap. On a narrow container the headcount and the
-  total stay large, and the three bottle counts (and their labels) stay small.
+  total stay large; the three bottle counts stay at least 14px so they remain
+  readable beside the total.
 */
 .block {
   container-type: inline-size;
@@ -103,7 +104,8 @@
 }
 
 .kind {
-  font-size: clamp(0.75rem, 3.1cqi, 1rem);
+  font-size: clamp(0.875rem, 3.4cqi, 1rem);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   white-space: nowrap;
@@ -138,6 +140,6 @@
   }
 
   .kind {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 }

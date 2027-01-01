@@ -16,7 +16,8 @@
 
     /* palette — derived */
     --palette-sand: #e2d4c2;
-    --palette-mist: #7a7368;
+    /* Warm gray for muted copy. Dark enough for WCAG AA on paper (#f3ebdd) and linen (#fff8ee). */
+    --palette-mist: #6a6359;
     --palette-brass-deep: #184474;
     --palette-brass-soft: color-mix(in srgb, var(--palette-brass) 55%, var(--palette-linen));
     --palette-glass-deep: color-mix(in srgb, var(--palette-glass) 84%, var(--palette-ink));
