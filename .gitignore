@@ -25,3 +25,4 @@ __pycache__/
 /public/llms.txt
 /public/llms.txt.*.tmp
 /data/drink-order.json
+/data/journey-drinks.json

@@ -105,7 +105,7 @@ export type AnalyticsViewport = "narrow" | "wide";
 export type HeadcountMethod = "step_up" | "step_down" | "type" | "mixed";
 export type ListShareMethod = "line" | "copy";
 export type StoryClickSource = "top_card" | "top_list";
-export type DrinkListSource = "seasonal_front" | "rotated" | "recent_row";
+export type DrinkListSource = "seasonal_front" | "rotated" | "recent_row" | "journey_step";
 
 /** A drink card in a list (/drink/ shelves, the office carousel, 「前に見たドリンク」). position is 1-based as shown. */
 export interface DrinkListDetail {
@@ -462,7 +462,7 @@ export function sanitizeCapturedStoryClick(
   });
 }
 
-const DRINK_LIST_SOURCES = new Set(["seasonal_front", "rotated", "recent_row"]);
+const DRINK_LIST_SOURCES = new Set(["seasonal_front", "rotated", "recent_row", "journey_step"]);
 const LIST_PAGES = new Set(["/drink/", "/ba/office/"]);
 
 function sanitizeCapturedDrinkList(
@@ -477,7 +477,11 @@ function sanitizeCapturedDrinkList(
     if (typeof drinkSlug !== "string" || !SLUG.test(drinkSlug)) {
       return null;
     }
-    if (typeof listPage !== "string" || !LIST_PAGES.has(listPage)) {
+    const journey = source === "journey_step" && event.event === DRINK_LIST_CLICK_EVENT;
+    if (typeof listPage !== "string" || !(journey ? PATH.test(listPage) : LIST_PAGES.has(listPage))) {
+      return null;
+    }
+    if (source === "journey_step" && !journey) {
       return null;
     }
     if (!source) {

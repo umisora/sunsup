@@ -44,8 +44,51 @@ const RULES: Record<string, Rule> = {
 
 export const MATCHED_SEASON_IDS = Object.keys(RULES);
 
+function splitIngredients(text: string): { name: string; inner: string }[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const ch of text) {
+    if (ch === "(" || ch === "（") depth += 1;
+    if (ch === ")" || ch === "）") depth = Math.max(0, depth - 1);
+    if ((ch === "、" || ch === "," || ch === "，") && depth === 0) {
+      parts.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  parts.push(current);
+  return parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const open = part.search(/[（(]/);
+      if (open < 0) return { name: part, inner: "" };
+      const close = Math.max(part.lastIndexOf(")"), part.lastIndexOf("）"));
+      return { name: part.slice(0, open).trim(), inner: close > open ? part.slice(open + 1, close) : "" };
+    });
+}
+
+const INGREDIENT_GROUPS = new Set(["果実", "果汁", "濃縮果汁", "野菜", "濃縮野菜"]);
+
+/** The first listed main ingredient, expanding generic fruit/vegetable groups; additives and allergen notes are ignored. */
+export function leadingIngredients(ingredients: string, limit = 1): string {
+  const main = ingredients.split(/[／/]/)[0] ?? "";
+  const result: string[] = [];
+  const collect = (text: string) => {
+    for (const item of splitIngredients(text)) {
+      if (result.length >= limit) return;
+      if (INGREDIENT_GROUPS.has(item.name) && item.inner) collect(item.inner);
+      else result.push(item.name);
+    }
+  };
+  collect(main);
+  return result.join(" ");
+}
+
 function hits(text: string, rule: Rule): boolean {
-  let cleaned = text;
+  let cleaned = text.split("パインアップル").join(" ");
   for (const word of rule.exclude ?? []) {
     cleaned = cleaned.split(word).join(" ");
   }
@@ -55,8 +98,8 @@ function hits(text: string, rule: Rule): boolean {
 
 export function seasonsForDrink(input: SeasonMatchInput): string[] {
   // Category names such as 柑橘・炭酸 describe the shelf, not the drink, so only name and ingredients are matched.
-  // Sugar names that contain ぶどう (果糖ぶどう糖液糖, ぶどう糖) are removed before matching.
-  const ingredients = input.ingredients.replace(/果糖ぶどう糖液糖|ぶどう糖果糖液糖|ぶどう糖/g, " ");
+  // Only the first main ingredient counts. Sugar names that contain ぶどう are removed before matching.
+  const ingredients = leadingIngredients(input.ingredients).replace(/果糖ぶどう糖液糖|ぶどう糖果糖液糖|ぶどう糖/g, " ");
   const text = [input.name, ingredients].join(" ");
   return MATCHED_SEASON_IDS.filter((id) => {
     const rule = RULES[id];

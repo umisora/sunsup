@@ -9,6 +9,7 @@ import { useMobileCarousel } from "../Carousel/useMobileCarousel";
 import { ExternalPhoto, StillLife } from "../StillLife/StillLife";
 import { SoftBreak } from "../Text/Text";
 import defaultSlugs from "@/data/drink-slugs.json";
+import { readDwell, recentPicks, RECENT_SHOWN, type DwellEntry } from "@/lib/drink-order";
 import styles from "./MyTable.module.css";
 
 const DEFAULT_KNOWN = new Set<string>(defaultSlugs);
@@ -92,7 +93,7 @@ export function TableToggle({ drink }: { drink: TableDrink }) {
   );
 }
 
-function Strip({ title, drinks, note }: { title: string; drinks: readonly TableDrink[]; note?: string }) {
+function Strip({ title, drinks, note, tracked = false }: { title: string; drinks: readonly TableDrink[]; note?: string; tracked?: boolean }) {
   const { trackRef, index, canPrev, canNext, goPrev, goNext, onKeyDown } = useMobileCarousel<HTMLUListElement>(drinks.length);
 
   return (
@@ -104,9 +105,13 @@ function Strip({ title, drinks, note }: { title: string; drinks: readonly TableD
       </header>
       <div className={carouselStyles.carousel} onKeyDown={onKeyDown}>
         <ul ref={trackRef} className={styles.row}>
-          {drinks.map((drink) => (
+          {drinks.map((drink, index) => (
             <li key={drink.slug} className={styles.item}>
-              <Link href={`/drink/${drink.slug}/`} className={styles.card}>
+              <Link href={`/drink/${drink.slug}/`} className={styles.card}
+                data-list-slug={tracked ? drink.slug : undefined}
+                data-list-position={tracked ? index + 1 : undefined}
+                data-list-source={tracked ? "recent_row" : undefined}
+              >
                 {drink.stillUrl ? (
                   <span className={styles.thumb}>
                     <StillLife ratio="fill" radius="sm" fit="plinth">
@@ -136,18 +141,46 @@ function Strip({ title, drinks, note }: { title: string; drinks: readonly TableD
 }
 
 /** お気に入り and 最近見たドリンク, from this browser. Renders nothing for a first visit. */
-export function TableShelf({ exclude, known }: { exclude?: string; known?: readonly string[] }) {
+export function TableShelf({ exclude, known, byDwell = false }: { exclude?: string; known?: readonly string[]; byDwell?: boolean }) {
   const allowed = known ? new Set(known) : DEFAULT_KNOWN;
   const visible = (item: TableDrink) => !allowed || allowed.has(item.slug);
   const saved = useStored(SAVED).filter(visible);
-  const recent = useStored(RECENT).filter((item) => item.slug !== exclude && visible(item));
+  const storedRecent = useStored(RECENT).filter((item) => item.slug !== exclude && visible(item));
+  const [dwell, setDwell] = useState<DwellEntry[]>([]);
+  useEffect(() => {
+    if (!byDwell) return;
+    const sync = () => {
+      try {
+        setDwell(readDwell(window.localStorage));
+      } catch {
+        setDwell([]);
+      }
+    };
+    sync();
+    window.addEventListener(CHANGE, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(CHANGE, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [byDwell]);
+  let recent = storedRecent;
+  if (byDwell) {
+    const bySlug = new Map(storedRecent.map((item) => [item.slug, item]));
+    const ranked = recentPicks(dwell.filter((entry) => bySlug.has(entry.slug)), RECENT_SHOWN)
+      .map((entry) => bySlug.get(entry.slug))
+      .filter((item): item is TableDrink => Boolean(item));
+    // Older visits recorded before dwell tracking follow, in their existing order.
+    const rankedSlugs = new Set(ranked.map((item) => item.slug));
+    recent = [...ranked, ...storedRecent.filter((item) => !rankedSlugs.has(item.slug))].slice(0, RECENT_SHOWN);
+  }
   if (saved.length === 0 && recent.length === 0) {
     return null;
   }
   return (
     <div className={styles.shelf}>
       {saved.length > 0 ? <Strip title="お気に入り" drinks={saved} note="このブラウザにだけ保存されます。" /> : null}
-      {recent.length > 0 ? <Strip title="最近見たドリンク" drinks={recent} /> : null}
+      {recent.length > 0 ? <Strip title="最近見たドリンク" drinks={recent} tracked={byDwell} /> : null}
     </div>
   );
 }
