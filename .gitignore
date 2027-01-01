@@ -24,3 +24,4 @@ __pycache__/
 # Written by scripts/build-llms.mjs during next build, then copied to out/.
 /public/llms.txt
 /public/llms.txt.*.tmp
+/data/drink-order.json

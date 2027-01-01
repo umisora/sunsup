@@ -20,6 +20,8 @@ export const STORY_CLICK_EVENT = "story_click";
 export const COUNT_TABLE_VIEW_EVENT = "count_table_view";
 export const HEADCOUNT_CHANGE_EVENT = "headcount_change";
 export const LIST_SHARE_EVENT = "list_share";
+export const DRINK_LIST_IMPRESSION_EVENT = "drink_list_impression";
+export const DRINK_LIST_CLICK_EVENT = "drink_list_click";
 const DIRECT = "$direct";
 const INSTALLED_FLAG = "__stylishWebAnalytics";
 const SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -103,6 +105,17 @@ export type AnalyticsViewport = "narrow" | "wide";
 export type HeadcountMethod = "step_up" | "step_down" | "type" | "mixed";
 export type ListShareMethod = "line" | "copy";
 export type StoryClickSource = "top_card" | "top_list";
+export type DrinkListSource = "seasonal_front" | "rotated" | "recent_row";
+
+/** A drink card in a list (/drink/ shelves, the office carousel, 「前に見たドリンク」). position is 1-based as shown. */
+export interface DrinkListDetail {
+  drinkSlug: string;
+  listPage: string;
+  position: number;
+  source: DrinkListSource;
+}
+
+export const DRINK_LIST_PROPERTIES = ["drink_slug", "list_page", "position", "source"] as const;
 
 export interface StoryClickDetail {
   makerSlug: string;
@@ -182,6 +195,7 @@ let activeClient: AnalyticsClient | null = null;
 let analyticsWillStart = false;
 /** One table view that happened before the SDK chunk finished loading. */
 let pendingCountTableView: { venue: string; viewport: AnalyticsViewport } | null = null;
+let pendingDrinkList: { event: string; props: Record<string, unknown> }[] = [];
 
 interface AnalyticsTarget extends AnalyticsScope {
   [INSTALLED_FLAG]?: boolean;
@@ -448,6 +462,42 @@ export function sanitizeCapturedStoryClick(
   });
 }
 
+const DRINK_LIST_SOURCES = new Set(["seasonal_front", "rotated", "recent_row"]);
+const LIST_PAGES = new Set(["/drink/", "/ba/office/"]);
+
+function sanitizeCapturedDrinkList(
+  event: CaptureResult,
+  context: { search: string; storage: QaStorage },
+): CaptureResult | null {
+  return sanitizeAnonymousEvent(event, context, (properties, qa) => {
+    const drinkSlug = properties.drink_slug;
+    const listPage = properties.list_page;
+    const source = readRequiredChoice(properties.source, DRINK_LIST_SOURCES);
+    const position = properties.position;
+    if (typeof drinkSlug !== "string" || !SLUG.test(drinkSlug)) {
+      return null;
+    }
+    if (typeof listPage !== "string" || !LIST_PAGES.has(listPage)) {
+      return null;
+    }
+    if (!source) {
+      return null;
+    }
+    if (typeof position !== "number" || !Number.isInteger(position) || position < 1 || position > 999) {
+      return null;
+    }
+    return {
+      drink_slug: drinkSlug,
+      list_page: listPage,
+      position,
+      source,
+      analytics_qa: qa,
+      $process_person_profile: false,
+      $is_identified: false,
+    };
+  });
+}
+
 /** before_send entry: keep only the events this site means to send. */
 export function sanitizeCapturedEvent(
   event: CaptureResult,
@@ -470,6 +520,9 @@ export function sanitizeCapturedEvent(
   }
   if (event.event === LIST_SHARE_EVENT) {
     return sanitizeCapturedListShare(event, context);
+  }
+  if (event.event === DRINK_LIST_IMPRESSION_EVENT || event.event === DRINK_LIST_CLICK_EVENT) {
+    return sanitizeCapturedDrinkList(event, context);
   }
   return null;
 }
@@ -535,12 +588,14 @@ export function beginWebAnalytics(
     if (!shouldCaptureHostname(target.location?.hostname ?? "")) {
       analyticsWillStart = false;
       pendingCountTableView = null;
+      pendingDrinkList = [];
       return null;
     }
     const config = resolveIngestionConfig(env);
     if (!config) {
       analyticsWillStart = false;
       pendingCountTableView = null;
+      pendingDrinkList = [];
       return null;
     }
     analyticsWillStart = true;
@@ -620,6 +675,16 @@ export function beginWebAnalytics(
         if (queuedTable) {
           try {
             client.capture(COUNT_TABLE_VIEW_EVENT, queuedTable);
+          } catch {
+            // Counting is best effort.
+          }
+        }
+        // List impressions can be seen before this chunk arrives.
+        const queuedList = pendingDrinkList;
+        pendingDrinkList = [];
+        for (const item of queuedList) {
+          try {
+            client.capture(item.event, item.props);
           } catch {
             // Counting is best effort.
           }
@@ -741,6 +806,37 @@ export function captureStoryClick(detail: StoryClickDetail): void {
   } catch {
     // Counting is best effort.
   }
+}
+
+
+function sendDrinkList(event: string, detail: DrinkListDetail): void {
+  try {
+    const props: Record<string, unknown> = {
+      drink_slug: detail.drinkSlug,
+      list_page: detail.listPage,
+      position: detail.position,
+      source: detail.source,
+    };
+    if (!activeClient) {
+      if (analyticsWillStart && pendingDrinkList.length < 500) {
+        pendingDrinkList.push({ event, props });
+      }
+      return;
+    }
+    activeClient.capture(event, props);
+  } catch {
+    // Counting is best effort.
+  }
+}
+
+/** A list card came into view. Sent once per card per pageview by DrinkListTracker. */
+export function captureDrinkListImpression(detail: DrinkListDetail): void {
+  sendDrinkList(DRINK_LIST_IMPRESSION_EVENT, detail);
+}
+
+/** A list card was tapped to open its drink page. */
+export function captureDrinkListClick(detail: DrinkListDetail): void {
+  sendDrinkList(DRINK_LIST_CLICK_EVENT, detail);
 }
 
 const HISTORY_PATCH = "__stylishWebAnalyticsHistory";
