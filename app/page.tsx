@@ -138,7 +138,7 @@ export default function HomePage() {
         labelledBy="home-title"
         initialId={DEFAULT_STORY_ID}
         aside={<ChipList tone="frost" label="選び方" items={AXES.map((axis) => axis.title)} intro />}
-        title={<DisplayLines id="home-title" variant="tate" lines={["飲み会向けの", "ノンアルコール飲料"]} />}
+        title={<DisplayLines id="home-title" variant="tate" lines={["乾杯の顔ぶれ、", "そろえました。"]} />}
         newYear={TOP_NEW_YEAR_HERO ?? undefined}
         actions={
           TOP_NEW_YEAR_HERO ? (
