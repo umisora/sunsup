@@ -257,8 +257,10 @@ for (const key of ["og:title", "og:description", "twitter:title", "twitter:descr
   }
 }
 const footer = [...visible.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].filter((match) => match[1] === PATH);
-if (footer.length !== 1 || strip(footer[0][2]) !== H1) {
+if (footer.length !== 1 || !strip(footer[0][2]).startsWith(H1)) {
   fail("footer is missing the 無糖のドリンク link");
+} else if (strip(footer[0][2]) !== `${H1}${count}`) {
+  fail(`footer 無糖のドリンク link is "${strip(footer[0][2])}", expected label with count ${count}`);
 }
 
 const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));

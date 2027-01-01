@@ -11,7 +11,7 @@ const NAV = [
   { href: "/about/", label: "案内" },
 ] as const;
 
-export function SiteFooter({ categories }: { categories: readonly CategoryLink[] }) {
+export function SiteFooter({ categories, sugarFreeCount }: { categories: readonly CategoryLink[]; sugarFreeCount: number }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -35,6 +35,7 @@ export function SiteFooter({ categories }: { categories: readonly CategoryLink[]
               <li>
                 <Link href="/tag/mutou/" className={styles.link}>
                   無糖のドリンク
+                  <span className={styles.count}>{sugarFreeCount}</span>
                 </Link>
               </li>
             </ul>

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SITE_NAME, SiteFooter, SiteHeader, SkipLink } from "@/design-system";
 import { SITE_DESCRIPTION } from "@/design-system/brand";
 import { categorySummaries, SITE_ORIGIN } from "@/lib/drinks";
+import { resolveMutouTag } from "@/lib/tags";
 import "@/design-system/styles/index.css";
 import { Beacons } from "./_metrics/Beacons";
 import { Clarity } from "./_metrics/Clarity";
@@ -62,7 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter categories={categorySummaries()} />
+        <SiteFooter categories={categorySummaries()} sugarFreeCount={resolveMutouTag().drinks.length} />
         <Beacons />
         <Clarity />
         <noscript>
