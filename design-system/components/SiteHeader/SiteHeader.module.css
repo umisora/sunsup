@@ -105,7 +105,7 @@
   }
 
   .bar {
-    gap: 4px;
+    gap: 8px;
   }
 
   .brand {
@@ -115,10 +115,14 @@
   }
 
   .emblem {
+    flex: none;
     height: 32px;
   }
 
   .wordmark {
+    flex: 0 1 auto;
+    width: calc(16px * 566 / 90);
+    min-width: 0;
     height: 16px;
     max-width: 112px;
     object-fit: contain;
@@ -126,15 +130,17 @@
   }
 
   .nav {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
     justify-content: flex-end;
-    min-width: 0;
+    min-width: max-content;
     gap: 0;
   }
 
   .link {
     flex: none;
     min-height: 44px;
+    white-space: nowrap;
     padding-inline: 8px;
     font-size: 13px;
     letter-spacing: 0.04em;
@@ -142,5 +148,20 @@
 
   .link::after {
     inset-inline: 8px calc(8px + 0.04em);
+  }
+}
+
+@media (max-width: 375px) {
+  .brand {
+    gap: 4px;
+  }
+
+  .link {
+    padding-inline: 5px;
+    letter-spacing: 0.01em;
+  }
+
+  .link::after {
+    inset-inline: 5px calc(5px + 0.01em);
   }
 }
