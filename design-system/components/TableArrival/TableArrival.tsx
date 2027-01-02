@@ -205,7 +205,7 @@ export function TableArrival({ pieces, onStillError }: TableArrivalProps) {
                     src={piece.src}
                     srcSet={/^\/drinks\/[a-z0-9-]+\.webp$/.test(piece.src) ? `/drinks/320/${piece.slug}.webp 320w, ${piece.src} 1000w` : undefined}
                     sizes="(max-width: 767px) calc(100vw - 40px), 220px"
-                    alt=""
+                    alt={piece.name}
                     width={piece.nw}
                     height={piece.nh}
                     loading="eager"
@@ -216,7 +216,8 @@ export function TableArrival({ pieces, onStillError }: TableArrivalProps) {
                     data-toast={piece.toast}
                   />
                 </span>
-                <span className={styles.name}>{piece.name}</span>
+                {/* Name stays visible; hide it from AT so the link is not announced twice with the image alt. */}
+                <span className={styles.name} aria-hidden="true">{piece.name}</span>
               </Link>
             </li>
           ))}
